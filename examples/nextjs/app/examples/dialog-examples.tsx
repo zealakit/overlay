@@ -120,6 +120,7 @@ function FormDialog() {
             <label className="dialog-check">
               <input type="checkbox" defaultChecked /> Product updates
             </label>
+            {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- the status live region is a paragraph in this example */}
             <p role="status" className="dialog-status">
               {saving ? "Saving…" : saved ? "Saved successfully." : ""}
             </p>

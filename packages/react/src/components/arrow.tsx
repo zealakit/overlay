@@ -37,6 +37,7 @@ const FloatingArrow = forwardRef<
   const resolvedPadding = padding ?? config.padding;
   const [element, setElement] = useState<HTMLDivElement | null>(null);
 
+  // oxlint-disable react-hooks/exhaustive-deps -- positioner identities are stable; property deps are sufficient
   useEffect(() => {
     positioner.setArrowElement(element);
     return () => positioner.setArrowElement(null);
@@ -46,6 +47,7 @@ const FloatingArrow = forwardRef<
     positioner.setArrowPadding(resolvedPadding);
     return () => positioner.setArrowPadding(config.padding);
   }, [config.padding, positioner.setArrowPadding, resolvedPadding]);
+  // oxlint-enable react-hooks/exhaustive-deps
 
   const placement = positioner.result?.placement ?? positioner.placement;
   const side = parsePlacement(placement).side;

@@ -43,7 +43,10 @@ pnpm install
 pnpm build        # builds packages in topological order (build core first)
 pnpm typecheck    # requires a successful build (adapters resolve core from dist)
 pnpm test         # core + vanilla + react + vue + svelte tests (Node test runner + happy-dom)
-pnpm lint         # Biome
+pnpm lint         # oxlint (lint for packages, examples, scripts, monitor)
+pnpm lint:fix     # oxlint --fix
+pnpm format       # oxfmt (format JS/TS/JSON/CSS/HTML/Vue/Svelte/Astro)
+pnpm format:check # oxfmt --check .
 pnpm check        # build + typecheck + test + lint
 pnpm clean        # remove package/example build output and local tarballs
 pnpm pack:packages # pack the four adapter tarballs, Core bundled in, into artifacts/ (no publish)
@@ -79,6 +82,10 @@ pnpm monitor      # dependency dashboard at http://127.0.0.1:4177
 - **TypeScript:** `type` aliases, not `interface` (except ambient declaration merging);
   `import type` for type-only imports; ESM with explicit `.js` relative specifiers.
 - **Naming:** files and folders are `kebab-case`; exported React components are `PascalCase`.
+- **Suppressions need a reason:** disable an Oxc rule only when the code is intentional, with
+  `// oxlint-disable-next-line <plugin>/<rule> -- <reason>` (or a matching
+  `oxlint-disable`/`oxlint-enable` block for multi-line hooks). Unused disable directives fail the
+  lint, so remove suppressions when a rule stops firing.
 - **Package surface:** do not export speculative or unimplemented APIs. No placeholder
   components, no fake implementations.
 - **Public packaging:** only the four adapters are published to npm. Core is `"private": true`
@@ -107,6 +114,6 @@ pnpm monitor      # dependency dashboard at http://127.0.0.1:4177
 
 ## Definition of done
 
-`pnpm build`, `pnpm typecheck`, `pnpm test`, `pnpm lint`, and `pnpm readme:check` pass. Examples
+`pnpm build`, `pnpm typecheck`, `pnpm test`, `pnpm lint`, `pnpm format:check`, and `pnpm readme:check` pass. Examples
 still build (and SSR examples build) against the local workspace packages. Update this file and
 the [skill](skills/overlay/SKILL.md) when boundaries, commands, or workflows change.

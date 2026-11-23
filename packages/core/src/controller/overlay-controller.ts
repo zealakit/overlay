@@ -187,6 +187,7 @@ export function createOverlayController(
     host,
     initial.animation,
     () => destroyed,
+    // oxlint-disable-next-line eslint/no-use-before-define -- invoked after finalizeClose is initialized
     () => finalizeClose(),
   );
   const tooltip = createTooltipBehavior(host);

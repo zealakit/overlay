@@ -278,7 +278,7 @@ function CardContextMenu() {
     >
       <ContextMenu>
         <ContextMenuTrigger asChild>
-          {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the focusable card is the keyboard context-menu surface */}
+          {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the focusable card is the keyboard context-menu surface */}
           <article className="context-menu-card" tabIndex={0}>
             <strong>Quarterly report.pdf</strong>
             <span>2.4 MB · Edited yesterday</span>

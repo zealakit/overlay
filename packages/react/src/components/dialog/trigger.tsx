@@ -58,6 +58,7 @@ export const DialogTrigger = forwardRef<HTMLElement, DialogTriggerProps>(
       );
     }
 
+    // oxlint-disable react/button-has-type -- `type` is a literal union with a "button" fallback
     return (
       <button
         {...shared}
@@ -68,5 +69,6 @@ export const DialogTrigger = forwardRef<HTMLElement, DialogTriggerProps>(
         {children}
       </button>
     );
+    // oxlint-enable react/button-has-type
   },
 );

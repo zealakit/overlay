@@ -117,6 +117,7 @@ export const TooltipTrigger = forwardRef<HTMLElement, TooltipTriggerProps>(
     }
 
     return (
+      // oxlint-disable-next-line react/button-has-type -- `type` is a literal union with a "button" fallback
       <button {...shared} ref={refs} type={type ?? "button"}>
         {children}
       </button>

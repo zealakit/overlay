@@ -43,6 +43,7 @@ export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(
       };
     }, [setTitleId, titleId]);
 
+    // oxlint-disable-next-line jsx-a11y/heading-has-content -- content is supplied through the spread rest props
     return <h2 {...rest} id={titleId} ref={ref} />;
   },
 );
@@ -110,6 +111,7 @@ export const DialogClose = forwardRef<HTMLElement, DialogCloseProps>(
     }
 
     return (
+      // oxlint-disable-next-line react/button-has-type -- `type` is a literal union with a "button" fallback
       <button {...shared} ref={refs} type={type ?? "button"}>
         {children}
       </button>

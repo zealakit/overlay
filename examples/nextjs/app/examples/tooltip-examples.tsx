@@ -161,7 +161,7 @@ function DisabledTooltip() {
     >
       <Tooltip delay={0}>
         <TooltipTrigger asChild>
-          {/* biome-ignore lint/a11y/noNoninteractiveTabindex: focusable wrapper exposes the disabled control's hint */}
+          {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- focusable wrapper exposes the disabled control's hint */}
           <span className="tooltip-disabled-wrapper" tabIndex={0}>
             <span className="visually-hidden">Save unavailable</span>
             <button type="button" disabled>

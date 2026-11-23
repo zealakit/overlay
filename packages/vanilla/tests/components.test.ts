@@ -248,6 +248,7 @@ test("Vanilla controlled Popover and nested Dialog layers coordinate", async () 
   const content = append<HTMLDivElement>(
     '<div id="ctrl-content">Controlled</div>',
   );
+  // oxlint-disable-next-line eslint/prefer-const -- assigned once, but read by the initializer callback
   let controlled: ReturnType<typeof createPopover>;
   controlled = createPopover({
     trigger,

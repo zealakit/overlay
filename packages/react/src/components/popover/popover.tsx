@@ -187,6 +187,7 @@ export const PopoverTrigger = forwardRef<HTMLElement, PopoverTriggerProps>(
       );
     }
 
+    // oxlint-disable react/button-has-type -- `type` is a literal union with a "button" fallback
     return (
       <button
         {...shared}
@@ -197,5 +198,6 @@ export const PopoverTrigger = forwardRef<HTMLElement, PopoverTriggerProps>(
         {children}
       </button>
     );
+    // oxlint-enable react/button-has-type
   },
 );

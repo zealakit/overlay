@@ -133,7 +133,7 @@ function createRoot(prefix: string, kind: OverlayControllerKind) {
     },
     setup(props, { slots, emit, expose }) {
       // Props differ per kind, so read them loosely.
-      // biome-ignore lint/suspicious/noExplicitAny: kind-specific prop sets
+      // oxlint-disable-next-line typescript/no-explicit-any -- kind-specific prop sets
       const p = props as unknown as Record<string, any>;
       const triggerEl: ElementRef = shallowRef(null);
       const contentEl: ElementRef = shallowRef(null);

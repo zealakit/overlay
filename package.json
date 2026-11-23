@@ -36,9 +36,10 @@
     "build:vue": "pnpm --filter @zealakit/overlay-vue run build",
     "build:svelte": "pnpm --filter @zealakit/overlay-svelte run build",
     "typecheck": "pnpm -r --filter './packages/*' run typecheck",
-    "lint": "biome check .",
-    "lint:fix": "biome check --write .",
-    "format": "biome format --write .",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check .",
     "check": "pnpm build && pnpm typecheck && pnpm test && pnpm lint",
     "clean": "pnpm -r exec rm -rf dist .next .astro && rm -rf artifacts",
     "dev:vanilla": "pnpm --filter @zealakit/overlay-vanilla-example run dev",
@@ -60,8 +61,9 @@
     "npm:publish:all": "node --strip-types scripts/npm-publish.ts all"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
     "@types/node": "^24.19.0",
+    "oxfmt": "0.79.0",
+    "oxlint": "1.94.0",
     "typescript": "^6.0.3"
   }
 }

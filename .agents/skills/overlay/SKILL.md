@@ -61,7 +61,8 @@ overlay/
 ├── package.json
 ├── pnpm-workspace.yaml
 ├── tsconfig.base.json
-└── biome.json
+├── .oxlintrc.json
+└── .oxfmtrc.json
 ```
 
 Each package uses `src/` (public barrel + implementation), `tests/`, and generated `dist/`.

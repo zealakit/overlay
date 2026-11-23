@@ -64,6 +64,7 @@ for (const [side, placements] of Object.entries(PLACEMENTS)) {
     button.addEventListener("click", () => {
       playgroundPlacement = placement;
       syncPlayground();
+      // oxlint-disable-next-line eslint/no-use-before-define -- listener runs after playground is initialized
       void playground.update();
     });
     railButtons.set(placement, button);

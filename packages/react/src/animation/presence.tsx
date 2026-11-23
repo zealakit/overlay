@@ -129,7 +129,7 @@ export function useOverlayElementAnimation({
 
   // Primitive dependencies on purpose: inline `animation` objects change identity
   // every render and must not restart a running animation.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: see above
+  // oxlint-disable react-hooks/exhaustive-deps -- see above
   useEffect(() => {
     if (!element || phase === "idle" || !animation.enabled) {
       return;
@@ -158,4 +158,5 @@ export function useOverlayElementAnimation({
     placement,
     reducedMotion,
   ]);
+  // oxlint-enable react-hooks/exhaustive-deps
 }

@@ -40,6 +40,7 @@ export const PopoverTitle = forwardRef<HTMLHeadingElement, PopoverTitleProps>(
       };
     }, [setTitleId, titleId]);
 
+    // oxlint-disable-next-line jsx-a11y/heading-has-content -- content is supplied through the spread rest props
     return <h2 {...rest} id={titleId} ref={ref} />;
   },
 );
@@ -98,6 +99,7 @@ export const PopoverClose = forwardRef<HTMLElement, PopoverCloseProps>(
     }
 
     return (
+      // oxlint-disable-next-line react/button-has-type -- `type` is a literal union with a "button" fallback
       <button {...shared} ref={refs} type={type ?? "button"}>
         {children}
       </button>

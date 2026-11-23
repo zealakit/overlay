@@ -415,7 +415,6 @@ export const DialogPopup = forwardRef<HTMLDivElement, DialogPopupProps>(
         <OverlayPortalContainerContext.Provider value={popupElement}>
           <DialogNestingContext.Provider value={nestingContext}>
             <DialogContentContext.Provider value={labelContext}>
-              {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: role may be overridden by specialized consumers such as alert dialogs */}
               <div
                 {...rest}
                 ref={refs}

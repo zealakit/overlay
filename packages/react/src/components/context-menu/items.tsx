@@ -278,7 +278,6 @@ export const ContextMenuRadioGroup = forwardRef<
   return (
     <ContextMenuGroupContext.Provider value={groupContext}>
       <ContextMenuRadioGroupContext.Provider value={context}>
-        {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: a radio group is labelled by its non-focusable label child */}
         <div
           {...rest}
           ref={forwardedRef}
@@ -395,7 +394,6 @@ export const ContextMenuGroup = forwardRef<
 
   return (
     <ContextMenuGroupContext.Provider value={context}>
-      {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: a group is labelled by its non-focusable label child */}
       <div
         {...rest}
         ref={forwardedRef}

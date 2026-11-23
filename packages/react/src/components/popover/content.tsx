@@ -199,6 +199,7 @@ export function PopoverPortal({
     return null;
   }
   if (disabled) {
+    // oxlint-disable-next-line react/jsx-no-useless-fragment -- `children` may be a fragment-safe list
     return <>{children}</>;
   }
   const target = container === undefined ? inheritedContainer : container;
@@ -489,7 +490,6 @@ export const PopoverPopup = forwardRef<HTMLDivElement, PopoverPopupProps>(
     return (
       <OverlayLayerContext.Provider value={layerContext}>
         <PopoverContentContext.Provider value={labelContext}>
-          {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: headless popup; role is consumer-owned */}
           <div
             {...rest}
             ref={refs}

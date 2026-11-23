@@ -171,6 +171,7 @@ function FormExample() {
               <PopoverClose className="example-close">Cancel</PopoverClose>
             </div>
           </form>
+          {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- the status live region is a paragraph in this example */}
           <p className="example-status" role="status">
             {message}
           </p>
@@ -333,6 +334,7 @@ function DialogFixture() {
     );
   }
 
+  // oxlint-disable jsx-a11y/prefer-tag-over-role -- this fixture intentionally renders a dialog-like div
   return (
     <div
       ref={setElement}
@@ -362,6 +364,7 @@ function DialogFixture() {
       </button>
     </div>
   );
+  // oxlint-enable jsx-a11y/prefer-tag-over-role
 }
 
 function DialogIntegrationExample() {
@@ -492,6 +495,7 @@ function ControlledExample() {
           </div>
         </PopoverContent>
       </Popover>
+      {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- the status live region is a paragraph in this example */}
       <p className="example-status" role="status">
         {log}
       </p>
