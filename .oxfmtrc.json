@@ -11,6 +11,7 @@
   "arrowParens": "always",
   "astro": true,
   "svelte": true,
+  "sortPackageJson": false,
   "ignorePatterns": [
     "**/node_modules/**",
     "**/dist/**",
