@@ -49,10 +49,7 @@ type RegistrationSnapshot = {
   dismissOnOutsidePress: boolean;
 };
 
-function resolveDocument(
-  element: Element | null,
-  reference: Element | null,
-): Document | null {
+function resolveDocument(element: Element | null, reference: Element | null): Document | null {
   const existing = element?.ownerDocument ?? reference?.ownerDocument;
   if (existing) {
     return existing;
@@ -60,10 +57,7 @@ function resolveDocument(
   return typeof document !== "undefined" ? document : null;
 }
 
-function sameSnapshot(
-  first: RegistrationSnapshot,
-  second: RegistrationSnapshot,
-): boolean {
+function sameSnapshot(first: RegistrationSnapshot, second: RegistrationSnapshot): boolean {
   return (
     first.element === second.element &&
     first.reference === second.reference &&
@@ -89,12 +83,8 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
   const parent = computed(() => toValue(options.parent) ?? null);
   const stack = computed(() => toValue(options.stack) ?? null);
   const disabled = computed(() => toValue(options.disabled) ?? false);
-  const dismissOnEscape = computed(
-    () => toValue(options.dismissOnEscape) ?? true,
-  );
-  const dismissOnOutsidePress = computed(
-    () => toValue(options.dismissOnOutsidePress) ?? true,
-  );
+  const dismissOnEscape = computed(() => toValue(options.dismissOnEscape) ?? true);
+  const dismissOnOutsidePress = computed(() => toValue(options.dismissOnOutsidePress) ?? true);
 
   const id = shallowRef<string | null>(null);
   const isTopmost = shallowRef(false);

@@ -28,8 +28,7 @@ export type OverlayPresence = {
 export type OverlayPresenceContextValue = OverlayPresence;
 
 /** Internal context shared by convenience Content trees and advanced parts. */
-export const OverlayPresenceContext =
-  createContext<OverlayPresenceContextValue | null>(null);
+export const OverlayPresenceContext = createContext<OverlayPresenceContextValue | null>(null);
 
 export function useOverlayPresenceContext(): OverlayPresenceContextValue | null {
   return useContext(OverlayPresenceContext);

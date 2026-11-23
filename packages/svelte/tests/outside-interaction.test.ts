@@ -74,9 +74,7 @@ test("supports configurable event type and target", () => {
   dispatchPointer(target);
   assert.equal(calls, 0);
 
-  target.dispatchEvent(
-    new window.MouseEvent("mousedown", { bubbles: true, button: 0 }),
-  );
+  target.dispatchEvent(new window.MouseEvent("mousedown", { bubbles: true, button: 0 }));
   assert.equal(calls, 1);
 
   action.update?.({
@@ -87,9 +85,7 @@ test("supports configurable event type and target", () => {
     eventType: ["mousedown", "mouseup"],
   });
 
-  target.dispatchEvent(
-    new window.MouseEvent("mouseup", { bubbles: true, button: 0 }),
-  );
+  target.dispatchEvent(new window.MouseEvent("mouseup", { bubbles: true, button: 0 }));
   assert.equal(calls, 2);
 
   action.destroy?.();

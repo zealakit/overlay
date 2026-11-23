@@ -52,9 +52,7 @@ function isDisabled(element: HTMLElement): boolean {
  * styles. Layout metrics are deliberately not required because non-browser DOM
  * implementations (and happy-dom in tests) do not lay out elements.
  */
-export function isFocusable(
-  element: Element | null | undefined,
-): element is HTMLElement {
+export function isFocusable(element: Element | null | undefined): element is HTMLElement {
   if (!element?.isConnected) {
     return false;
   }
@@ -71,9 +69,7 @@ export function isFocusable(
 
 /** Elements inside `container` that can receive focus, in DOM order. */
 export function getFocusableElements(container: Element): HTMLElement[] {
-  return [
-    ...container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-  ].filter(isFocusable);
+  return [...container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)].filter(isFocusable);
 }
 
 /**
@@ -115,11 +111,8 @@ export function restoreFocus(element: Element | null | undefined): boolean {
 }
 
 /** Resolve the deepest active element, including open shadow roots. */
-export function getActiveElement(
-  root?: Document | ShadowRoot | null,
-): Element | null {
-  const documentRef =
-    root ?? (typeof document !== "undefined" ? document : null);
+export function getActiveElement(root?: Document | ShadowRoot | null): Element | null {
+  const documentRef = root ?? (typeof document !== "undefined" ? document : null);
   if (!documentRef) {
     return null;
   }
@@ -191,9 +184,7 @@ function resolveTarget(
  * responsibilities. Use `shouldContain` or disable the parent controller when a
  * nested child layer needs its own containment.
  */
-export function createFocusContainment(
-  options: FocusContainmentOptions,
-): FocusContainment {
+export function createFocusContainment(options: FocusContainmentOptions): FocusContainment {
   let enabled = false;
   let disposed = false;
   let captured: Element | null = null;
@@ -201,9 +192,7 @@ export function createFocusContainment(
   let cleanups: Cleanup[] = [];
 
   const resolveContainer = (): Element | null =>
-    typeof options.container === "function"
-      ? options.container()
-      : options.container;
+    typeof options.container === "function" ? options.container() : options.container;
 
   const detach = (): void => {
     for (const cleanup of cleanups) {
@@ -289,11 +278,7 @@ export function createFocusContainment(
     }
 
     const target = event.target as Node | null;
-    if (
-      target &&
-      typeof target.nodeType === "number" &&
-      container.contains(target)
-    ) {
+    if (target && typeof target.nodeType === "number" && container.contains(target)) {
       return;
     }
 
@@ -332,9 +317,7 @@ export function createFocusContainment(
     }
 
     cleanups.push(listen<KeyboardEvent>(documentRef, "keydown", handleKeyDown));
-    cleanups.push(
-      listen<FocusEvent>(documentRef, "focusin", handleFocusIn, true),
-    );
+    cleanups.push(listen<FocusEvent>(documentRef, "focusin", handleFocusIn, true));
 
     if (initial) {
       focusInitial(container);

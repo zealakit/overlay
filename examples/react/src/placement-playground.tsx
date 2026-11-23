@@ -1,9 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import {
-  type Placement,
-  useEscapeKey,
-  usePositioner,
-} from "@zealakit/overlay-react";
+import { type Placement, useEscapeKey, usePositioner } from "@zealakit/overlay-react";
 
 type PlacementRailProps = {
   label: string;
@@ -20,13 +16,7 @@ const PLACEMENTS = {
   left: ["left-start", "left", "left-end"],
 } as const satisfies Record<string, readonly Placement[]>;
 
-function PlacementRail({
-  label,
-  placements,
-  selected,
-  side,
-  onSelect,
-}: PlacementRailProps) {
+function PlacementRail({ label, placements, selected, side, onSelect }: PlacementRailProps) {
   return (
     <fieldset className={`placement-rail placement-rail-${side}`}>
       <legend className="visually-hidden">{label} placements</legend>
@@ -78,16 +68,13 @@ export function PlacementPlayground() {
       };
 
   return (
-    <section
-      className="playground"
-      aria-labelledby="placement-playground-title"
-    >
+    <section className="playground" aria-labelledby="placement-playground-title">
       <div className="playground-heading">
         <div>
           <h2 id="placement-playground-title">Placement playground</h2>
           <p>
-            Choose one of the twelve placements around the reference. The
-            preview updates immediately.
+            Choose one of the twelve placements around the reference. The preview updates
+            immediately.
           </p>
         </div>
         <p className="placement-indicator" aria-live="polite">
@@ -126,9 +113,7 @@ export function PlacementPlayground() {
           >
             Reference element
           </button>
-          <span className="reference-hint">
-            {open ? "Click to close" : "Click to open"}
-          </span>
+          <span className="reference-hint">{open ? "Click to close" : "Click to open"}</span>
         </div>
 
         <PlacementRail
@@ -158,9 +143,7 @@ export function PlacementPlayground() {
         >
           <span>Floating preview</span>
           <strong>{renderedPlacement}</strong>
-          {renderedPlacement !== placement ? (
-            <small>requested {placement}</small>
-          ) : null}
+          {renderedPlacement !== placement ? <small>requested {placement}</small> : null}
         </div>
       ) : null}
     </section>

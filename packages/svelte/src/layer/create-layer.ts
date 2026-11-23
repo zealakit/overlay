@@ -42,10 +42,7 @@ type Snapshot = {
   dismissOnOutsidePress: boolean;
 };
 
-function resolveDocument(
-  element: Element | null,
-  reference: Element | null,
-): Document | null {
+function resolveDocument(element: Element | null, reference: Element | null): Document | null {
   const existing = element?.ownerDocument ?? reference?.ownerDocument;
   if (existing) {
     return existing;

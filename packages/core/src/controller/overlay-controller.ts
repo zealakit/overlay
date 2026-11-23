@@ -7,11 +7,7 @@ import {
   type FocusContainment,
 } from "../focus/focus.js";
 import { acquireSharedLayerStack } from "../layer/create-layer-stack.js";
-import type {
-  LayerStack,
-  LayerStackHandle,
-  LayerStackLease,
-} from "../types/layer.js";
+import type { LayerStack, LayerStackHandle, LayerStackLease } from "../types/layer.js";
 import { isEscapeKey } from "../events/keyboard.js";
 import { isPointerOutside } from "../events/pointer.js";
 import {
@@ -31,11 +27,7 @@ import { isBrowser } from "../utils/dom.js";
 import { listen } from "../lifecycle/index.js";
 import { getMenuItems } from "../menu/navigation.js";
 import { acquireModalBackground } from "../modal/background.js";
-import {
-  moveToPortal,
-  restorePortal,
-  type PortalState,
-} from "../portal/portal.js";
+import { moveToPortal, restorePortal, type PortalState } from "../portal/portal.js";
 import type { Cleanup } from "../types/lifecycle.js";
 import { getGlobalState } from "../utils/global-state.js";
 import { createOverlayAnimator } from "./animator.js";
@@ -62,10 +54,7 @@ export type {
 
 const idCounter = getGlobalState("overlay-id", () => ({ value: 0 }));
 
-function focusTarget(
-  content: HTMLElement,
-  target: OverlayFocusTarget | boolean,
-): void {
+function focusTarget(content: HTMLElement, target: OverlayFocusTarget | boolean): void {
   if (target === null || target === false) {
     return;
   }
@@ -88,13 +77,9 @@ function focusTarget(
  * It owns open state, positioning, layer registration, dismissal, focus, and
  * component-specific ARIA. It does not render markup or impose styles.
  */
-export function createOverlayController(
-  initial: OverlayControllerOptions,
-): OverlayController {
+export function createOverlayController(initial: OverlayControllerOptions): OverlayController {
   if (!isBrowser()) {
-    throw new Error(
-      "[overlay-core] createOverlayController requires a browser DOM.",
-    );
+    throw new Error("[overlay-core] createOverlayController requires a browser DOM.");
   }
 
   let options = initial;
@@ -102,8 +87,7 @@ export function createOverlayController(
   let controlledOpen = initial.open ?? internalOpen;
   let isControlled = initial.open !== undefined;
   let disabled = initial.disabled ?? false;
-  const contentId =
-    initial.content.id || `overlay-${++idCounter.value}-content`;
+  const contentId = initial.content.id || `overlay-${++idCounter.value}-content`;
   const doc = initial.content.ownerDocument;
   initial.content.id = contentId;
   if (initial.dir === "rtl") {
@@ -126,8 +110,7 @@ export function createOverlayController(
   let arrowElement: HTMLElement | null = null;
   let arrowSnapshot: ArrowSnapshot | null = null;
 
-  const arrowSupported = (): boolean =>
-    options.kind === "popover" || options.kind === "tooltip";
+  const arrowSupported = (): boolean => options.kind === "popover" || options.kind === "tooltip";
 
   const arrowPositionerOption = () =>
     arrowSupported() && options.arrow
@@ -212,9 +195,7 @@ export function createOverlayController(
       : createPositioner({
           reference: null,
           floating: null,
-          placement:
-            initial.placement ??
-            (initial.kind === "tooltip" ? "top" : "bottom-start"),
+          placement: initial.placement ?? (initial.kind === "tooltip" ? "top" : "bottom-start"),
           offset: initial.offset ?? 0,
           alignOffset: initial.alignOffset ?? 0,
           flip: initial.flip ?? true,
@@ -226,36 +207,34 @@ export function createOverlayController(
           arrow: arrowPositionerOption(),
         });
 
-  const unsubscribePosition = positioner.subscribe(
-    (result: PositionerResult) => {
-      latestResult = result;
-      if (!currentOpen() || options.kind === "dialog") {
-        return;
-      }
-      const parsed = parsePlacement(result.placement);
-      const { style } = options.content;
-      style.position = result.strategy;
-      style.left = `${result.x}px`;
-      style.top = `${result.y}px`;
-      style.visibility = "visible";
-      options.content.dataset.side = parsed.side;
-      options.content.dataset.align = parsed.align;
-      options.content.dataset.placement = result.placement;
-      if (arrowElement) {
-        applyArrowStyles(
-          arrowElement,
-          getArrowStyles({
-            placement: result.placement,
-            arrow: result.arrow,
-            size: options.arrow?.size,
-          }),
-        );
-      }
-      if (animator.pendingEnter) {
-        animator.playEnter(result.placement);
-      }
-    },
-  );
+  const unsubscribePosition = positioner.subscribe((result: PositionerResult) => {
+    latestResult = result;
+    if (!currentOpen() || options.kind === "dialog") {
+      return;
+    }
+    const parsed = parsePlacement(result.placement);
+    const { style } = options.content;
+    style.position = result.strategy;
+    style.left = `${result.x}px`;
+    style.top = `${result.y}px`;
+    style.visibility = "visible";
+    options.content.dataset.side = parsed.side;
+    options.content.dataset.align = parsed.align;
+    options.content.dataset.placement = result.placement;
+    if (arrowElement) {
+      applyArrowStyles(
+        arrowElement,
+        getArrowStyles({
+          placement: result.placement,
+          arrow: result.arrow,
+          size: options.arrow?.size,
+        }),
+      );
+    }
+    if (animator.pendingEnter) {
+      animator.playEnter(result.placement);
+    }
+  });
 
   const setTriggerOpenState = (open: boolean): void => {
     const trigger = options.trigger;
@@ -402,10 +381,7 @@ export function createOverlayController(
           if (!target) {
             return;
           }
-          if (
-            options.content.contains(target) ||
-            options.trigger.contains(target)
-          ) {
+          if (options.content.contains(target) || options.trigger.contains(target)) {
             return;
           }
           const element = target as Element;
@@ -430,8 +406,7 @@ export function createOverlayController(
       return;
     }
     const active = getActiveElement(doc);
-    const inside =
-      focusInside || (active !== null && options.content.contains(active));
+    const inside = focusInside || (active !== null && options.content.contains(active));
     focusInside = false;
     if (!inside && active !== null && active !== doc.body) {
       return;
@@ -451,9 +426,7 @@ export function createOverlayController(
       const states: PortalState[] = [];
       // A backdrop that wraps the content moves as one unit.
       const wrapped = options.backdrop?.contains(options.content) ?? false;
-      const contentState = wrapped
-        ? null
-        : moveToPortal(options.content, options.portal);
+      const contentState = wrapped ? null : moveToPortal(options.content, options.portal);
       if (contentState) {
         states.push(contentState);
       }
@@ -474,10 +447,7 @@ export function createOverlayController(
     setTriggerOpenState(true);
     if (options.kind === "tooltip") {
       const base = original.triggerDescribedBy?.trim();
-      options.trigger.setAttribute(
-        "aria-describedby",
-        [base, contentId].filter(Boolean).join(" "),
-      );
+      options.trigger.setAttribute("aria-describedby", [base, contentId].filter(Boolean).join(" "));
     }
     registerLayer();
     startDocumentListeners();
@@ -514,11 +484,7 @@ export function createOverlayController(
         }
       }
       const initialTarget =
-        options.initialFocus !== undefined
-          ? options.initialFocus
-          : modal
-            ? "container"
-            : null;
+        options.initialFocus !== undefined ? options.initialFocus : modal ? "container" : null;
       focusTarget(options.content, initialTarget);
       if (options.trapFocus ?? modal) {
         containment = createFocusContainment({
@@ -756,9 +722,7 @@ export function createOverlayController(
   };
 
   const triggerClick =
-    options.kind === "popover" || options.kind === "dialog"
-      ? handleTriggerClick
-      : null;
+    options.kind === "popover" || options.kind === "dialog" ? handleTriggerClick : null;
   if (triggerClick) {
     options.trigger.addEventListener("click", triggerClick);
   }

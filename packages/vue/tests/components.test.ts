@@ -2,12 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { mount } from "@vue/test-utils";
-import {
-  useContextMenu,
-  useDialog,
-  usePopover,
-  useTooltip,
-} from "../dist/index.js";
+import { useContextMenu, useDialog, usePopover, useTooltip } from "../dist/index.js";
 import { dispatchEscape, dispatchPointer, resetDom } from "./support/dom.ts";
 
 afterEach(() => {
@@ -15,9 +10,7 @@ afterEach(() => {
 });
 
 function click(element: Element): void {
-  element.dispatchEvent(
-    new window.MouseEvent("click", { bubbles: true, cancelable: true }),
-  );
+  element.dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true }));
 }
 
 function pointer(
@@ -46,16 +39,8 @@ test("Vue usePopover opens, dismisses, and updates reactive state", async () => 
       });
       return () =>
         h("div", [
-          h(
-            "button",
-            { ref: (el: unknown) => (trigger.value = el as HTMLElement) },
-            "Open",
-          ),
-          h(
-            "div",
-            { ref: (el: unknown) => (content.value = el as HTMLElement) },
-            "Popover",
-          ),
+          h("button", { ref: (el: unknown) => (trigger.value = el as HTMLElement) }, "Open"),
+          h("div", { ref: (el: unknown) => (content.value = el as HTMLElement) }, "Popover"),
         ]);
     },
   });
@@ -94,16 +79,8 @@ test("Vue useTooltip supports hover/focus and tooltip ARIA", async () => {
       });
       return () =>
         h("div", [
-          h(
-            "button",
-            { ref: (el: unknown) => (trigger.value = el as HTMLElement) },
-            "Info",
-          ),
-          h(
-            "div",
-            { ref: (el: unknown) => (content.value = el as HTMLElement) },
-            "Hint",
-          ),
+          h("button", { ref: (el: unknown) => (trigger.value = el as HTMLElement) }, "Info"),
+          h("div", { ref: (el: unknown) => (content.value = el as HTMLElement) }, "Hint"),
           h("span", { "data-open": String(tooltip.isOpen.value) }),
         ]);
     },
@@ -139,16 +116,8 @@ test("Vue useDialog handles modal focus, scroll, and cleanup", async () => {
       });
       return () =>
         h("div", [
-          h(
-            "button",
-            { ref: (el: unknown) => (trigger.value = el as HTMLElement) },
-            "Open",
-          ),
-          h(
-            "div",
-            { ref: (el: unknown) => (content.value = el as HTMLElement) },
-            "Dialog",
-          ),
+          h("button", { ref: (el: unknown) => (trigger.value = el as HTMLElement) }, "Open"),
+          h("div", { ref: (el: unknown) => (content.value = el as HTMLElement) }, "Dialog"),
           h("div", {
             ref: (el: unknown) => (backdrop.value = el as HTMLElement),
             "data-backdrop": "",
@@ -187,19 +156,11 @@ test("Vue useContextMenu opens at pointer and supports keyboard navigation", asy
       });
       return () =>
         h("div", [
-          h(
-            "div",
-            { ref: (el: unknown) => (trigger.value = el as HTMLElement) },
-            "Target",
-          ),
-          h(
-            "div",
-            { ref: (el: unknown) => (content.value = el as HTMLElement) },
-            [
-              h("div", { role: "menuitem" }, "Copy"),
-              h("div", { role: "menuitem" }, "Paste"),
-            ],
-          ),
+          h("div", { ref: (el: unknown) => (trigger.value = el as HTMLElement) }, "Target"),
+          h("div", { ref: (el: unknown) => (content.value = el as HTMLElement) }, [
+            h("div", { role: "menuitem" }, "Copy"),
+            h("div", { role: "menuitem" }, "Paste"),
+          ]),
           h("span", { "data-open": String(menu.isOpen.value) }),
         ]);
     },
@@ -260,11 +221,7 @@ test("Vue controlled open follows external state", async () => {
             },
             "Open",
           ),
-          h(
-            "div",
-            { ref: (el: unknown) => (content.value = el as HTMLElement) },
-            "Popover",
-          ),
+          h("div", { ref: (el: unknown) => (content.value = el as HTMLElement) }, "Popover"),
         ]);
     },
   });

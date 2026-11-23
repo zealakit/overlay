@@ -1,7 +1,7 @@
 <script lang="ts">
-import ArrowAnimationDemo from "./arrow-animation-demo.svelte";
-import ExampleCard from "./example-card.svelte";
-import Overlay from "./overlay.svelte";
+  import ArrowAnimationDemo from "./arrow-animation-demo.svelte";
+  import ExampleCard from "./example-card.svelte";
+  import Overlay from "./overlay.svelte";
 </script>
 
 <div class="example-grid">
@@ -19,8 +19,7 @@ import Overlay from "./overlay.svelte";
         <div>
           <h3>Basic popover</h3>
           <p>
-            This is a non-modal popover. Focus stays on the trigger unless you
-            configure otherwise.
+            This is a non-modal popover. Focus stays on the trigger unless you configure otherwise.
           </p>
         </div>
         <button type="button" class="example-close" onclick={close}>Close</button>

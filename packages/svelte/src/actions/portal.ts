@@ -1,8 +1,4 @@
-import {
-  moveToPortal,
-  restorePortal,
-  type PortalState,
-} from "@zealakit/overlay-core";
+import { moveToPortal, restorePortal, type PortalState } from "@zealakit/overlay-core";
 import type { Action } from "svelte/action";
 
 export type PortalActionParams = {
@@ -15,16 +11,11 @@ export type PortalActionParams = {
  * `use:portal` — move an element into a portal target for its lifetime and
  * restore its original position when destroyed.
  */
-export const portal: Action<HTMLElement, PortalActionParams | undefined> = (
-  node,
-  params,
-) => {
+export const portal: Action<HTMLElement, PortalActionParams | undefined> = (node, params) => {
   let current = params;
   let state: PortalState | null = null;
 
-  const resolveTarget = (
-    target: PortalActionParams["target"],
-  ): Element | null => {
+  const resolveTarget = (target: PortalActionParams["target"]): Element | null => {
     if (typeof target === "string") {
       return document.querySelector(target);
     }

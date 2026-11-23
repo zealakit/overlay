@@ -1,13 +1,8 @@
 <script lang="ts">
-import {
-  Tooltip,
-  TooltipArrow,
-  TooltipContent,
-  TooltipTrigger,
-} from "@zealakit/overlay-svelte";
-import ExampleCard from "./example-card.svelte";
+  import { Tooltip, TooltipArrow, TooltipContent, TooltipTrigger } from "@zealakit/overlay-svelte";
+  import ExampleCard from "./example-card.svelte";
 
-const PLACEMENTS = ["top", "right", "bottom", "left"] as const;
+  const PLACEMENTS = ["top", "right", "bottom", "left"] as const;
 </script>
 
 <div class="example-grid">

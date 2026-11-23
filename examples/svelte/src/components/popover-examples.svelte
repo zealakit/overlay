@@ -1,25 +1,25 @@
 <script lang="ts">
-import {
-  Popover,
-  PopoverArrow,
-  PopoverClose,
-  PopoverContent,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverTitle,
-  PopoverTrigger,
-} from "@zealakit/overlay-svelte";
-import ExampleCard from "./example-card.svelte";
+  import {
+    Popover,
+    PopoverArrow,
+    PopoverClose,
+    PopoverContent,
+    PopoverDescription,
+    PopoverHeader,
+    PopoverTitle,
+    PopoverTrigger,
+  } from "@zealakit/overlay-svelte";
+  import ExampleCard from "./example-card.svelte";
 
-const SIDES = ["top", "right", "bottom", "left"] as const;
-const ALIGNS = ["start", "center", "end"] as const;
-let side = $state<(typeof SIDES)[number]>("bottom");
-let align = $state<(typeof ALIGNS)[number]>("center");
-const placement = $derived(`${side}-${align}` as const);
+  const SIDES = ["top", "right", "bottom", "left"] as const;
+  const ALIGNS = ["start", "center", "end"] as const;
+  let side = $state<(typeof SIDES)[number]>("bottom");
+  let align = $state<(typeof ALIGNS)[number]>("center");
+  const placement = $derived(`${side}-${align}` as const);
 
-let open = $state(false);
-let log = $state("Closed");
-let message = $state("Nothing submitted yet.");
+  let open = $state(false);
+  let log = $state("Closed");
+  let message = $state("Nothing submitted yet.");
 </script>
 
 <div class="example-grid">
@@ -130,7 +130,10 @@ let message = $state("Nothing submitted yet.");
     </Popover>
   </ExampleCard>
 
-  <ExampleCard title="F. Arrow and animation" description="Opt in with the arrow and animation props.">
+  <ExampleCard
+    title="F. Arrow and animation"
+    description="Opt in with the arrow and animation props."
+  >
     <Popover offset={12} arrow arrowSize={12} animation={{ type: "expand", duration: 200 }}>
       <PopoverTrigger class="example-trigger">Open animated</PopoverTrigger>
       <PopoverContent class="example-popover aa-panel">

@@ -17,15 +17,8 @@ export {
   type UsePopoverReturn,
   type UseTooltipReturn,
 } from "./composables/use-components.js";
-export {
-  useEscapeKey,
-  type UseEscapeKeyOptions,
-} from "./composables/use-escape-key.js";
-export {
-  useLayer,
-  type UseLayerOptions,
-  type UseLayerReturn,
-} from "./composables/use-layer.js";
+export { useEscapeKey, type UseEscapeKeyOptions } from "./composables/use-escape-key.js";
+export { useLayer, type UseLayerOptions, type UseLayerReturn } from "./composables/use-layer.js";
 export {
   useOverlay,
   type OverlayStyles,

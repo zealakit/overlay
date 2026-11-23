@@ -23,6 +23,4 @@ export type ElementRef<T extends Element = Element> = T | null;
 export type ElementGetter<T extends Element = Element> = () => T | null;
 
 /** An element or a getter that resolves the current element. */
-export type ElementSource<T extends Element = Element> =
-  | ElementRef<T>
-  | ElementGetter<T>;
+export type ElementSource<T extends Element = Element> = ElementRef<T> | ElementGetter<T>;

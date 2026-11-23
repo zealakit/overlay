@@ -11,10 +11,7 @@ import "./dialog-examples.css";
 import "./context-menu-examples.css";
 import "./arrow-animation-examples.css";
 
-function query<T extends Element>(
-  selector: string,
-  root: ParentNode = document,
-): T {
+function query<T extends Element>(selector: string, root: ParentNode = document): T {
   const element = root.querySelector<T>(selector);
   if (!element) {
     throw new Error(`Example markup is missing ${selector}`);
@@ -86,10 +83,7 @@ let renderedPlacement: string = playgroundPlacement;
 function syncPlayground(): void {
   for (const [placement, button] of railButtons) {
     button.dataset.active = String(placement === playgroundPlacement);
-    button.setAttribute(
-      "aria-pressed",
-      String(placement === playgroundPlacement),
-    );
+    button.setAttribute("aria-pressed", String(placement === playgroundPlacement));
   }
   query("#pg-placement").textContent = renderedPlacement;
   query("#pg-label").textContent = renderedPlacement;
@@ -213,9 +207,7 @@ for (const side of SIDES) {
 function syncPlacementCard(): void {
   query("#pl-label").textContent = `${plSide} / ${plAlign}`;
   for (const button of pickerButtons) {
-    button.dataset.active = String(
-      button.textContent === `${plSide}-${plAlign}`,
-    );
+    button.dataset.active = String(button.textContent === `${plSide}-${plAlign}`);
   }
   overlay("pl-overlay").setOptions({
     placement: `${plSide}-${plAlign}` as Placement,
@@ -233,14 +225,10 @@ query<HTMLFormElement>("#pop-form").addEventListener("submit", (event) => {
 const controlledHost = query<HTMLElement>("#ctl-overlay");
 const controlledLog = query("#ctl-log");
 controlledHost.addEventListener("overlay-change", (event) => {
-  const { open, reason } = (
-    event as CustomEvent<{ open: boolean; reason: string }>
-  ).detail;
+  const { open, reason } = (event as CustomEvent<{ open: boolean; reason: string }>).detail;
   controlledLog.textContent = `${open ? "open" : "closed"} · ${reason}`;
 });
-query("#ctl-open").addEventListener("click", () =>
-  overlay("ctl-overlay").open(),
-);
+query("#ctl-open").addEventListener("click", () => overlay("ctl-overlay").open());
 query("#ctl-close").addEventListener("click", () => {
   overlay("ctl-overlay").close();
   controlledLog.textContent = "closed · programmatic";
@@ -319,8 +307,7 @@ background.addEventListener("click", () => {
 
 query("#cm-basic").addEventListener("overlay-select", (event) => {
   const { item } = (event as CustomEvent<{ item: HTMLElement }>).detail;
-  query("#cm-last").textContent =
-    `Last action: ${item.textContent?.trim() ?? ""}`;
+  query("#cm-last").textContent = `Last action: ${item.textContent?.trim() ?? ""}`;
 });
 query("#cm-child-select").addEventListener("overlay-select", () => {
   overlay("child-dialog").open();
@@ -333,9 +320,7 @@ query("#cm-child-select").addEventListener("overlay-select", () => {
 function scrollToHash(): void {
   const id = window.location.hash.replace(/^#/, "");
   if (id) {
-    requestAnimationFrame(() =>
-      document.getElementById(id)?.scrollIntoView({ block: "start" }),
-    );
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
   }
 }
 scrollToHash();

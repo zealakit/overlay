@@ -19,20 +19,8 @@ import {
   TooltipTrigger,
   useLayer,
 } from "../dist/index.js";
-import {
-  act,
-  cleanup,
-  fireEvent,
-  render,
-  waitFor,
-} from "@testing-library/react";
-import {
-  dispatchEscape,
-  dispatchPointer,
-  resetDom,
-  setBox,
-  setViewport,
-} from "./support/dom.ts";
+import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
+import { dispatchEscape, dispatchPointer, resetDom, setBox, setViewport } from "./support/dom.ts";
 
 afterEach(() => {
   cleanup();
@@ -166,18 +154,8 @@ test("uses a provider's shared delay and skip-delay window", async () => {
     h(
       "div",
       null,
-      h(
-        Tooltip,
-        null,
-        h(TooltipTrigger, null, "First"),
-        h(TooltipContent, null, "First hint"),
-      ),
-      h(
-        Tooltip,
-        null,
-        h(TooltipTrigger, null, "Second"),
-        h(TooltipContent, null, "Second hint"),
-      ),
+      h(Tooltip, null, h(TooltipTrigger, null, "First"), h(TooltipContent, null, "First hint")),
+      h(Tooltip, null, h(TooltipTrigger, null, "Second"), h(TooltipContent, null, "Second hint")),
     ),
   );
   render(provider);
@@ -186,15 +164,11 @@ test("uses a provider's shared delay and skip-delay window", async () => {
 
   fireEvent.pointerEnter(first, { pointerType: "mouse" });
   assert.equal(getTooltip(), null);
-  await waitFor(() =>
-    assert.match(getTooltip()?.textContent ?? "", /First hint/),
-  );
+  await waitFor(() => assert.match(getTooltip()?.textContent ?? "", /First hint/));
 
   fireEvent.pointerLeave(first);
   fireEvent.pointerEnter(second, { pointerType: "mouse" });
-  await waitFor(() =>
-    assert.match(getTooltip()?.textContent ?? "", /Second hint/),
-  );
+  await waitFor(() => assert.match(getTooltip()?.textContent ?? "", /Second hint/));
 });
 
 test("close delay is configurable and the provider is optional", async () => {
@@ -363,10 +337,7 @@ test("supports all physical sides, offsets, and that positioning props stay off 
     ["right", "end"],
   ] as const;
 
-  function Example(props: {
-    side: (typeof sides)[number][0];
-    align: (typeof sides)[number][1];
-  }) {
+  function Example(props: { side: (typeof sides)[number][0]; align: (typeof sides)[number][1] }) {
     return h(
       Tooltip,
       { defaultOpen: true },
@@ -447,12 +418,11 @@ test("RTL alignment follows direction while physical sides stay physical", async
 
 test("supports custom trigger components without nesting interactive elements", async () => {
   const ref = { current: null as HTMLButtonElement | null };
-  const CustomButton = forwardRef<
-    HTMLButtonElement,
-    ButtonHTMLAttributes<HTMLButtonElement>
-  >(function CustomButton(props, forwardedRef) {
-    return h("button", { ...props, ref: forwardedRef, type: "button" });
-  });
+  const CustomButton = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(
+    function CustomButton(props, forwardedRef) {
+      return h("button", { ...props, ref: forwardedRef, type: "button" });
+    },
+  );
 
   render(
     h(
@@ -495,9 +465,7 @@ test("works inside a Popover and preserves Popover Escape priority", async () =>
     ),
   );
 
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popover']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popover']")));
   const trigger = getTrigger("Tooltip in popover");
   await act(async () => {
     trigger.focus();
@@ -629,18 +597,14 @@ test("supports the disabled-button wrapper pattern without enabling the button",
     ),
   );
 
-  const wrapper = document.querySelector(
-    "[data-testid='disabled-wrapper']",
-  ) as HTMLElement;
+  const wrapper = document.querySelector("[data-testid='disabled-wrapper']") as HTMLElement;
   assert.ok(wrapper);
   assert.equal(wrapper.querySelector("button")?.disabled, true);
   await act(async () => {
     wrapper.focus();
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.match(getTooltip()?.textContent ?? "", /unavailable/),
-  );
+  await waitFor(() => assert.match(getTooltip()?.textContent ?? "", /unavailable/));
   assert.equal(wrapper.querySelector("button")?.disabled, true);
 });
 
@@ -717,22 +681,12 @@ test("supports separate nested providers with independent behavior", async () =>
       h(
         TooltipProvider,
         { delay: 0, closeDelay: 0 },
-        h(
-          Tooltip,
-          null,
-          h(TooltipTrigger, null, "Provider A"),
-          h(TooltipContent, null, "A hint"),
-        ),
+        h(Tooltip, null, h(TooltipTrigger, null, "Provider A"), h(TooltipContent, null, "A hint")),
       ),
       h(
         TooltipProvider,
         { delay: 0, closeDelay: 0 },
-        h(
-          Tooltip,
-          null,
-          h(TooltipTrigger, null, "Provider B"),
-          h(TooltipContent, null, "B hint"),
-        ),
+        h(Tooltip, null, h(TooltipTrigger, null, "Provider B"), h(TooltipContent, null, "B hint")),
       ),
     ),
   );

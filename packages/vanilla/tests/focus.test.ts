@@ -1,11 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import {
-  focusElement,
-  focusFirst,
-  getFocusableElements,
-  restoreFocus,
-} from "../dist/index.js";
+import { focusElement, focusFirst, getFocusableElements, restoreFocus } from "../dist/index.js";
 import { resetDom } from "./support/dom.ts";
 
 beforeEach(resetDom);

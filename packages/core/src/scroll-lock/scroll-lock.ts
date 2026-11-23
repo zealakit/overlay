@@ -8,10 +8,7 @@ type ScrollLockState = {
   htmlOverflow: string;
 };
 
-const states = getGlobalState(
-  "scroll-lock",
-  () => new WeakMap<Document, ScrollLockState>(),
-);
+const states = getGlobalState("scroll-lock", () => new WeakMap<Document, ScrollLockState>());
 
 function resolveDocument(documentRef?: Document): Document | null {
   if (documentRef?.body) {
@@ -42,9 +39,7 @@ export function lockBodyScroll(documentRef?: Document): Cleanup {
 
   let state = states.get(document_);
   if (!state) {
-    const scrollbarGap = view
-      ? Math.max(0, view.innerWidth - root.clientWidth)
-      : 0;
+    const scrollbarGap = view ? Math.max(0, view.innerWidth - root.clientWidth) : 0;
     const currentPadding = view
       ? Number.parseFloat(view.getComputedStyle(body).paddingRight) || 0
       : 0;

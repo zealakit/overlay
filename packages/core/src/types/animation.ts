@@ -41,9 +41,7 @@ export type AnimationContext = {
   transformOrigin: string;
 };
 
-export type CustomKeyframes =
-  | Keyframe[]
-  | ((context: AnimationContext) => Keyframe[]);
+export type CustomKeyframes = Keyframe[] | ((context: AnimationContext) => Keyframe[]);
 
 /**
  * Web Animations keyframes. Omit `exit` to play `enter` in reverse.
@@ -56,9 +54,7 @@ export type CustomAnimationKeyframes = {
 
 export type CustomAnimation = CustomAnimationClasses | CustomAnimationKeyframes;
 
-export function isCustomClasses(
-  custom: CustomAnimation,
-): custom is CustomAnimationClasses {
+export function isCustomClasses(custom: CustomAnimation): custom is CustomAnimationClasses {
   return typeof custom.enter === "string";
 }
 
@@ -98,9 +94,7 @@ export const DEFAULT_ANIMATION_EASING: AnimationEasing = "ease-in-out";
 
 function finiteNonNegative(value: number, name: string): number {
   if (!Number.isFinite(value) || value < 0) {
-    throw new RangeError(
-      `[overlay-core] animation.${name} must be a finite non-negative number.`,
-    );
+    throw new RangeError(`[overlay-core] animation.${name} must be a finite non-negative number.`);
   }
   return value;
 }
@@ -110,26 +104,20 @@ function nonEmptyString(value: unknown): value is string {
 }
 
 function validKeyframes(value: unknown): boolean {
-  return (
-    typeof value === "function" || (Array.isArray(value) && value.length > 0)
-  );
+  return typeof value === "function" || (Array.isArray(value) && value.length > 0);
 }
 
-function validCustom(
-  custom: CustomAnimation | undefined,
-): CustomAnimation | null {
+function validCustom(custom: CustomAnimation | undefined): CustomAnimation | null {
   if (!custom) {
     return null;
   }
   if (typeof custom.enter === "string") {
-    return nonEmptyString(custom.enter) &&
-      nonEmptyString((custom as CustomAnimationClasses).exit)
+    return nonEmptyString(custom.enter) && nonEmptyString((custom as CustomAnimationClasses).exit)
       ? custom
       : null;
   }
   const exit = (custom as CustomAnimationKeyframes).exit;
-  return validKeyframes(custom.enter) &&
-    (exit === undefined || validKeyframes(exit))
+  return validKeyframes(custom.enter) && (exit === undefined || validKeyframes(exit))
     ? custom
     : null;
 }
@@ -168,19 +156,14 @@ export function normalizeAnimationConfig(
     );
   }
   if (typeof config.easing === "string" && !config.easing.trim()) {
-    throw new Error(
-      "[overlay-core] animation.easing must be a non-empty CSS timing function.",
-    );
+    throw new Error("[overlay-core] animation.easing must be a non-empty CSS timing function.");
   }
 
   return {
     enabled: true,
     type,
     direction: config.direction ?? "auto",
-    duration: finiteNonNegative(
-      config.duration ?? DEFAULT_ANIMATION_DURATION,
-      "duration",
-    ),
+    duration: finiteNonNegative(config.duration ?? DEFAULT_ANIMATION_DURATION, "duration"),
     delay: finiteNonNegative(config.delay ?? DEFAULT_ANIMATION_DELAY, "delay"),
     easing: config.easing ?? DEFAULT_ANIMATION_EASING,
     custom,

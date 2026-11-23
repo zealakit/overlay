@@ -1,19 +1,7 @@
-export {
-  escapeKey,
-  type EscapeKeyActionParams,
-} from "./actions/escape-key.js";
-export {
-  floating,
-  type FloatingActionParams,
-} from "./actions/floating.js";
-export {
-  layer,
-  type LayerActionParams,
-} from "./actions/layer.js";
-export {
-  overlay,
-  type OverlayActionParams,
-} from "./actions/overlay.js";
+export { escapeKey, type EscapeKeyActionParams } from "./actions/escape-key.js";
+export { floating, type FloatingActionParams } from "./actions/floating.js";
+export { layer, type LayerActionParams } from "./actions/layer.js";
+export { overlay, type OverlayActionParams } from "./actions/overlay.js";
 export {
   outsideInteraction,
   type OutsideInteractionActionParams,

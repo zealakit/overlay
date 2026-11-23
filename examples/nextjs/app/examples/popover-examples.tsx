@@ -1,10 +1,4 @@
-import {
-  forwardRef,
-  useEffect,
-  useState,
-  type ButtonHTMLAttributes,
-  type ReactNode,
-} from "react";
+import { forwardRef, useEffect, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
 import {
   Popover,
   PopoverClose,
@@ -49,8 +43,8 @@ function BasicExample() {
           <PopoverHeader>
             <PopoverTitle>Basic popover</PopoverTitle>
             <PopoverDescription>
-              This is a non-modal popover. Focus stays on the trigger unless you
-              configure otherwise.
+              This is a non-modal popover. Focus stays on the trigger unless you configure
+              otherwise.
             </PopoverDescription>
           </PopoverHeader>
           <PopoverClose className="example-close">Close</PopoverClose>
@@ -73,9 +67,7 @@ function PlacementExample() {
       description="All twelve physical placements. Open the popover, then change placement. Outside dismissal is disabled so the controls can be used while it stays open."
     >
       <Popover dismissOnOutsidePress={false}>
-        <PopoverTrigger className="example-trigger">
-          Open placement
-        </PopoverTrigger>
+        <PopoverTrigger className="example-trigger">Open placement</PopoverTrigger>
         <PopoverContent
           className="example-popover"
           side={side}
@@ -86,9 +78,7 @@ function PlacementExample() {
           <strong>
             {side} / {align}
           </strong>
-          <p className="example-small">
-            Change the placement while the popover is open.
-          </p>
+          <p className="example-small">Change the placement while the popover is open.</p>
         </PopoverContent>
       </Popover>
 
@@ -181,12 +171,11 @@ function FormExample() {
   );
 }
 
-const CustomButton = forwardRef<
-  HTMLButtonElement,
-  ButtonHTMLAttributes<HTMLButtonElement>
->(function CustomButton(props, ref) {
-  return <button {...props} ref={ref} type="button" />;
-});
+const CustomButton = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(
+  function CustomButton(props, ref) {
+    return <button {...props} ref={ref} type="button" />;
+  },
+);
 
 function CustomTriggerExample() {
   return (
@@ -197,9 +186,7 @@ function CustomTriggerExample() {
       <div className="example-actions">
         <Popover>
           <PopoverTrigger asChild>
-            <CustomButton className="example-trigger">
-              Custom button
-            </CustomButton>
+            <CustomButton className="example-trigger">Custom button</CustomButton>
           </PopoverTrigger>
           <PopoverContent className="example-popover">
             Opened by a custom button component.
@@ -208,17 +195,11 @@ function CustomTriggerExample() {
 
         <Popover>
           <PopoverTrigger asChild>
-            <button
-              type="button"
-              className="icon-button"
-              aria-label="More actions"
-            >
+            <button type="button" className="icon-button" aria-label="More actions">
               <span aria-hidden="true">⋯</span>
             </button>
           </PopoverTrigger>
-          <PopoverContent className="example-popover">
-            Icon-only trigger content.
-          </PopoverContent>
+          <PopoverContent className="example-popover">Icon-only trigger content.</PopoverContent>
         </Popover>
       </div>
     </ExampleCard>
@@ -263,18 +244,11 @@ function SeparateAnchorExample() {
       description="The trigger and the positioning reference are different elements using the Content anchor prop."
     >
       <div className="example-actions">
-        <button
-          ref={setAnchor}
-          type="button"
-          className="anchor-target"
-          id="separate-anchor"
-        >
+        <button ref={setAnchor} type="button" className="anchor-target" id="separate-anchor">
           Anchor target
         </button>
         <Popover>
-          <PopoverTrigger className="example-trigger">
-            Open anchored
-          </PopoverTrigger>
+          <PopoverTrigger className="example-trigger">Open anchored</PopoverTrigger>
           <PopoverContent
             anchor={anchor}
             className="example-popover"
@@ -301,9 +275,7 @@ function NestedExample() {
         <PopoverContent className="example-popover">
           <p>Parent popover</p>
           <Popover>
-            <PopoverTrigger className="example-trigger">
-              Open child
-            </PopoverTrigger>
+            <PopoverTrigger className="example-trigger">Open child</PopoverTrigger>
             <PopoverContent className="example-popover example-child">
               Child popover. Escape closes this layer first.
             </PopoverContent>
@@ -324,11 +296,7 @@ function DialogFixture() {
 
   if (!open) {
     return (
-      <button
-        type="button"
-        className="example-trigger"
-        onClick={() => setOpen(true)}
-      >
+      <button type="button" className="example-trigger" onClick={() => setOpen(true)}>
         Reopen dialog fixture
       </button>
     );
@@ -336,30 +304,19 @@ function DialogFixture() {
 
   // oxlint-disable jsx-a11y/prefer-tag-over-role -- this fixture intentionally renders a dialog-like div
   return (
-    <div
-      ref={setElement}
-      className="dialog-fixture"
-      role="dialog"
-      aria-label="Dialog fixture"
-    >
+    <div ref={setElement} className="dialog-fixture" role="dialog" aria-label="Dialog fixture">
       <strong>Dialog-like layer fixture</strong>
       <p className="example-small">
-        Not a Dialog component; this fixture uses the public useLayer API to
-        verify Popover layer order.
+        Not a Dialog component; this fixture uses the public useLayer API to verify Popover layer
+        order.
       </p>
       <Popover parentLayer={layer.handle}>
-        <PopoverTrigger className="example-trigger">
-          Open popover in dialog
-        </PopoverTrigger>
+        <PopoverTrigger className="example-trigger">Open popover in dialog</PopoverTrigger>
         <PopoverContent className="example-popover">
           This popover is a child layer of the fixture.
         </PopoverContent>
       </Popover>
-      <button
-        type="button"
-        className="example-close"
-        onClick={() => setOpen(false)}
-      >
+      <button type="button" className="example-close" onClick={() => setOpen(false)}>
         Close dialog fixture
       </button>
     </div>
@@ -392,31 +349,20 @@ function PortalExample() {
 
       <div className="example-actions">
         <Popover>
-          <PopoverTrigger className="example-trigger">
-            Default portal
-          </PopoverTrigger>
-          <PopoverContent className="example-popover">
-            Rendered into document.body.
-          </PopoverContent>
+          <PopoverTrigger className="example-trigger">Default portal</PopoverTrigger>
+          <PopoverContent className="example-popover">Rendered into document.body.</PopoverContent>
         </Popover>
 
         <Popover>
-          <PopoverTrigger className="example-trigger">
-            Custom portal
-          </PopoverTrigger>
-          <PopoverContent
-            className="example-popover"
-            portal={container ?? undefined}
-          >
+          <PopoverTrigger className="example-trigger">Custom portal</PopoverTrigger>
+          <PopoverContent className="example-popover" portal={container ?? undefined}>
             Rendered into the custom container.
           </PopoverContent>
         </Popover>
 
         <div className="inline-portal">
           <Popover>
-            <PopoverTrigger className="example-trigger">
-              No portal
-            </PopoverTrigger>
+            <PopoverTrigger className="example-trigger">No portal</PopoverTrigger>
             <PopoverContent className="example-popover" portal={false}>
               Rendered inline in the example card.
             </PopoverContent>
@@ -461,11 +407,7 @@ function ControlledExample() {
       description="The parent owns open state. Trigger and dismiss interactions call onOpenChange with a reason."
     >
       <div className="example-actions">
-        <button
-          type="button"
-          className="example-trigger"
-          onClick={() => setOpen(true)}
-        >
+        <button type="button" className="example-trigger" onClick={() => setOpen(true)}>
           Open programmatically
         </button>
       </div>
@@ -476,9 +418,7 @@ function ControlledExample() {
           setLog(`${next ? "open" : "closed"} · ${reason}`);
         }}
       >
-        <PopoverTrigger className="example-trigger">
-          Controlled trigger
-        </PopoverTrigger>
+        <PopoverTrigger className="example-trigger">Controlled trigger</PopoverTrigger>
         <PopoverContent className="example-popover">
           Controlled content.
           <div className="example-actions">
@@ -526,13 +466,8 @@ function LongContentExample() {
       description="Content can scroll, grow, and change asynchronously without dismissing the popover."
     >
       <Popover>
-        <PopoverTrigger className="example-trigger">
-          Open long content
-        </PopoverTrigger>
-        <PopoverContent
-          className="example-popover"
-          style={{ maxHeight: 190, overflowY: "auto" }}
-        >
+        <PopoverTrigger className="example-trigger">Open long content</PopoverTrigger>
+        <PopoverContent className="example-popover" style={{ maxHeight: 190, overflowY: "auto" }}>
           <strong>Items</strong>
           <ul className="long-list">
             {Array.from({ length: count }, (_, index) => {

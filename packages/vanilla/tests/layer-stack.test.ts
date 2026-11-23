@@ -67,10 +67,7 @@ test("supports parent-child layers and removes descendants", () => {
 
 test("rejects unknown parent handles", () => {
   const stack = createLayerStack({ document });
-  assert.throws(
-    () => stack.register({ parent: fakeHandle("missing") }),
-    /Unknown parent layer/,
-  );
+  assert.throws(() => stack.register({ parent: fakeHandle("missing") }), /Unknown parent layer/);
   stack.dispose();
 });
 

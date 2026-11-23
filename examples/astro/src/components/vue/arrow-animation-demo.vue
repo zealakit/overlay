@@ -52,20 +52,26 @@ const animation = computed(() =>
       <label>
         Type
         <select v-model="kind">
-          <option>fade</option><option>expand</option><option>custom</option>
+          <option>fade</option>
+          <option>expand</option>
+          <option>custom</option>
         </select>
       </label>
       <label>
         Direction
         <select v-model="direction">
-          <option>auto</option><option>up</option><option>down</option>
-          <option>left</option><option>right</option>
+          <option>auto</option>
+          <option>up</option>
+          <option>down</option>
+          <option>left</option>
+          <option>right</option>
         </select>
       </label>
       <label>
         Easing
         <select v-model="easing">
-          <option>ease-in-out</option><option>linear</option>
+          <option>ease-in-out</option>
+          <option>linear</option>
         </select>
       </label>
       <label>

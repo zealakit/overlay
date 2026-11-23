@@ -1,23 +1,12 @@
 import type { LayerStack, LayerStackHandle } from "../types/layer.js";
 import type { AnimationSetting } from "../types/animation.js";
-import type {
-  PositionerBoundary,
-  PositionerResult,
-} from "../types/positioner.js";
+import type { PositionerBoundary, PositionerResult } from "../types/positioner.js";
 import type { DismissReason, Placement, Strategy } from "../types/index.js";
 import type { Cleanup } from "../types/lifecycle.js";
 
-export type OverlayControllerKind =
-  | "popover"
-  | "tooltip"
-  | "dialog"
-  | "context-menu";
+export type OverlayControllerKind = "popover" | "tooltip" | "dialog" | "context-menu";
 
-export type OverlayChangeReason =
-  | DismissReason
-  | "trigger"
-  | "select"
-  | "programmatic";
+export type OverlayChangeReason = DismissReason | "trigger" | "select" | "programmatic";
 
 export type OverlayFocusTarget = "container" | "first" | Element | null;
 
@@ -92,10 +81,7 @@ export type OverlayController = {
   readonly isOpen: boolean;
   open(reason?: OverlayChangeReason): void;
   /** Set an explicit context-menu point (null anchors to the trigger). */
-  openAt(
-    point: { x: number; y: number } | null,
-    reason?: OverlayChangeReason,
-  ): void;
+  openAt(point: { x: number; y: number } | null, reason?: OverlayChangeReason): void;
   close(reason?: OverlayChangeReason): void;
   toggle(reason?: OverlayChangeReason): void;
   /** Reflect controlled external visibility without emitting onOpenChange. */

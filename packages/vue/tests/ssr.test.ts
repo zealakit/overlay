@@ -37,11 +37,10 @@ test("Vue adapter imports and renders on the server without browser globals", ()
     }));
   `;
 
-  const output = execFileSync(
-    process.execPath,
-    ["--input-type=module", "--eval", script],
-    { cwd: packageRoot, encoding: "utf8" },
-  );
+  const output = execFileSync(process.execPath, ["--input-type=module", "--eval", script], {
+    cwd: packageRoot,
+    encoding: "utf8",
+  });
 
   const result = JSON.parse(output.trim()) as {
     window: string;
@@ -51,8 +50,5 @@ test("Vue adapter imports and renders on the server without browser globals", ()
 
   assert.equal(result.window, "undefined");
   assert.equal(result.document, "undefined");
-  assert.match(
-    result.html.replace(/<!--[^>]*-->/g, ""),
-    /true\|bottom\|null\|null/,
-  );
+  assert.match(result.html.replace(/<!--[^>]*-->/g, ""), /true\|bottom\|null\|null/);
 });

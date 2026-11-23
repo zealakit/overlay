@@ -81,10 +81,7 @@ export function ContextMenu({
   );
 
   const openAt = useCallback(
-    (
-      nextPoint: ContextMenuPoint | null,
-      reason: ContextMenuChangeReason = "trigger",
-    ) => {
+    (nextPoint: ContextMenuPoint | null, reason: ContextMenuChangeReason = "trigger") => {
       if (disabled) {
         return;
       }
@@ -121,22 +118,8 @@ export function ContextMenu({
       openAt,
       close,
     }),
-    [
-      close,
-      dir,
-      disabled,
-      id,
-      isOpen,
-      openAt,
-      point,
-      resolvedParentLayer,
-      triggerElement,
-    ],
+    [close, dir, disabled, id, isOpen, openAt, point, resolvedParentLayer, triggerElement],
   );
 
-  return (
-    <ContextMenuContext.Provider value={contextValue}>
-      {children}
-    </ContextMenuContext.Provider>
-  );
+  return <ContextMenuContext.Provider value={contextValue}>{children}</ContextMenuContext.Provider>;
 }

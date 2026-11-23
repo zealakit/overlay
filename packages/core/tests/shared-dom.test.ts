@@ -131,8 +131,5 @@ test("isSamePositionerResult compares position, placement, and strategy", () => 
   assert.equal(isSamePositionerResult(null, result), false);
   assert.equal(isSamePositionerResult(result, { ...result }), true);
   assert.equal(isSamePositionerResult(result, { ...result, x: 2 }), false);
-  assert.equal(
-    isSamePositionerResult(result, { ...result, placement: "top" }),
-    false,
-  );
+  assert.equal(isSamePositionerResult(result, { ...result, placement: "top" }), false);
 });

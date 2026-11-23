@@ -26,10 +26,7 @@ function toLayerOptions(params: LayerActionParams | undefined): LayerOptions {
  * `onRegistered` exposes the handle (for nesting); `onTopmostChange` reports
  * ordering changes. The action is cleaned up automatically on destroy.
  */
-export const layer: Action<HTMLElement, LayerActionParams | undefined> = (
-  node,
-  params,
-) => {
+export const layer: Action<HTMLElement, LayerActionParams | undefined> = (node, params) => {
   let current = params;
   const controller = createLayer({ ...toLayerOptions(params), element: node });
 

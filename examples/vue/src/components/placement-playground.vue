@@ -1,9 +1,5 @@
 <script setup lang="ts">
-import {
-  type Placement,
-  useEscapeKey,
-  usePositioner,
-} from "@zealakit/overlay-vue";
+import { type Placement, useEscapeKey, usePositioner } from "@zealakit/overlay-vue";
 import { type CSSProperties, computed, ref } from "vue";
 
 const PLACEMENTS = {
@@ -58,8 +54,7 @@ const floatingStyle = computed<CSSProperties>(() =>
       <div>
         <h2 id="placement-playground-title">Placement playground</h2>
         <p>
-          Choose one of the twelve placements around the reference. The preview
-          updates immediately.
+          Choose one of the twelve placements around the reference. The preview updates immediately.
         </p>
       </div>
       <p class="placement-indicator" aria-live="polite">

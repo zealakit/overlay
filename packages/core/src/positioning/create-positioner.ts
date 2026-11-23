@@ -57,12 +57,8 @@ function resolveOptions(patch: Partial<PositionerOptions>): ResolvedOptions {
 }
 
 /** Drop `undefined` entries so a partial update cannot reset unrelated options. */
-function definedOptions(
-  patch: Partial<PositionerOptions>,
-): Partial<PositionerOptions> {
-  const entries = Object.entries(patch).filter(
-    ([, value]) => value !== undefined,
-  );
+function definedOptions(patch: Partial<PositionerOptions>): Partial<PositionerOptions> {
+  const entries = Object.entries(patch).filter(([, value]) => value !== undefined);
   return Object.fromEntries(entries) as Partial<PositionerOptions>;
 }
 
@@ -93,19 +89,14 @@ function toClientRect(rect: Rect): {
  *
  * The engine is an implementation detail; core only promises `x/y/width/height`.
  */
-function toEngineReference(
-  reference: ReferenceElement,
-): EngineReferenceElement {
+function toEngineReference(reference: ReferenceElement): EngineReferenceElement {
   if (isElement(reference)) {
     return reference;
   }
 
   return {
-    getBoundingClientRect: () =>
-      toClientRect(reference.getBoundingClientRect()),
-    ...(reference.contextElement
-      ? { contextElement: reference.contextElement }
-      : {}),
+    getBoundingClientRect: () => toClientRect(reference.getBoundingClientRect()),
+    ...(reference.contextElement ? { contextElement: reference.contextElement } : {}),
   };
 }
 
@@ -115,9 +106,7 @@ function toEngineReference(
  * Collision handling (flip/shift) is delegated to Floating UI but never leaks
  * through this API; adapters only see coordinates, placement, and strategy.
  */
-export function createPositioner(
-  initial: CreatePositionerOptions = {},
-): Positioner {
+export function createPositioner(initial: CreatePositionerOptions = {}): Positioner {
   let reference: ReferenceElement | null = initial.reference ?? null;
   let floating: FloatingElement | null = initial.floating ?? null;
   let options = resolveOptions(initial);
@@ -145,10 +134,7 @@ export function createPositioner(
 
     try {
       const placement = parsePlacement(options.placement).placement;
-      const boundary =
-        options.boundary === "viewport"
-          ? "clippingAncestors"
-          : options.boundary;
+      const boundary = options.boundary === "viewport" ? "clippingAncestors" : options.boundary;
       const rootBoundary = "viewport";
 
       const middleware = [
@@ -260,13 +246,9 @@ export function createPositioner(
       return;
     }
 
-    stopAutoUpdate = createAutoUpdate(
-      toEngineReference(reference),
-      floating as HTMLElement,
-      () => {
-        void update();
-      },
-    );
+    stopAutoUpdate = createAutoUpdate(toEngineReference(reference), floating as HTMLElement, () => {
+      void update();
+    });
   };
 
   const refresh = (): void => {

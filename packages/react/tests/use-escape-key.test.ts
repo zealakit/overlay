@@ -44,16 +44,12 @@ test("calls the handler on Escape only", () => {
 
 test("respects enabled and cleans up on unmount", () => {
   let calls = 0;
-  const view = render(
-    createElement(EscapeDemo, { onEscape: () => (calls += 1), enabled: false }),
-  );
+  const view = render(createElement(EscapeDemo, { onEscape: () => (calls += 1), enabled: false }));
 
   fireEvent.keyDown(document, { key: "Escape" });
   assert.equal(calls, 0);
 
-  view.rerender(
-    createElement(EscapeDemo, { onEscape: () => (calls += 1), enabled: true }),
-  );
+  view.rerender(createElement(EscapeDemo, { onEscape: () => (calls += 1), enabled: true }));
   fireEvent.keyDown(document, { key: "Escape" });
   assert.equal(calls, 1);
 

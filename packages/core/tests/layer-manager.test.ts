@@ -50,16 +50,10 @@ test("unregistering a parent removes its descendants", () => {
 test("unknown parents and duplicate ids are rejected", () => {
   const manager = createLayerManager();
 
-  assert.throws(
-    () => manager.register({ parentId: "missing" }),
-    /Unknown parent layer/,
-  );
+  assert.throws(() => manager.register({ parentId: "missing" }), /Unknown parent layer/);
 
   manager.register({ id: "duplicate" });
-  assert.throws(
-    () => manager.register({ id: "duplicate" }),
-    /Duplicate layer id/,
-  );
+  assert.throws(() => manager.register({ id: "duplicate" }), /Duplicate layer id/);
 
   manager.dispose();
 });

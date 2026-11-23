@@ -46,12 +46,7 @@ import {
   useOverlayPresenceContext,
 } from "../../animation/presence.js";
 
-export type DialogFocusTarget =
-  | "container"
-  | "first"
-  | Element
-  | (() => Element | null)
-  | null;
+export type DialogFocusTarget = "container" | "first" | Element | (() => Element | null) | null;
 
 export type DialogPortalProps = {
   children?: ReactNode;
@@ -73,8 +68,7 @@ export type DialogBackdropProps = HTMLAttributes<HTMLDivElement> &
     keepMounted?: boolean;
   };
 
-export type DialogViewportProps = HTMLAttributes<HTMLDivElement> &
-  DialogDataAttributes;
+export type DialogViewportProps = HTMLAttributes<HTMLDivElement> & DialogDataAttributes;
 
 export type DialogPopupProps = HTMLAttributes<HTMLDivElement> &
   DialogDataAttributes & {
@@ -140,9 +134,7 @@ export function DialogPortal({
 
   if (disabled) {
     return (
-      <DialogPortalContext.Provider value={{ root: null }}>
-        {children}
-      </DialogPortalContext.Provider>
+      <DialogPortalContext.Provider value={{ root: null }}>{children}</DialogPortalContext.Provider>
     );
   }
 
@@ -162,10 +154,7 @@ export function DialogPortal({
  * Clicking it is outside the Dialog popup and follows outside-dismissal rules.
  */
 export const DialogBackdrop = forwardRef<HTMLDivElement, DialogBackdropProps>(
-  function DialogBackdrop(
-    { children, keepMounted = false, ...rest },
-    forwardedRef,
-  ) {
+  function DialogBackdrop({ children, keepMounted = false, ...rest }, forwardedRef) {
     const dialog = useDialogContext("DialogBackdrop");
     const presence = useOverlayPresenceContext();
     if (!dialog.isOpen && !keepMounted && !presence?.present) {
@@ -210,291 +199,261 @@ export const DialogViewport = forwardRef<HTMLDivElement, DialogViewportProps>(
  * Dialog popup. Owns layer registration, modal focus containment, initial/final
  * focus, scroll locking, and dialog ARIA/data attributes.
  */
-export const DialogPopup = forwardRef<HTMLDivElement, DialogPopupProps>(
-  function DialogPopup(
-    {
-      children,
-      initialFocus,
-      finalFocus,
-      restoreFocus: restoreOnClose = true,
-      keepMounted = false,
-      animation,
-      ...rest
-    },
-    forwardedRef,
-  ) {
-    const dialog = useDialogContext("DialogPopup");
-    const inheritedPresence = useOverlayPresenceContext();
-    const localPresence = useOverlayPresence(dialog.isOpen, animation);
-    const presence = inheritedPresence ?? localPresence;
-    const { root: portalRoot } = useDialogPortalContext();
-    const [popupElement, setPopupElement] = useState<HTMLDivElement | null>(
-      null,
-    );
-    const [titleId, setTitleId] = useState<string | null>(null);
-    const [descriptionId, setDescriptionId] = useState<string | null>(null);
-    const [nestedOpenCount, setNestedOpenCount] = useState(0);
-    const focusInsideRef = useRef(false);
-    const initialFocusAppliedRef = useRef(false);
-    const capturedFocusRef = useRef<Element | null>(null);
-    const triggerElementRef = useRef(dialog.triggerElement);
-    const finalFocusRef = useRef(finalFocus);
-    const restoreOnCloseRef = useRef(restoreOnClose);
-    triggerElementRef.current = dialog.triggerElement;
-    finalFocusRef.current = finalFocus;
-    restoreOnCloseRef.current = restoreOnClose;
-
-    const layer = useLayer({
-      element: popupElement,
-      reference: dialog.triggerElement,
-      parent: dialog.parentLayer,
-      dismissOnEscape: dialog.dismissOnEscape,
-      dismissOnOutsidePress: dialog.dismissOnOutsidePress,
-      disabled: !dialog.isOpen,
-      onDismiss: (reason) => {
-        dialog.close(toDialogReason(reason));
-      },
-    });
-
-    const refs = useMemo(
-      () => composeRefs(forwardedRef, setPopupElement),
-      [forwardedRef],
-    );
-
-    useOverlayElementAnimation({
-      element: popupElement,
-      phase: presence.phase,
-      animation: presence.animation,
-      onExitComplete: presence.finishExit,
-    });
-
-    useModalBackground(portalRoot, dialog.isOpen && dialog.modal);
-
-    useEffect(() => {
-      if (
-        !dialog.isOpen ||
-        !dialog.modal ||
-        !dialog.lockScroll ||
-        !popupElement
-      ) {
-        return;
-      }
-      return lockBodyScroll(popupElement.ownerDocument);
-    }, [dialog.isOpen, dialog.lockScroll, dialog.modal, popupElement]);
-
-    useEffect(() => {
-      if (!dialog.isOpen || !popupElement) {
-        return;
-      }
-      const handleFocusIn = (): void => {
-        focusInsideRef.current = true;
-      };
-      const handleFocusOut = (event: globalThis.FocusEvent): void => {
-        const next = event.relatedTarget as Node | null;
-        if (!next || !popupElement.contains(next)) {
-          focusInsideRef.current = false;
-        }
-      };
-      popupElement.addEventListener("focusin", handleFocusIn);
-      popupElement.addEventListener("focusout", handleFocusOut);
-      return () => {
-        popupElement.removeEventListener("focusin", handleFocusIn);
-        popupElement.removeEventListener("focusout", handleFocusOut);
-      };
-    }, [dialog.isOpen, popupElement]);
-
-    // Capture the restore target before initial focus moves into the Dialog.
-    useEffect(() => {
-      if (!dialog.isOpen || !popupElement) {
-        return;
-      }
-      capturedFocusRef.current =
-        triggerElementRef.current ??
-        getActiveElement(popupElement.ownerDocument);
-      return () => {
-        const documentRef = popupElement.ownerDocument;
-        const active = getActiveElement(documentRef);
-        const focusWasInside =
-          focusInsideRef.current ||
-          (active !== null && popupElement.contains(active));
-        focusInsideRef.current = false;
-        if (!restoreOnCloseRef.current) {
-          return;
-        }
-        if (!focusWasInside && active !== null && active !== documentRef.body) {
-          return;
-        }
-        const target =
-          resolveTarget(finalFocusRef.current) ??
-          triggerElementRef.current ??
-          capturedFocusRef.current;
-        if (!target) {
-          return;
-        }
-        if (!restoreFocus(target)) {
-          queueMicrotask(() => {
-            restoreFocus(target);
-          });
-        }
-      };
-    }, [dialog.isOpen, popupElement]);
-
-    useEffect(() => {
-      if (!dialog.isOpen || !popupElement || initialFocusAppliedRef.current) {
-        return;
-      }
-      if (dialog.modal && !layer.isTopmost) {
-        return;
-      }
-      const requested = initialFocus ?? (dialog.modal ? "container" : null);
-      if (requested === null) {
-        return;
-      }
-      initialFocusAppliedRef.current = true;
-      if (requested === "container") {
-        focusElement(popupElement);
-      } else if (requested === "first") {
-        focusFirst(popupElement);
-      } else {
-        focusElement(resolveTarget(requested));
-      }
-    }, [
-      dialog.isOpen,
-      dialog.modal,
-      initialFocus,
-      layer.isTopmost,
-      popupElement,
-    ]);
-
-    useEffect(() => {
-      if (!dialog.isOpen) {
-        initialFocusAppliedRef.current = false;
-        focusInsideRef.current = false;
-      }
-    }, [dialog.isOpen]);
-
-    useEffect(() => {
-      if (!dialog.modal || !layer.isTopmost || !popupElement) {
-        return;
-      }
-      const containment = createFocusContainment({
-        container: popupElement,
-        enabled: true,
-        restoreFocus: false,
-      });
-      return () => {
-        containment.dispose();
-      };
-    }, [dialog.modal, layer.isTopmost, popupElement]);
-
-    const labelContext = useMemo<DialogContentContextValue>(
-      () => ({ setTitleId, setDescriptionId }),
-      [],
-    );
-    const nestingContext = useMemo<DialogNestingContextValue>(
-      () => ({
-        reportNestedOpen(open) {
-          setNestedOpenCount((count) => Math.max(0, count + (open ? 1 : -1)));
-        },
-      }),
-      [],
-    );
-    const layerContext = useMemo<OverlayLayerContextValue>(
-      () => ({ handle: layer.handle, isTopmost: layer.isTopmost }),
-      [layer.handle, layer.isTopmost],
-    );
-
-    if (!dialog.isOpen && !keepMounted && !presence.present) {
-      return null;
-    }
-
-    const style = { ...rest.style } as CSSProperties;
-
-    return (
-      <OverlayLayerContext.Provider value={layerContext}>
-        <OverlayPortalContainerContext.Provider value={popupElement}>
-          <DialogNestingContext.Provider value={nestingContext}>
-            <DialogContentContext.Provider value={labelContext}>
-              <div
-                {...rest}
-                ref={refs}
-                id={dialog.contentId}
-                hidden={!dialog.isOpen && !presence.present ? true : undefined}
-                role={rest.role ?? "dialog"}
-                aria-modal={dialog.isOpen && dialog.modal ? true : undefined}
-                aria-labelledby={
-                  rest["aria-labelledby"] ?? titleId ?? undefined
-                }
-                aria-describedby={
-                  rest["aria-describedby"] ?? descriptionId ?? undefined
-                }
-                tabIndex={rest.tabIndex ?? -1}
-                dir={
-                  rest.dir ?? (dialog.direction === "rtl" ? "rtl" : undefined)
-                }
-                data-dialog-popup=""
-                data-state={dialog.isOpen ? "open" : "closed"}
-                data-open={dialog.isOpen ? "" : undefined}
-                data-closed={dialog.isOpen ? undefined : ""}
-                data-modal={dialog.modal ? "" : undefined}
-                data-non-modal={dialog.modal ? undefined : ""}
-                data-nested={dialog.nested ? "" : undefined}
-                data-nested-dialog-open={nestedOpenCount > 0 ? "" : undefined}
-                style={style}
-              >
-                {children}
-              </div>
-            </DialogContentContext.Provider>
-          </DialogNestingContext.Provider>
-        </OverlayPortalContainerContext.Provider>
-      </OverlayLayerContext.Provider>
-    );
+export const DialogPopup = forwardRef<HTMLDivElement, DialogPopupProps>(function DialogPopup(
+  {
+    children,
+    initialFocus,
+    finalFocus,
+    restoreFocus: restoreOnClose = true,
+    keepMounted = false,
+    animation,
+    ...rest
   },
-);
+  forwardedRef,
+) {
+  const dialog = useDialogContext("DialogPopup");
+  const inheritedPresence = useOverlayPresenceContext();
+  const localPresence = useOverlayPresence(dialog.isOpen, animation);
+  const presence = inheritedPresence ?? localPresence;
+  const { root: portalRoot } = useDialogPortalContext();
+  const [popupElement, setPopupElement] = useState<HTMLDivElement | null>(null);
+  const [titleId, setTitleId] = useState<string | null>(null);
+  const [descriptionId, setDescriptionId] = useState<string | null>(null);
+  const [nestedOpenCount, setNestedOpenCount] = useState(0);
+  const focusInsideRef = useRef(false);
+  const initialFocusAppliedRef = useRef(false);
+  const capturedFocusRef = useRef<Element | null>(null);
+  const triggerElementRef = useRef(dialog.triggerElement);
+  const finalFocusRef = useRef(finalFocus);
+  const restoreOnCloseRef = useRef(restoreOnClose);
+  triggerElementRef.current = dialog.triggerElement;
+  finalFocusRef.current = finalFocus;
+  restoreOnCloseRef.current = restoreOnClose;
+
+  const layer = useLayer({
+    element: popupElement,
+    reference: dialog.triggerElement,
+    parent: dialog.parentLayer,
+    dismissOnEscape: dialog.dismissOnEscape,
+    dismissOnOutsidePress: dialog.dismissOnOutsidePress,
+    disabled: !dialog.isOpen,
+    onDismiss: (reason) => {
+      dialog.close(toDialogReason(reason));
+    },
+  });
+
+  const refs = useMemo(() => composeRefs(forwardedRef, setPopupElement), [forwardedRef]);
+
+  useOverlayElementAnimation({
+    element: popupElement,
+    phase: presence.phase,
+    animation: presence.animation,
+    onExitComplete: presence.finishExit,
+  });
+
+  useModalBackground(portalRoot, dialog.isOpen && dialog.modal);
+
+  useEffect(() => {
+    if (!dialog.isOpen || !dialog.modal || !dialog.lockScroll || !popupElement) {
+      return;
+    }
+    return lockBodyScroll(popupElement.ownerDocument);
+  }, [dialog.isOpen, dialog.lockScroll, dialog.modal, popupElement]);
+
+  useEffect(() => {
+    if (!dialog.isOpen || !popupElement) {
+      return;
+    }
+    const handleFocusIn = (): void => {
+      focusInsideRef.current = true;
+    };
+    const handleFocusOut = (event: globalThis.FocusEvent): void => {
+      const next = event.relatedTarget as Node | null;
+      if (!next || !popupElement.contains(next)) {
+        focusInsideRef.current = false;
+      }
+    };
+    popupElement.addEventListener("focusin", handleFocusIn);
+    popupElement.addEventListener("focusout", handleFocusOut);
+    return () => {
+      popupElement.removeEventListener("focusin", handleFocusIn);
+      popupElement.removeEventListener("focusout", handleFocusOut);
+    };
+  }, [dialog.isOpen, popupElement]);
+
+  // Capture the restore target before initial focus moves into the Dialog.
+  useEffect(() => {
+    if (!dialog.isOpen || !popupElement) {
+      return;
+    }
+    capturedFocusRef.current =
+      triggerElementRef.current ?? getActiveElement(popupElement.ownerDocument);
+    return () => {
+      const documentRef = popupElement.ownerDocument;
+      const active = getActiveElement(documentRef);
+      const focusWasInside =
+        focusInsideRef.current || (active !== null && popupElement.contains(active));
+      focusInsideRef.current = false;
+      if (!restoreOnCloseRef.current) {
+        return;
+      }
+      if (!focusWasInside && active !== null && active !== documentRef.body) {
+        return;
+      }
+      const target =
+        resolveTarget(finalFocusRef.current) ??
+        triggerElementRef.current ??
+        capturedFocusRef.current;
+      if (!target) {
+        return;
+      }
+      if (!restoreFocus(target)) {
+        queueMicrotask(() => {
+          restoreFocus(target);
+        });
+      }
+    };
+  }, [dialog.isOpen, popupElement]);
+
+  useEffect(() => {
+    if (!dialog.isOpen || !popupElement || initialFocusAppliedRef.current) {
+      return;
+    }
+    if (dialog.modal && !layer.isTopmost) {
+      return;
+    }
+    const requested = initialFocus ?? (dialog.modal ? "container" : null);
+    if (requested === null) {
+      return;
+    }
+    initialFocusAppliedRef.current = true;
+    if (requested === "container") {
+      focusElement(popupElement);
+    } else if (requested === "first") {
+      focusFirst(popupElement);
+    } else {
+      focusElement(resolveTarget(requested));
+    }
+  }, [dialog.isOpen, dialog.modal, initialFocus, layer.isTopmost, popupElement]);
+
+  useEffect(() => {
+    if (!dialog.isOpen) {
+      initialFocusAppliedRef.current = false;
+      focusInsideRef.current = false;
+    }
+  }, [dialog.isOpen]);
+
+  useEffect(() => {
+    if (!dialog.modal || !layer.isTopmost || !popupElement) {
+      return;
+    }
+    const containment = createFocusContainment({
+      container: popupElement,
+      enabled: true,
+      restoreFocus: false,
+    });
+    return () => {
+      containment.dispose();
+    };
+  }, [dialog.modal, layer.isTopmost, popupElement]);
+
+  const labelContext = useMemo<DialogContentContextValue>(
+    () => ({ setTitleId, setDescriptionId }),
+    [],
+  );
+  const nestingContext = useMemo<DialogNestingContextValue>(
+    () => ({
+      reportNestedOpen(open) {
+        setNestedOpenCount((count) => Math.max(0, count + (open ? 1 : -1)));
+      },
+    }),
+    [],
+  );
+  const layerContext = useMemo<OverlayLayerContextValue>(
+    () => ({ handle: layer.handle, isTopmost: layer.isTopmost }),
+    [layer.handle, layer.isTopmost],
+  );
+
+  if (!dialog.isOpen && !keepMounted && !presence.present) {
+    return null;
+  }
+
+  const style = { ...rest.style } as CSSProperties;
+
+  return (
+    <OverlayLayerContext.Provider value={layerContext}>
+      <OverlayPortalContainerContext.Provider value={popupElement}>
+        <DialogNestingContext.Provider value={nestingContext}>
+          <DialogContentContext.Provider value={labelContext}>
+            <div
+              {...rest}
+              ref={refs}
+              id={dialog.contentId}
+              hidden={!dialog.isOpen && !presence.present ? true : undefined}
+              role={rest.role ?? "dialog"}
+              aria-modal={dialog.isOpen && dialog.modal ? true : undefined}
+              aria-labelledby={rest["aria-labelledby"] ?? titleId ?? undefined}
+              aria-describedby={rest["aria-describedby"] ?? descriptionId ?? undefined}
+              tabIndex={rest.tabIndex ?? -1}
+              dir={rest.dir ?? (dialog.direction === "rtl" ? "rtl" : undefined)}
+              data-dialog-popup=""
+              data-state={dialog.isOpen ? "open" : "closed"}
+              data-open={dialog.isOpen ? "" : undefined}
+              data-closed={dialog.isOpen ? undefined : ""}
+              data-modal={dialog.modal ? "" : undefined}
+              data-non-modal={dialog.modal ? undefined : ""}
+              data-nested={dialog.nested ? "" : undefined}
+              data-nested-dialog-open={nestedOpenCount > 0 ? "" : undefined}
+              style={style}
+            >
+              {children}
+            </div>
+          </DialogContentContext.Provider>
+        </DialogNestingContext.Provider>
+      </OverlayPortalContainerContext.Provider>
+    </OverlayLayerContext.Provider>
+  );
+});
 
 /**
  * Convenience composition: Portal -> optional Backdrop -> Viewport -> Popup.
  * No layout, sizing, colors, or overflow styles are applied.
  */
-export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
-  function DialogContent(
-    { portal = true, backdrop, animation, children, ...popupProps },
-    forwardedRef,
-  ) {
-    const dialog = useDialogContext("DialogContent");
-    const keepMounted = popupProps.keepMounted ?? false;
-    const presence = useOverlayPresence(dialog.isOpen, animation);
-    if (!dialog.isOpen && !keepMounted && !presence.present) {
-      return null;
-    }
+export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(function DialogContent(
+  { portal = true, backdrop, animation, children, ...popupProps },
+  forwardedRef,
+) {
+  const dialog = useDialogContext("DialogContent");
+  const keepMounted = popupProps.keepMounted ?? false;
+  const presence = useOverlayPresence(dialog.isOpen, animation);
+  if (!dialog.isOpen && !keepMounted && !presence.present) {
+    return null;
+  }
 
-    const showBackdrop = backdrop ?? dialog.modal;
-    const content = (
-      <>
-        {showBackdrop ? <DialogBackdrop keepMounted={keepMounted} /> : null}
-        <DialogViewport>
-          <DialogPopup {...popupProps} animation={animation} ref={forwardedRef}>
-            {children}
-          </DialogPopup>
-        </DialogViewport>
-      </>
-    );
+  const showBackdrop = backdrop ?? dialog.modal;
+  const content = (
+    <>
+      {showBackdrop ? <DialogBackdrop keepMounted={keepMounted} /> : null}
+      <DialogViewport>
+        <DialogPopup {...popupProps} animation={animation} ref={forwardedRef}>
+          {children}
+        </DialogPopup>
+      </DialogViewport>
+    </>
+  );
 
-    return (
-      <OverlayPresenceContext.Provider value={presence}>
-        {portal === false ? (
-          content
-        ) : (
-          <DialogPortal
-            container={
-              typeof portal === "object" && portal !== null ? portal : undefined
-            }
-            keepMounted={keepMounted}
-          >
-            {content}
-          </DialogPortal>
-        )}
-      </OverlayPresenceContext.Provider>
-    );
-  },
-);
+  return (
+    <OverlayPresenceContext.Provider value={presence}>
+      {portal === false ? (
+        content
+      ) : (
+        <DialogPortal
+          container={typeof portal === "object" && portal !== null ? portal : undefined}
+          keepMounted={keepMounted}
+        >
+          {content}
+        </DialogPortal>
+      )}
+    </OverlayPresenceContext.Provider>
+  );
+});

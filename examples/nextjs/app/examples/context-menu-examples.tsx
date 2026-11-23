@@ -50,16 +50,10 @@ function BasicContextMenu() {
           Right-click this card
         </ContextMenuTrigger>
         <ContextMenuContent className="context-menu-surface">
-          <ContextMenuItem onSelect={() => setLastAction("Copy")}>
-            Copy
-          </ContextMenuItem>
-          <ContextMenuItem onSelect={() => setLastAction("Cut")}>
-            Cut
-          </ContextMenuItem>
+          <ContextMenuItem onSelect={() => setLastAction("Copy")}>Copy</ContextMenuItem>
+          <ContextMenuItem onSelect={() => setLastAction("Cut")}>Cut</ContextMenuItem>
           <ContextMenuSeparator />
-          <ContextMenuItem onSelect={() => setLastAction("Paste")}>
-            Paste
-          </ContextMenuItem>
+          <ContextMenuItem onSelect={() => setLastAction("Paste")}>Paste</ContextMenuItem>
         </ContextMenuContent>
       </ContextMenu>
       <p className="example-small">Last action: {lastAction}</p>
@@ -160,29 +154,18 @@ function RadioContextMenu() {
       description="One value per group; radio selection keeps the menu open."
     >
       <ContextMenu>
-        <ContextMenuTrigger className="context-menu-target">
-          Right-click density
-        </ContextMenuTrigger>
+        <ContextMenuTrigger className="context-menu-target">Right-click density</ContextMenuTrigger>
         <ContextMenuContent className="context-menu-surface">
           <ContextMenuRadioGroup value={density} onValueChange={setDensity}>
             <ContextMenuLabel>Density</ContextMenuLabel>
             <ContextMenuRadioItem value="compact">
-              <span aria-hidden="true">
-                {density === "compact" ? "●" : "○"}
-              </span>{" "}
-              Compact
+              <span aria-hidden="true">{density === "compact" ? "●" : "○"}</span> Compact
             </ContextMenuRadioItem>
             <ContextMenuRadioItem value="comfortable">
-              <span aria-hidden="true">
-                {density === "comfortable" ? "●" : "○"}
-              </span>{" "}
-              Comfortable
+              <span aria-hidden="true">{density === "comfortable" ? "●" : "○"}</span> Comfortable
             </ContextMenuRadioItem>
             <ContextMenuRadioItem value="spacious">
-              <span aria-hidden="true">
-                {density === "spacious" ? "●" : "○"}
-              </span>{" "}
-              Spacious
+              <span aria-hidden="true">{density === "spacious" ? "●" : "○"}</span> Spacious
             </ContextMenuRadioItem>
           </ContextMenuRadioGroup>
         </ContextMenuContent>
@@ -352,9 +335,7 @@ function DialogContextMenu() {
       description="The ContextMenu participates in layer priority inside a Dialog and can open a child Dialog."
     >
       <Dialog>
-        <DialogTrigger className="example-trigger">
-          Open parent Dialog
-        </DialogTrigger>
+        <DialogTrigger className="example-trigger">Open parent Dialog</DialogTrigger>
         <DialogContent className="dialog-popup">
           <DialogTitle>ContextMenu in Dialog</DialogTitle>
           <p>Right-click inside the Dialog content.</p>

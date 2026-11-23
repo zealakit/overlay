@@ -24,12 +24,7 @@ type Entry = { controller: OverlayController; stop: () => void };
 /** Hosts that already own a controller; guards against double initialization. */
 const initialized = new WeakMap<Element, Entry>();
 
-const KINDS: readonly OverlayControllerKind[] = [
-  "popover",
-  "tooltip",
-  "dialog",
-  "context-menu",
-];
+const KINDS: readonly OverlayControllerKind[] = ["popover", "tooltip", "dialog", "context-menu"];
 
 function number(value: string | undefined): number | undefined {
   if (value === undefined || value === "") {
@@ -68,9 +63,7 @@ function portal(data: DOMStringMap): Element | null {
   return document.body;
 }
 
-function initialFocus(
-  value: string | undefined,
-): "container" | "first" | null | undefined {
+function initialFocus(value: string | undefined): "container" | "first" | null | undefined {
   if (value === "none") {
     return null;
   }
@@ -120,10 +113,7 @@ function create(host: HTMLElement): Entry | null {
     content.setAttribute("aria-labelledby", ensureId(title, "overlay-title"));
   }
   if (description && kind !== "tooltip") {
-    content.setAttribute(
-      "aria-describedby",
-      ensureId(description, "overlay-description"),
-    );
+    content.setAttribute("aria-describedby", ensureId(description, "overlay-description"));
   }
   for (const item of content.querySelectorAll<HTMLElement>("[data-item]")) {
     item.setAttribute("role", "menuitem");
@@ -152,9 +142,7 @@ function create(host: HTMLElement): Entry | null {
     dismissOnOutsidePress: flag(data.dismissOnOutsidePress),
     portal: portal(data),
     animation: animation(data),
-    arrow: arrowElement
-      ? { element: arrowElement, size: number(data.arrowSize) }
-      : null,
+    arrow: arrowElement ? { element: arrowElement, size: number(data.arrowSize) } : null,
     delay: number(data.delay),
     closeDelay: number(data.closeDelay),
     hoverableContent: flag(data.hoverableContent),
@@ -249,11 +237,8 @@ export function initOverlays(root: ParentNode = document): OverlayInstances {
       return owned.size;
     },
     get(target) {
-      const host =
-        typeof target === "string" ? document.getElementById(target) : target;
-      return host && owned.has(host)
-        ? initialized.get(host)?.controller
-        : undefined;
+      const host = typeof target === "string" ? document.getElementById(target) : target;
+      return host && owned.has(host) ? initialized.get(host)?.controller : undefined;
     },
     refresh,
     destroy() {

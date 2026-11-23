@@ -39,10 +39,7 @@ export {
   type DialogController,
   type ContextMenuController,
 } from "./components/overlay-components.js";
-export {
-  initOverlays,
-  type OverlayInstances,
-} from "./declarative/init-overlays.js";
+export { initOverlays, type OverlayInstances } from "./declarative/init-overlays.js";
 export {
   createFloating,
   type Floating,

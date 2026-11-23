@@ -27,23 +27,16 @@ export type ContextMenuContextValue = {
   triggerId: string;
   contentId: string;
   parentLayer: LayerStackHandle | null;
-  openAt(
-    point: ContextMenuPoint | null,
-    reason?: ContextMenuChangeReason,
-  ): void;
+  openAt(point: ContextMenuPoint | null, reason?: ContextMenuChangeReason): void;
   close(reason?: ContextMenuChangeReason): void;
 };
 
-export const ContextMenuContext = createContext<ContextMenuContextValue | null>(
-  null,
-);
+export const ContextMenuContext = createContext<ContextMenuContextValue | null>(null);
 
 export function useContextMenuContext(part: string): ContextMenuContextValue {
   const context = useContext(ContextMenuContext);
   if (!context) {
-    throw new Error(
-      `[overlay-react] ${part} must be rendered inside <ContextMenu>.`,
-    );
+    throw new Error(`[overlay-react] ${part} must be rendered inside <ContextMenu>.`);
   }
   return context;
 }
@@ -62,17 +55,12 @@ export type ContextMenuSubContextValue = {
   cancelClose(): void;
 };
 
-export const ContextMenuSubContext =
-  createContext<ContextMenuSubContextValue | null>(null);
+export const ContextMenuSubContext = createContext<ContextMenuSubContextValue | null>(null);
 
-export function useContextMenuSubContext(
-  part: string,
-): ContextMenuSubContextValue {
+export function useContextMenuSubContext(part: string): ContextMenuSubContextValue {
   const context = useContext(ContextMenuSubContext);
   if (!context) {
-    throw new Error(
-      `[overlay-react] ${part} must be rendered inside <ContextMenuSub>.`,
-    );
+    throw new Error(`[overlay-react] ${part} must be rendered inside <ContextMenuSub>.`);
   }
   return context;
 }
@@ -81,25 +69,21 @@ export type ContextMenuGroupContextValue = {
   setLabelId(id: string | null): void;
 };
 
-export const ContextMenuGroupContext =
-  createContext<ContextMenuGroupContextValue | null>(null);
+export const ContextMenuGroupContext = createContext<ContextMenuGroupContextValue | null>(null);
 
 export type ContextMenuRadioGroupContextValue = {
   value: string | undefined;
   setValue(value: string): void;
 };
 
-export const ContextMenuRadioGroupContext =
-  createContext<ContextMenuRadioGroupContextValue | null>(null);
+export const ContextMenuRadioGroupContext = createContext<ContextMenuRadioGroupContextValue | null>(
+  null,
+);
 
-export function useContextMenuRadioGroup(
-  part: string,
-): ContextMenuRadioGroupContextValue {
+export function useContextMenuRadioGroup(part: string): ContextMenuRadioGroupContextValue {
   const context = useContext(ContextMenuRadioGroupContext);
   if (!context) {
-    throw new Error(
-      `[overlay-react] ${part} must be rendered inside <ContextMenuRadioGroup>.`,
-    );
+    throw new Error(`[overlay-react] ${part} must be rendered inside <ContextMenuRadioGroup>.`);
   }
   return context;
 }

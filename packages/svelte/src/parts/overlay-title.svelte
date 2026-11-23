@@ -1,22 +1,22 @@
 <script lang="ts">
-import { onMount } from "svelte";
-import { getOverlayContext, nextId } from "./context.js";
-import type { PartProps } from "./types.js";
+  import { onMount } from "svelte";
+  import { getOverlayContext, nextId } from "./context.js";
+  import type { PartProps } from "./types.js";
 
-let { as, id, children, ...rest }: PartProps = $props();
+  let { as, id, children, ...rest }: PartProps = $props();
 
-const context = getOverlayContext("Title");
-let generated = $state<string | undefined>(undefined);
-const resolvedId = $derived(id ?? generated);
+  const context = getOverlayContext("Title");
+  let generated = $state<string | undefined>(undefined);
+  const resolvedId = $derived(id ?? generated);
 
-onMount(() => {
-  generated = nextId("overlay-title");
-});
+  onMount(() => {
+    generated = nextId("overlay-title");
+  });
 
-$effect(() => {
-  context.setTitleId(resolvedId ?? null);
-  return () => context.setTitleId(null);
-});
+  $effect(() => {
+    context.setTitleId(resolvedId ?? null);
+    return () => context.setTitleId(null);
+  });
 </script>
 
 <svelte:element this={as ?? "h2"} id={resolvedId} {...rest}>

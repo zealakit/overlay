@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useMemo,
-  useRef,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useMemo, useRef, type ReactNode } from "react";
 
 export const TOOLTIP_DEFAULT_DELAY = 500;
 export const TOOLTIP_DEFAULT_CLOSE_DELAY = 100;
@@ -62,11 +56,7 @@ export function TooltipProvider({
     [closeDelay, delay, disableHoverableContent, skipDelayDuration],
   );
 
-  return (
-    <TooltipTimingContext.Provider value={value}>
-      {children}
-    </TooltipTimingContext.Provider>
-  );
+  return <TooltipTimingContext.Provider value={value}>{children}</TooltipTimingContext.Provider>;
 }
 
 export function useTooltipTiming(): TooltipTiming | null {

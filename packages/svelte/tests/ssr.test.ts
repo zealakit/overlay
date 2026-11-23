@@ -33,14 +33,7 @@ test("Svelte adapter imports and constructs controllers without browser globals"
 
   const output = execFileSync(
     process.execPath,
-    [
-      "--strip-types",
-      "--import",
-      loader,
-      "--input-type=module",
-      "--eval",
-      script,
-    ],
+    ["--strip-types", "--import", loader, "--input-type=module", "--eval", script],
     { cwd: packageRoot, encoding: "utf8" },
   );
 

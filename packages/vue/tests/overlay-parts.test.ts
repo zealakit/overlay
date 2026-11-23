@@ -29,9 +29,7 @@ afterEach(() => {
 });
 
 function click(element: Element): void {
-  element.dispatchEvent(
-    new window.MouseEvent("click", { bubbles: true, cancelable: true }),
-  );
+  element.dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true }));
 }
 
 function slot(...children: unknown[]) {
@@ -276,10 +274,7 @@ test("parts throw a clear error outside their root", () => {
   console.error = () => {};
   console.warn = () => {};
   try {
-    assert.throws(
-      () => mount(PopoverTrigger),
-      /<PopoverTrigger> must be used inside <Popover>/,
-    );
+    assert.throws(() => mount(PopoverTrigger), /<PopoverTrigger> must be used inside <Popover>/);
   } finally {
     console.error = originalError;
     console.warn = originalWarn;

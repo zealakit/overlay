@@ -1,9 +1,5 @@
 import type { Action } from "svelte/action";
-import type {
-  PositionerOptions,
-  PositionerResult,
-  ReferenceElement,
-} from "@zealakit/overlay-core";
+import type { PositionerOptions, PositionerResult, ReferenceElement } from "@zealakit/overlay-core";
 import { createPositioner } from "../positioning/create-positioner.js";
 
 export type FloatingActionParams = PositionerOptions & {
@@ -22,15 +18,10 @@ export type FloatingActionParams = PositionerOptions & {
  * Parameters are read on every action update; positioning options and the
  * reference element can change without recreating the Core positioner.
  */
-export const floating: Action<HTMLElement, FloatingActionParams | undefined> = (
-  node,
-  params,
-) => {
+export const floating: Action<HTMLElement, FloatingActionParams | undefined> = (node, params) => {
   let current = params;
 
-  const positioningOptions = (
-    next: FloatingActionParams | undefined,
-  ): PositionerOptions => ({
+  const positioningOptions = (next: FloatingActionParams | undefined): PositionerOptions => ({
     placement: next?.placement,
     offset: next?.offset,
     alignOffset: next?.alignOffset,

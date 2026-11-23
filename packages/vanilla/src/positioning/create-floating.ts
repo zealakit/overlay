@@ -35,12 +35,7 @@ export type Floating = {
  * positioning math and applies safe style writes by default.
  */
 export function createFloating(options: FloatingOptions = {}): Floating {
-  const {
-    reference = null,
-    floating = null,
-    applyStyles = true,
-    ...positioning
-  } = options;
+  const { reference = null, floating = null, applyStyles = true, ...positioning } = options;
 
   let floatingElement = floating;
   let result: PositionerResult | null = null;

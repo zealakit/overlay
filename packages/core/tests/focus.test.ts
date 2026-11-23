@@ -50,14 +50,7 @@ test("core focus helpers reject hidden, disabled, and detached elements", () => 
   assert.equal(isFocusable(null), false);
   assert.equal(focusElement(document.createElement("button")), false);
 
-  for (const id of [
-    "disabled",
-    "hidden",
-    "aria-hidden",
-    "inert",
-    "style-hidden",
-    "negative",
-  ]) {
+  for (const id of ["disabled", "hidden", "aria-hidden", "inert", "style-hidden", "negative"]) {
     const element = container.querySelector<HTMLElement>(`#${id}`);
     assert.ok(element);
     assert.equal(isFocusable(element), false, id);
@@ -194,8 +187,7 @@ test("focus containment can yield to a nested container", () => {
 
   const containment = createFocusContainment({
     container: parent,
-    shouldContain: (event) =>
-      !(event.target instanceof Node && child.contains(event.target)),
+    shouldContain: (event) => !(event.target instanceof Node && child.contains(event.target)),
   });
 
   childButton.focus();

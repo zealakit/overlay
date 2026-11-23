@@ -95,10 +95,7 @@ const saved = ref(false);
       </Dialog>
     </ExampleCard>
 
-    <ExampleCard
-      title="D. Nested"
-      description="Escape closes the topmost dialog first."
-    >
+    <ExampleCard title="D. Nested" description="Escape closes the topmost dialog first.">
       <Dialog>
         <DialogTrigger class="example-trigger">Open parent dialog</DialogTrigger>
         <DialogBackdrop>

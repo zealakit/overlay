@@ -103,8 +103,7 @@ export function useOverlay(options: UseOverlayOptions = {}): UseOverlayReturn {
   });
 
   const placement = computed<Placement>(
-    () =>
-      positioner.result.value?.placement ?? positioning.placement ?? "bottom",
+    () => positioner.result.value?.placement ?? positioning.placement ?? "bottom",
   );
 
   const floatingStyles = computed<OverlayStyles>(() => {

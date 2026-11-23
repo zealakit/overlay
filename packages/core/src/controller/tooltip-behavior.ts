@@ -42,11 +42,7 @@ export function createTooltipBehavior(host: ControllerHost): TooltipBehavior {
     closeTimer = setTimeout(() => {
       closeTimer = null;
       const current = host.getOptions();
-      if (
-        !pointerOver &&
-        !focused &&
-        (!(current.hoverableContent ?? true) || !contentHovered)
-      ) {
+      if (!pointerOver && !focused && (!(current.hoverableContent ?? true) || !contentHovered)) {
         host.requestClose("programmatic");
       }
     }, wait);

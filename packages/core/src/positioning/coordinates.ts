@@ -1,7 +1,4 @@
-import type {
-  PlacementCoordinates,
-  PlacementCoordinatesInput,
-} from "../types/positioning.js";
+import type { PlacementCoordinates, PlacementCoordinatesInput } from "../types/positioning.js";
 import { DEFAULT_PLACEMENT, parsePlacement } from "./placement.js";
 
 export const DEFAULT_OFFSET = 0;
@@ -17,15 +14,8 @@ export const DEFAULT_OFFSET = 0;
 export function resolvePlacementCoordinates(
   input: PlacementCoordinatesInput,
 ): PlacementCoordinates {
-  const {
-    reference,
-    floating,
-    offset = DEFAULT_OFFSET,
-    alignOffset = DEFAULT_OFFSET,
-  } = input;
-  const { placement, side, align } = parsePlacement(
-    input.placement ?? DEFAULT_PLACEMENT,
-  );
+  const { reference, floating, offset = DEFAULT_OFFSET, alignOffset = DEFAULT_OFFSET } = input;
+  const { placement, side, align } = parsePlacement(input.placement ?? DEFAULT_PLACEMENT);
 
   let x = 0;
   let y = 0;

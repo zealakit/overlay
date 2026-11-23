@@ -34,9 +34,7 @@ export const PopoverContext = createContext<PopoverContextValue | null>(null);
 export function usePopoverContext(part: string): PopoverContextValue {
   const context = useContext(PopoverContext);
   if (!context) {
-    throw new Error(
-      `[overlay-react] ${part} must be rendered inside <Popover>.`,
-    );
+    throw new Error(`[overlay-react] ${part} must be rendered inside <Popover>.`);
   }
   return context;
 }
@@ -46,12 +44,9 @@ export type PopoverContentContextValue = {
   setDescriptionId(id: string | null): void;
 };
 
-export const PopoverContentContext =
-  createContext<PopoverContentContextValue | null>(null);
+export const PopoverContentContext = createContext<PopoverContentContextValue | null>(null);
 
-export function usePopoverContentContext(
-  part: string,
-): PopoverContentContextValue {
+export function usePopoverContentContext(part: string): PopoverContentContextValue {
   const context = useContext(PopoverContentContext);
   if (!context) {
     throw new Error(

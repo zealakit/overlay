@@ -39,9 +39,7 @@ export type UsePositionerReturn = {
  * callback refs that track element mount/unmount in state; the positioner is
  * updated only when the elements actually change.
  */
-export function usePositioner(
-  options: UsePositionerOptions = {},
-): UsePositionerReturn {
+export function usePositioner(options: UsePositionerOptions = {}): UsePositionerReturn {
   const {
     reference: explicitReference,
     placement,
@@ -62,12 +60,8 @@ export function usePositioner(
   const floatingElementRef = useRef<HTMLElement | null>(null);
   const latestResultRef = useRef<PositionerResult | null>(null);
   const [result, setResult] = useState<PositionerResult | null>(null);
-  const [referenceElement, setReferenceElement] = useState<Element | null>(
-    null,
-  );
-  const [floatingElement, setFloatingElement] = useState<HTMLElement | null>(
-    null,
-  );
+  const [referenceElement, setReferenceElement] = useState<Element | null>(null);
+  const [floatingElement, setFloatingElement] = useState<HTMLElement | null>(null);
   const skipInitialOptionsEffect = useRef(true);
 
   const referenceRef = useCallback<RefCallback<Element>>((element) => {
@@ -163,23 +157,9 @@ export function usePositioner(
       autoUpdate,
       arrow,
     });
-  }, [
-    placement,
-    offset,
-    alignOffset,
-    flip,
-    shift,
-    padding,
-    boundary,
-    strategy,
-    autoUpdate,
-    arrow,
-  ]);
+  }, [placement, offset, alignOffset, flip, shift, padding, boundary, strategy, autoUpdate, arrow]);
 
-  const update = useCallback(
-    () => positionerRef.current?.update() ?? Promise.resolve(null),
-    [],
-  );
+  const update = useCallback(() => positionerRef.current?.update() ?? Promise.resolve(null), []);
 
   return {
     result,

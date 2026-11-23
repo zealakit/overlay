@@ -37,9 +37,7 @@ export const DialogContext = createContext<DialogContextValue | null>(null);
 export function useDialogContext(part: string): DialogContextValue {
   const context = useContext(DialogContext);
   if (!context) {
-    throw new Error(
-      `[overlay-react] ${part} must be rendered inside <Dialog>.`,
-    );
+    throw new Error(`[overlay-react] ${part} must be rendered inside <Dialog>.`);
   }
   return context;
 }
@@ -49,20 +47,16 @@ export type DialogNestingContextValue = {
 };
 
 /** Supplied by a DialogPopup to descendants so nested Dialog roots can report state. */
-export const DialogNestingContext =
-  createContext<DialogNestingContextValue | null>(null);
+export const DialogNestingContext = createContext<DialogNestingContextValue | null>(null);
 
 export type DialogContentContextValue = {
   setTitleId(id: string | null): void;
   setDescriptionId(id: string | null): void;
 };
 
-export const DialogContentContext =
-  createContext<DialogContentContextValue | null>(null);
+export const DialogContentContext = createContext<DialogContentContextValue | null>(null);
 
-export function useDialogContentContext(
-  part: string,
-): DialogContentContextValue {
+export function useDialogContentContext(part: string): DialogContentContextValue {
   const context = useContext(DialogContentContext);
   if (!context) {
     throw new Error(

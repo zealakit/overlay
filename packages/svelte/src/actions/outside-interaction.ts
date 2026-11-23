@@ -1,9 +1,5 @@
 import type { Action } from "svelte/action";
-import {
-  isOutsidePress,
-  isPrimaryPointer,
-  listen,
-} from "@zealakit/overlay-core";
+import { isOutsidePress, isPrimaryPointer, listen } from "@zealakit/overlay-core";
 
 export type OutsideInteractionActionParams = {
   handler: (event: Event) => void;
@@ -29,9 +25,7 @@ function isPrimary(event: Event): boolean {
   return true;
 }
 
-function eventTypesOf(
-  value: OutsideInteractionActionParams["eventType"],
-): string[] {
+function eventTypesOf(value: OutsideInteractionActionParams["eventType"]): string[] {
   if (!value) {
     return ["pointerdown"];
   }
@@ -45,10 +39,10 @@ function eventTypesOf(
  * Layer actions already route outside interaction through the shared stack;
  * this utility covers interactions that are not layers.
  */
-export const outsideInteraction: Action<
-  HTMLElement,
-  OutsideInteractionActionParams | undefined
-> = (node, params) => {
+export const outsideInteraction: Action<HTMLElement, OutsideInteractionActionParams | undefined> = (
+  node,
+  params,
+) => {
   let current = params;
   let cleanups: Array<() => void> = [];
   let attachedTarget: EventTarget | null = null;
@@ -71,8 +65,7 @@ export const outsideInteraction: Action<
       return;
     }
 
-    const target =
-      current.target ?? (typeof document !== "undefined" ? document : null);
+    const target = current.target ?? (typeof document !== "undefined" ? document : null);
     if (!target) {
       return;
     }
@@ -80,11 +73,7 @@ export const outsideInteraction: Action<
     const types = eventTypesOf(current.eventType);
     const typesKey = types.join(",");
     const capture = current.capture ?? true;
-    if (
-      attachedTarget === target &&
-      attachedTypes === typesKey &&
-      attachedCapture === capture
-    ) {
+    if (attachedTarget === target && attachedTypes === typesKey && attachedCapture === capture) {
       return;
     }
     attachedTarget = target;

@@ -3,13 +3,7 @@ import { afterEach, beforeEach, test } from "node:test";
 import type { DismissReason, PositionerResult } from "@zealakit/overlay-core";
 import { createLayerStack } from "@zealakit/overlay-core";
 import { overlay, portal } from "../dist/index.js";
-import {
-  dispatchEscape,
-  dispatchPointer,
-  resetDom,
-  setBox,
-  waitFor,
-} from "./support/dom.ts";
+import { dispatchEscape, dispatchPointer, resetDom, setBox, waitFor } from "./support/dom.ts";
 
 beforeEach(() => {
   resetDom();

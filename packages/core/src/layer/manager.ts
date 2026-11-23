@@ -14,9 +14,7 @@ type InternalLayer = {
   element: (() => Element | null) | null;
 };
 
-function normalizeElement(
-  source: RegisterLayerOptions["element"],
-): (() => Element | null) | null {
+function normalizeElement(source: RegisterLayerOptions["element"]): (() => Element | null) | null {
   if (!source) {
     return null;
   }
@@ -43,8 +41,7 @@ export function createLayerManager(): LayerManager {
   const toEntry = (layer: InternalLayer): LayerEntry =>
     Object.freeze({ id: layer.id, parentId: layer.parentId });
 
-  const getStack = (): readonly LayerEntry[] =>
-    Object.freeze(layers.map(toEntry));
+  const getStack = (): readonly LayerEntry[] => Object.freeze(layers.map(toEntry));
 
   const emit = (): void => {
     const stack = getStack();
@@ -53,8 +50,7 @@ export function createLayerManager(): LayerManager {
     }
   };
 
-  const find = (id: string): InternalLayer | undefined =>
-    layers.find((layer) => layer.id === id);
+  const find = (id: string): InternalLayer | undefined => layers.find((layer) => layer.id === id);
 
   const collectElements = (id: string): Element[] => {
     const root = find(id);

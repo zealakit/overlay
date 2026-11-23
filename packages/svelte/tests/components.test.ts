@@ -1,11 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
-import {
-  createContextMenu,
-  createDialog,
-  createPopover,
-  createTooltip,
-} from "../dist/index.js";
+import { createContextMenu, createDialog, createPopover, createTooltip } from "../dist/index.js";
 import { dispatchEscape, dispatchPointer, resetDom } from "./support/dom.ts";
 
 afterEach(() => {
@@ -20,9 +15,7 @@ function append<T extends HTMLElement>(markup: string): T {
 }
 
 function click(element: Element): void {
-  element.dispatchEvent(
-    new window.MouseEvent("click", { bubbles: true, cancelable: true }),
-  );
+  element.dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true }));
 }
 
 function pointer(
@@ -39,9 +32,7 @@ function pointer(
 }
 
 test("Svelte createPopover exposes readable state and opens/dismisses", async () => {
-  const trigger = append<HTMLButtonElement>(
-    '<button id="sp-trigger" type="button">Open</button>',
-  );
+  const trigger = append<HTMLButtonElement>('<button id="sp-trigger" type="button">Open</button>');
   const content = append<HTMLDivElement>('<div id="sp-content">Popover</div>');
   const popover = createPopover({ trigger, content, portal: document.body });
   const states: boolean[] = [];
@@ -61,9 +52,7 @@ test("Svelte createPopover exposes readable state and opens/dismisses", async ()
 });
 
 test("Svelte createTooltip toggles on hover with tooltip semantics", () => {
-  const trigger = append<HTMLButtonElement>(
-    '<button id="st-trigger" type="button">Info</button>',
-  );
+  const trigger = append<HTMLButtonElement>('<button id="st-trigger" type="button">Info</button>');
   const content = append<HTMLDivElement>('<div id="st-content">Hint</div>');
   const tooltip = createTooltip({
     trigger,
@@ -81,9 +70,7 @@ test("Svelte createTooltip toggles on hover with tooltip semantics", () => {
 });
 
 test("Svelte createDialog handles modal focus, scroll, and restoration", () => {
-  const trigger = append<HTMLButtonElement>(
-    '<button id="sd-trigger" type="button">Open</button>',
-  );
+  const trigger = append<HTMLButtonElement>('<button id="sd-trigger" type="button">Open</button>');
   const content = append<HTMLDivElement>('<div id="sd-content">Dialog</div>');
   const dialog = createDialog({
     trigger,

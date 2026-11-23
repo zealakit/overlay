@@ -48,8 +48,8 @@ export function App() {
         <p className="eyebrow">@zealakit/overlay-react</p>
         <h1>Overlay examples</h1>
         <p className="lede">
-          All React component examples on one page. Use the section links to
-          jump between the placement playground and each overlay family.
+          All React component examples on one page. Use the section links to jump between the
+          placement playground and each overlay family.
         </p>
         <nav className="examples-nav" aria-label="Example sections">
           <a href="#playground">Playground</a>

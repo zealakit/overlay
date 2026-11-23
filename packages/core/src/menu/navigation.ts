@@ -20,8 +20,8 @@ function isNavigable(element: HTMLElement, container: HTMLElement): boolean {
 
 /** Enabled, visible menu items that directly belong to `container`. */
 export function getMenuItems(container: HTMLElement): HTMLElement[] {
-  return [...container.querySelectorAll<HTMLElement>(ITEM_SELECTOR)].filter(
-    (element) => isNavigable(element, container),
+  return [...container.querySelectorAll<HTMLElement>(ITEM_SELECTOR)].filter((element) =>
+    isNavigable(element, container),
   );
 }
 
@@ -86,16 +86,10 @@ export function focusMenuTypeahead(
   const items = getMenuItems(container);
   const normalized = buffer.toLocaleLowerCase();
   const currentIndex = active ? items.indexOf(active as HTMLElement) : -1;
-  const ordered = [
-    ...items.slice(currentIndex + 1),
-    ...items.slice(0, currentIndex + 1),
-  ];
+  const ordered = [...items.slice(currentIndex + 1), ...items.slice(0, currentIndex + 1)];
   const match =
     ordered.find((item) =>
-      (item.textContent ?? "")
-        .trim()
-        .toLocaleLowerCase()
-        .startsWith(normalized),
+      (item.textContent ?? "").trim().toLocaleLowerCase().startsWith(normalized),
     ) ?? null;
   focusMenuItem(match);
   return match;

@@ -39,15 +39,10 @@ export type OverlayActionParams = {
  * The host owns `open`; closing removes the layer and pauses positioning.
  * `use:portal` can be combined on the same node for DOM transport.
  */
-export const overlay: Action<HTMLElement, OverlayActionParams | undefined> = (
-  node,
-  params,
-) => {
+export const overlay: Action<HTMLElement, OverlayActionParams | undefined> = (node, params) => {
   let current = params;
 
-  const positioningOptions = (
-    next: OverlayActionParams | undefined,
-  ): PositionerOptions => ({
+  const positioningOptions = (next: OverlayActionParams | undefined): PositionerOptions => ({
     placement: next?.placement,
     offset: next?.offset,
     alignOffset: next?.alignOffset,

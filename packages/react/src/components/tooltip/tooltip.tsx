@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { isEscapeKey } from "@zealakit/overlay-core";
 import { Popover } from "../popover/popover.js";
 import {
@@ -64,8 +57,7 @@ export function Tooltip({
       delay: TOOLTIP_DEFAULT_DELAY,
       closeDelay: TOOLTIP_DEFAULT_CLOSE_DELAY,
       disableHoverableContent: false,
-      getOpenDelay: (nextDelay: number) =>
-        Date.now() < localSkipUntilRef.current ? 0 : nextDelay,
+      getOpenDelay: (nextDelay: number) => (Date.now() < localSkipUntilRef.current ? 0 : nextDelay),
       markOpened: () => {
         localSkipUntilRef.current = Date.now() + TOOLTIP_DEFAULT_SKIP_DELAY;
       },
@@ -75,9 +67,7 @@ export function Tooltip({
   const timing = providedTiming ?? localTiming;
   const hoverDelay = delay ?? timing.delay;
   const hoverCloseDelay = closeDelay ?? timing.closeDelay;
-  const hoverableContent = !(
-    disableHoverableContent ?? timing.disableHoverableContent
-  );
+  const hoverableContent = !(disableHoverableContent ?? timing.disableHoverableContent);
 
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const isControlled = controlledOpen !== undefined;
@@ -323,10 +313,7 @@ export function Tooltip({
       if (!target) {
         return;
       }
-      if (
-        triggerElement?.contains(target) ||
-        contentElement?.contains(target)
-      ) {
+      if (triggerElement?.contains(target) || contentElement?.contains(target)) {
         return;
       }
       closeNow("outside-press");
@@ -379,12 +366,7 @@ export function Tooltip({
 
   return (
     <TooltipContext.Provider value={context}>
-      <Popover
-        open={effectiveOpen}
-        dir={dir}
-        dismissOnEscape={false}
-        dismissOnOutsidePress={false}
-      >
+      <Popover open={effectiveOpen} dir={dir} dismissOnEscape={false} dismissOnOutsidePress={false}>
         {children}
       </Popover>
     </TooltipContext.Provider>

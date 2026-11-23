@@ -9,10 +9,7 @@ export type PortalState = {
  * Move `element` into `target`, remembering its original position.
  * Returns `null` when the element has no parent to return to.
  */
-export function moveToPortal(
-  element: HTMLElement,
-  target: Element,
-): PortalState | null {
+export function moveToPortal(element: HTMLElement, target: Element): PortalState | null {
   const parent = element.parentNode;
   if (!parent) {
     return null;

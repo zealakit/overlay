@@ -133,11 +133,7 @@ export function Popover({
     ],
   );
 
-  return (
-    <PopoverContext.Provider value={contextValue}>
-      {children}
-    </PopoverContext.Provider>
-  );
+  return <PopoverContext.Provider value={contextValue}>{children}</PopoverContext.Provider>;
 }
 
 export type PopoverTriggerProps = ComponentPropsWithoutRef<"button"> & {
@@ -150,54 +146,43 @@ export type PopoverTriggerProps = ComponentPropsWithoutRef<"button"> & {
  * consumer's button/link receives the behavior, refs, ARIA, and handlers
  * without an extra wrapper.
  */
-export const PopoverTrigger = forwardRef<HTMLElement, PopoverTriggerProps>(
-  function PopoverTrigger(
-    { asChild = false, disabled = false, onClick, type, id, children, ...rest },
-    forwardedRef,
-  ) {
-    const popover = usePopoverContext("PopoverTrigger");
-    const handleClick: MouseEventHandler<HTMLElement> = (event) => {
-      onClick?.(event as ReactMouseEvent<HTMLButtonElement>);
-      if (event.defaultPrevented || disabled) {
-        return;
-      }
-      popover.toggle("trigger");
-    };
-    const refs = useMemo(
-      () => composeRefs(forwardedRef, popover.setTriggerElement),
-      [forwardedRef, popover.setTriggerElement],
-    );
-    const shared = {
-      ...rest,
-      id: id ?? popover.triggerId,
-      "aria-expanded": popover.isOpen,
-      "aria-controls": popover.isOpen ? popover.contentId : undefined,
-      onClick: handleClick,
-    };
-
-    if (asChild) {
-      return (
-        <Slot
-          {...shared}
-          {...(disabled ? { disabled: true, "aria-disabled": true } : {})}
-          ref={refs}
-        >
-          {children}
-        </Slot>
-      );
+export const PopoverTrigger = forwardRef<HTMLElement, PopoverTriggerProps>(function PopoverTrigger(
+  { asChild = false, disabled = false, onClick, type, id, children, ...rest },
+  forwardedRef,
+) {
+  const popover = usePopoverContext("PopoverTrigger");
+  const handleClick: MouseEventHandler<HTMLElement> = (event) => {
+    onClick?.(event as ReactMouseEvent<HTMLButtonElement>);
+    if (event.defaultPrevented || disabled) {
+      return;
     }
+    popover.toggle("trigger");
+  };
+  const refs = useMemo(
+    () => composeRefs(forwardedRef, popover.setTriggerElement),
+    [forwardedRef, popover.setTriggerElement],
+  );
+  const shared = {
+    ...rest,
+    id: id ?? popover.triggerId,
+    "aria-expanded": popover.isOpen,
+    "aria-controls": popover.isOpen ? popover.contentId : undefined,
+    onClick: handleClick,
+  };
 
-    // oxlint-disable react/button-has-type -- `type` is a literal union with a "button" fallback
+  if (asChild) {
     return (
-      <button
-        {...shared}
-        ref={refs}
-        type={type ?? "button"}
-        disabled={disabled}
-      >
+      <Slot {...shared} {...(disabled ? { disabled: true, "aria-disabled": true } : {})} ref={refs}>
         {children}
-      </button>
+      </Slot>
     );
-    // oxlint-enable react/button-has-type
-  },
-);
+  }
+
+  // oxlint-disable react/button-has-type -- `type` is a literal union with a "button" fallback
+  return (
+    <button {...shared} ref={refs} type={type ?? "button"} disabled={disabled}>
+      {children}
+    </button>
+  );
+  // oxlint-enable react/button-has-type
+});

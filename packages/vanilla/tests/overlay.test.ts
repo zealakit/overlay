@@ -1,10 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import {
-  type LayerStack,
-  createLayerStack,
-  createOverlay,
-} from "../dist/index.js";
+import { type LayerStack, createLayerStack, createOverlay } from "../dist/index.js";
 import {
   dispatchEscape,
   dispatchPointer,

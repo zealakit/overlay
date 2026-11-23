@@ -137,12 +137,7 @@ const message = ref("Nothing submitted yet.");
       title="F. Arrow and animation"
       description="Opt in with the arrow and animation props."
     >
-      <Popover
-        :offset="12"
-        arrow
-        :arrow-size="12"
-        :animation="{ type: 'expand', duration: 200 }"
-      >
+      <Popover :offset="12" arrow :arrow-size="12" :animation="{ type: 'expand', duration: 200 }">
         <PopoverTrigger class="example-trigger">Open animated</PopoverTrigger>
         <PopoverContent class="example-popover aa-panel">
           Grows out of the anchor edge.

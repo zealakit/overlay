@@ -37,10 +37,7 @@ test("accepts duration, delay, and timing presets", () => {
 
 test("rejects invalid numbers and incomplete custom animations", () => {
   assert.throws(() => normalizeAnimationConfig({ duration: -1 }), RangeError);
-  assert.throws(
-    () => normalizeAnimationConfig({ delay: Number.NaN }),
-    RangeError,
-  );
+  assert.throws(() => normalizeAnimationConfig({ delay: Number.NaN }), RangeError);
   assert.throws(() => normalizeAnimationConfig({ type: "custom" }));
   const custom = normalizeAnimationConfig({
     custom: { enter: "in", exit: "out" },
@@ -154,9 +151,7 @@ test("normalizes expand and custom keyframes", () => {
     },
   });
   assert.equal(fn.type, "custom");
-  assert.throws(() =>
-    normalizeAnimationConfig({ type: "custom", custom: { enter: [] } }),
-  );
+  assert.throws(() => normalizeAnimationConfig({ type: "custom", custom: { enter: [] } }));
 });
 
 test("transform origin points at the anchor edge and respects RTL", () => {
@@ -177,10 +172,7 @@ test("expand grows away from the anchor and follows the placement", () => {
     align: "start",
     transformOrigin: "left top",
   });
-  assert.equal(
-    resolveExpandPlan({ placement: "top" }).transformOrigin,
-    "center bottom",
-  );
+  assert.equal(resolveExpandPlan({ placement: "top" }).transformOrigin, "center bottom");
   assert.equal(resolveExpandPlan({ placement: "left-end" }).axis, "x");
   // Explicit direction overrides the side.
   assert.equal(
@@ -220,25 +212,19 @@ test("expand fades in with the scale and collapse reverses to opacity 0", () => 
   );
   assert.equal(exit.at(-1)?.opacity, 0);
   assert.equal(
-    createExpandKeyframes("enter", resolveExpandPlan({ placement: "right" }))[0]
-      ?.clipPath,
+    createExpandKeyframes("enter", resolveExpandPlan({ placement: "right" }))[0]?.clipPath,
     "inset(-32px 100% -32px -32px)",
   );
   assert.equal(
-    createExpandKeyframes("enter", resolveExpandPlan({ placement: "top" }))[0]
-      ?.clipPath,
+    createExpandKeyframes("enter", resolveExpandPlan({ placement: "top" }))[0]?.clipPath,
     "inset(100% -32px -32px -32px)",
   );
   assert.equal(
-    createExpandKeyframes("enter", resolveExpandPlan({ placement: "left" }))[0]
-      ?.clipPath,
+    createExpandKeyframes("enter", resolveExpandPlan({ placement: "left" }))[0]?.clipPath,
     "inset(-32px -32px -32px 100%)",
   );
   // Dialog (no anchor) keeps a uniform scale instead of a stretch.
-  assert.equal(
-    createExpandKeyframes("enter", resolveExpandPlan({}))[0]?.scale,
-    "0.95 0.95",
-  );
+  assert.equal(createExpandKeyframes("enter", resolveExpandPlan({}))[0]?.scale, "0.95 0.95");
   const reduced = createExpandKeyframes("enter", plan, true);
   assert.equal(reduced[0]?.scale, undefined);
   assert.equal(reduced[0]?.clipPath, undefined);
@@ -270,15 +256,9 @@ test("runner plays expand and exposes the transform origin variable", () => {
   });
   assert.equal(calls[0]?.keyframes[0]?.transformOrigin, "left top");
   assert.equal(calls[0]?.options.duration, 180);
-  assert.equal(
-    element.style.getPropertyValue("--overlay-transform-origin"),
-    "left top",
-  );
+  assert.equal(element.style.getPropertyValue("--overlay-transform-origin"), "left top");
   handle.cancel();
-  assert.equal(
-    element.style.getPropertyValue("--overlay-transform-origin"),
-    "",
-  );
+  assert.equal(element.style.getPropertyValue("--overlay-transform-origin"), "");
 });
 
 test("custom keyframes receive context; exit defaults to reverse enter", () => {
@@ -306,9 +286,5 @@ test("custom keyframes receive context; exit defaults to reverse enter", () => {
     align: "end",
     transformOrigin: "right bottom",
   });
-  assert.deepEqual(calls[1]?.keyframes, [
-    { opacity: 1 },
-    { opacity: 0.5 },
-    { opacity: 0 },
-  ]);
+  assert.deepEqual(calls[1]?.keyframes, [{ opacity: 1 }, { opacity: 0.5 }, { opacity: 0 }]);
 });

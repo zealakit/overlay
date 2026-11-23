@@ -280,8 +280,6 @@ export function useDialog(options: DialogOptions): UseDialogReturn {
   return useOverlayComponent("dialog", options);
 }
 
-export function useContextMenu(
-  options: ContextMenuOptions,
-): UseContextMenuReturn {
+export function useContextMenu(options: ContextMenuOptions): UseContextMenuReturn {
   return useOverlayComponent("context-menu", options);
 }

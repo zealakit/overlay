@@ -22,13 +22,7 @@ import {
   ContextMenuSubTrigger,
   ContextMenuTrigger,
 } from "../dist/index.js";
-import {
-  act,
-  cleanup,
-  fireEvent,
-  render,
-  waitFor,
-} from "@testing-library/react";
+import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import {
   dispatchEscape,
   dispatchKey,
@@ -44,9 +38,9 @@ afterEach(() => {
 });
 
 function getTrigger(name = "Area"): HTMLElement {
-  const trigger = [
-    ...document.querySelectorAll<HTMLElement>("[data-context-menu-trigger]"),
-  ].find((element) => element.textContent?.trim() === name);
+  const trigger = [...document.querySelectorAll<HTMLElement>("[data-context-menu-trigger]")].find(
+    (element) => element.textContent?.trim() === name,
+  );
   assert.ok(trigger, `trigger ${name} not found`);
   return trigger;
 }
@@ -197,18 +191,14 @@ test("controlled state follows parent state and reports reasons", async () => {
         h(ContextMenuTrigger, null, "Area"),
         h(ContextMenuContent, null, h(ContextMenuItem, null, "Copy")),
       ),
-      h(
-        "button",
-        { type: "button", onClick: () => setOpen(true) },
-        "Programmatic open",
-      ),
+      h("button", { type: "button", onClick: () => setOpen(true) }, "Programmatic open"),
     );
   }
   render(h(Fixture));
   await act(async () => {
-    const opener = [
-      ...document.querySelectorAll<HTMLButtonElement>("button"),
-    ].find((button) => button.textContent?.trim() === "Programmatic open");
+    const opener = [...document.querySelectorAll<HTMLButtonElement>("button")].find(
+      (button) => button.textContent?.trim() === "Programmatic open",
+    );
     assert.ok(opener);
     opener.click();
     await Promise.resolve();
@@ -328,12 +318,7 @@ test("supports groups, labels, separators, and non-focusable hints", async () =>
           h(ContextMenuItem, null, "Paste"),
         ),
         h(ContextMenuSeparator, { "data-testid": "separator" }),
-        h(
-          ContextMenuItem,
-          null,
-          h("span", null, "Delete"),
-          h(ContextMenuShortcut, null, "⌫"),
-        ),
+        h(ContextMenuItem, null, h("span", null, "Delete"), h(ContextMenuShortcut, null, "⌫")),
       ),
     ),
   );
@@ -411,9 +396,7 @@ test("supports arrow, Home/End, Enter/Space, and typeahead keyboard navigation",
   );
   fireEvent.contextMenu(getTrigger());
   await waitFor(() => assert.ok(getMenu()));
-  await waitFor(() =>
-    assert.equal(document.activeElement?.textContent, "Copy"),
-  );
+  await waitFor(() => assert.equal(document.activeElement?.textContent, "Copy"));
 
   await act(async () => {
     dispatchKey(document.activeElement ?? document, { key: "ArrowDown" });
@@ -444,9 +427,7 @@ test("supports arrow, Home/End, Enter/Space, and typeahead keyboard navigation",
 
   fireEvent.contextMenu(getTrigger());
   await waitFor(() => assert.ok(getMenu()));
-  await waitFor(() =>
-    assert.equal(document.activeElement?.textContent, "Copy"),
-  );
+  await waitFor(() => assert.equal(document.activeElement?.textContent, "Copy"));
   await act(async () => {
     dispatchKey(document.activeElement ?? document, { key: " " });
     await Promise.resolve();
@@ -536,12 +517,8 @@ test("opens a submenu with pointer/ArrowRight and closes it with ArrowLeft", asy
     fireEvent.pointerEnter(subTrigger);
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='menu']").length, 2),
-  );
-  const submenu = document.querySelector<HTMLElement>(
-    "[role='menu'][data-submenu]",
-  );
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='menu']").length, 2));
+  const submenu = document.querySelector<HTMLElement>("[role='menu'][data-submenu]");
   assert.ok(submenu);
   assert.equal(subTrigger.getAttribute("aria-expanded"), "true");
   await waitFor(() => assert.equal(document.activeElement, getItems().at(-2)));
@@ -549,9 +526,7 @@ test("opens a submenu with pointer/ArrowRight and closes it with ArrowLeft", asy
     dispatchEscape();
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='menu']").length, 1),
-  );
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='menu']").length, 1));
   assert.equal(document.activeElement, subTrigger);
   assert.ok(getMenu());
 
@@ -559,18 +534,14 @@ test("opens a submenu with pointer/ArrowRight and closes it with ArrowLeft", asy
     dispatchKey(subTrigger, { key: "ArrowRight" });
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='menu']").length, 2),
-  );
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='menu']").length, 2));
   const nested = getItems().find((item) => item.textContent === "Nested one");
   await waitFor(() => assert.equal(document.activeElement, nested));
   await act(async () => {
     dispatchKey(document.activeElement ?? document, { key: "ArrowLeft" });
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='menu']").length, 1),
-  );
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='menu']").length, 1));
   assert.equal(document.activeElement, subTrigger);
 });
 
@@ -600,21 +571,15 @@ test("supports RTL submenu direction and logical arrow keys", async () => {
     dispatchKey(subTrigger, { key: "ArrowLeft" });
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='menu']").length, 2),
-  );
-  const submenu = document.querySelector<HTMLElement>(
-    "[role='menu'][data-submenu]",
-  );
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='menu']").length, 2));
+  const submenu = document.querySelector<HTMLElement>("[role='menu'][data-submenu]");
   assert.equal(submenu?.getAttribute("dir"), "rtl");
   assert.equal(submenu?.dataset.side, "left");
   await act(async () => {
     dispatchKey(document.activeElement ?? document, { key: "ArrowRight" });
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='menu']").length, 1),
-  );
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='menu']").length, 1));
 });
 
 test("works inside a Dialog without closing it and can open a Dialog from an item", async () => {
@@ -658,9 +623,7 @@ test("works inside a Dialog without closing it and can open a Dialog from an ite
     );
   }
   render(h(Fixture));
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='dialog']").length, 1),
-  );
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='dialog']").length, 1));
   fireEvent.contextMenu(getTrigger());
   await waitFor(() => assert.ok(getMenu()));
   assert.ok(getMenu()?.closest("[role='dialog']"));
@@ -677,9 +640,7 @@ test("works inside a Dialog without closing it and can open a Dialog from an ite
   assert.ok(item);
   fireEvent.click(item);
   await waitFor(() => assert.equal(getMenu(), null));
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='dialog']").length, 2),
-  );
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='dialog']").length, 2));
 });
 
 test("supports custom portal targets and inline rendering", async () => {
@@ -691,11 +652,7 @@ test("supports custom portal targets and inline rendering", async () => {
       ContextMenu,
       null,
       h(ContextMenuTrigger, null, "Area"),
-      h(
-        ContextMenuContent,
-        { portal: custom },
-        h(ContextMenuItem, null, "Custom"),
-      ),
+      h(ContextMenuContent, { portal: custom }, h(ContextMenuItem, null, "Custom")),
     ),
   );
   fireEvent.contextMenu(getTrigger());
@@ -855,12 +812,8 @@ test("keeps a submenu open while moving into it, then closes after pointer leave
     fireEvent.pointerEnter(subTrigger);
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='menu']").length, 2),
-  );
-  const submenu = document.querySelector<HTMLElement>(
-    "[role='menu'][data-submenu]",
-  );
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='menu']").length, 2));
+  const submenu = document.querySelector<HTMLElement>("[role='menu'][data-submenu]");
   assert.ok(submenu);
 
   fireEvent.pointerLeave(subTrigger);
@@ -870,9 +823,7 @@ test("keeps a submenu open while moving into it, then closes after pointer leave
 
   fireEvent.pointerLeave(submenu);
   await new Promise((resolve) => setTimeout(resolve, 140));
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='menu']").length, 1),
-  );
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='menu']").length, 1));
   assert.ok(getMenu());
 });
 
@@ -882,11 +833,7 @@ test("supports inline rendering", async () => {
       ContextMenu,
       null,
       h(ContextMenuTrigger, null, "Area"),
-      h(
-        ContextMenuContent,
-        { portal: false },
-        h(ContextMenuItem, null, "Inline"),
-      ),
+      h(ContextMenuContent, { portal: false }, h(ContextMenuItem, null, "Inline")),
     ),
   );
   fireEvent.contextMenu(getTrigger());
@@ -932,16 +879,10 @@ test("selecting a nested item closes the whole menu hierarchy", async () => {
     dispatchKey(subTrigger, { key: "ArrowRight" });
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='menu']").length, 2),
-  );
-  const nested = getItems().find(
-    (item) => item.textContent === "Nested action",
-  );
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='menu']").length, 2));
+  const nested = getItems().find((item) => item.textContent === "Nested action");
   assert.ok(nested);
   fireEvent.click(nested);
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='menu']").length, 0),
-  );
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='menu']").length, 0));
   assert.equal(selected, true);
 });

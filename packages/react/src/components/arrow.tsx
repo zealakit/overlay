@@ -29,9 +29,7 @@ const FloatingArrow = forwardRef<
   const positioner = usePopoverPositionerContext(part);
   const config = positioner.arrow;
   if (!config) {
-    throw new Error(
-      `[overlay-react] ${part} requires a Popover/Tooltip positioner.`,
-    );
+    throw new Error(`[overlay-react] ${part} requires a Popover/Tooltip positioner.`);
   }
   const resolvedSize = size ?? config.size;
   const resolvedPadding = padding ?? config.padding;
@@ -108,9 +106,8 @@ export const TooltipArrow = forwardRef<HTMLDivElement, PopoverArrowProps>(
 );
 
 /** Internal default arrow used by Content shorthand. */
-export const DefaultArrow = forwardRef<
-  HTMLDivElement,
-  PopoverArrowProps & { part: string }
->(function DefaultArrow(props, forwardedRef) {
-  return <FloatingArrow {...props} internal part="Arrow" ref={forwardedRef} />;
-});
+export const DefaultArrow = forwardRef<HTMLDivElement, PopoverArrowProps & { part: string }>(
+  function DefaultArrow(props, forwardedRef) {
+    return <FloatingArrow {...props} internal part="Arrow" ref={forwardedRef} />;
+  },
+);

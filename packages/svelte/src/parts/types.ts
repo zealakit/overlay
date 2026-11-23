@@ -59,20 +59,14 @@ export type TooltipProps = Omit<
   DialogOnly | FocusOnly | "arrow" | "arrowSize" | "arrowPadding"
 > &
   Pick<Common, "arrow" | "arrowSize" | "arrowPadding">;
-export type DialogProps = Omit<
-  Common,
-  TooltipOnly | "arrow" | "arrowSize" | "arrowPadding"
->;
+export type DialogProps = Omit<Common, TooltipOnly | "arrow" | "arrowSize" | "arrowPadding">;
 export type ContextMenuProps = Omit<
   Common,
   TooltipOnly | DialogOnly | FocusOnly | "arrow" | "arrowSize" | "arrowPadding"
 >;
 
 /** Props for a part that renders one element. */
-export type PartProps<T extends HTMLElement = HTMLElement> = Omit<
-  HTMLAttributes<T>,
-  "children"
-> & {
+export type PartProps<T extends HTMLElement = HTMLElement> = Omit<HTMLAttributes<T>, "children"> & {
   /** Tag to render. */
   as?: string;
   type?: string;

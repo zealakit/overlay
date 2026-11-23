@@ -1,19 +1,19 @@
 <script lang="ts">
-import {
-  Dialog,
-  DialogBackdrop,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@zealakit/overlay-svelte";
-import ExampleCard from "./example-card.svelte";
+  import {
+    Dialog,
+    DialogBackdrop,
+    DialogClose,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+  } from "@zealakit/overlay-svelte";
+  import ExampleCard from "./example-card.svelte";
 
-let open = $state(false);
-let saved = $state(false);
+  let open = $state(false);
+  let saved = $state(false);
 </script>
 
 <div class="example-grid">

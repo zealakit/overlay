@@ -21,20 +21,8 @@ import {
   PopoverTrigger,
   useLayer,
 } from "../dist/index.js";
-import {
-  act,
-  cleanup,
-  fireEvent,
-  render,
-  waitFor,
-} from "@testing-library/react";
-import {
-  dispatchEscape,
-  dispatchPointer,
-  resetDom,
-  setBox,
-  setViewport,
-} from "./support/dom.ts";
+import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
+import { dispatchEscape, dispatchPointer, resetDom, setBox, setViewport } from "./support/dom.ts";
 
 afterEach(() => {
   cleanup();
@@ -42,9 +30,9 @@ afterEach(() => {
 });
 
 function getTrigger(name = "Open"): HTMLButtonElement {
-  const trigger = [
-    ...document.querySelectorAll<HTMLButtonElement>("button"),
-  ].find((button) => button.textContent === name);
+  const trigger = [...document.querySelectorAll<HTMLButtonElement>("button")].find(
+    (button) => button.textContent === name,
+  );
   assert.ok(trigger, `trigger ${name} not found`);
   return trigger;
 }
@@ -84,9 +72,7 @@ test("basic popover composition wires trigger, content, and native props", async
 
   trigger.focus();
   fireEvent.click(trigger);
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
 
   const popup = getPopup();
   assert.equal(trigger.getAttribute("aria-expanded"), "true");
@@ -95,21 +81,13 @@ test("basic popover composition wires trigger, content, and native props", async
   assert.equal(popup.style.maxWidth, "320px");
   assert.equal(popup.dataset.state, "open");
   assert.equal(popup.hasAttribute("data-open"), true);
-  assert.equal(
-    popup.getAttribute("aria-labelledby"),
-    popup.querySelector("h2")?.id,
-  );
-  assert.equal(
-    popup.getAttribute("aria-describedby"),
-    popup.querySelector("p")?.id,
-  );
+  assert.equal(popup.getAttribute("aria-labelledby"), popup.querySelector("h2")?.id);
+  assert.equal(popup.getAttribute("aria-describedby"), popup.querySelector("p")?.id);
   assert.equal(popup.querySelector("h2")?.textContent, "Account");
   assert.equal(popup.textContent?.includes("Plain content"), true);
 
   fireEvent.click(getTrigger("Close"));
-  await waitFor(() =>
-    assert.equal(document.querySelector("[data-testid='popup']"), null),
-  );
+  await waitFor(() => assert.equal(document.querySelector("[data-testid='popup']"), null));
   assert.equal(trigger.getAttribute("aria-expanded"), "false");
   assert.equal(document.activeElement, trigger);
 });
@@ -139,31 +117,23 @@ test("controlled state and change reasons do not conflict", async () => {
 
   render(h(App));
   fireEvent.click(getTrigger("Toggle"));
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
   assert.deepEqual(changes.at(-1), [true, "trigger"]);
 
   await act(async () => {
     dispatchEscape();
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelector("[data-testid='popup']"), null),
-  );
+  await waitFor(() => assert.equal(document.querySelector("[data-testid='popup']"), null));
   assert.deepEqual(changes.at(-1), [false, "escape"]);
 
   fireEvent.click(getTrigger("Toggle"));
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
   await act(async () => {
     dispatchPointer(document.body);
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelector("[data-testid='popup']"), null),
-  );
+  await waitFor(() => assert.equal(document.querySelector("[data-testid='popup']"), null));
   assert.deepEqual(changes.at(-1), [false, "outside-press"]);
 });
 
@@ -197,9 +167,7 @@ test("asChild composes a custom trigger without nested buttons", async () => {
 
   fireEvent.click(trigger);
   assert.equal(clicks, 1);
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
 });
 
 test("disabled trigger does not open", async () => {
@@ -236,9 +204,7 @@ test("form controls stay interactive and do not dismiss the popover", async () =
   );
 
   fireEvent.click(getTrigger("Form"));
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
 
   const input = document.getElementById("name") as HTMLInputElement;
   const textarea = document.getElementById("notes") as HTMLTextAreaElement;
@@ -295,9 +261,7 @@ test("supports all twelve physical placements and forwards offsets", async () =>
   }
 
   const view = render(h(Playground, { side: "top", align: "start" }));
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
   const trigger = getTrigger("Anchor");
   setBox(trigger, { x: 900, y: 900, width: 80, height: 40 });
 
@@ -394,18 +358,12 @@ test("supports dismissal opt-outs and close-button reason", async () => {
         },
       },
       h(PopoverTrigger, null, "OptOut"),
-      h(
-        PopoverContent,
-        { "data-testid": "popup" },
-        h(PopoverClose, null, "Dismiss"),
-      ),
+      h(PopoverContent, { "data-testid": "popup" }, h(PopoverClose, null, "Dismiss")),
     ),
   );
 
   fireEvent.click(getTrigger("OptOut"));
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
 
   await act(async () => {
     dispatchEscape();
@@ -420,9 +378,7 @@ test("supports dismissal opt-outs and close-button reason", async () => {
   assert.ok(document.querySelector("[data-testid='popup']"));
 
   fireEvent.click(getTrigger("Dismiss"));
-  await waitFor(() =>
-    assert.equal(document.querySelector("[data-testid='popup']"), null),
-  );
+  await waitFor(() => assert.equal(document.querySelector("[data-testid='popup']"), null));
   assert.deepEqual(changes.at(-1), [false, "close-button"]);
 });
 
@@ -439,9 +395,7 @@ test("portals to the default body, a custom container, or renders in place", asy
       h(PopoverContent, { "data-testid": "popup" }, "Default content"),
     ),
   );
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
   assert.equal(getPopup().parentElement, document.body);
   defaultView.unmount();
 
@@ -450,16 +404,10 @@ test("portals to the default body, a custom container, or renders in place", asy
       Popover,
       { defaultOpen: true },
       h(PopoverTrigger, null, "Custom"),
-      h(
-        PopoverContent,
-        { "data-testid": "popup", portal: custom },
-        "Custom content",
-      ),
+      h(PopoverContent, { "data-testid": "popup", portal: custom }, "Custom content"),
     ),
   );
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
   assert.equal(getPopup().parentElement, custom);
   customView.unmount();
 
@@ -468,16 +416,10 @@ test("portals to the default body, a custom container, or renders in place", asy
       Popover,
       { defaultOpen: true },
       h(PopoverTrigger, null, "Inline"),
-      h(
-        PopoverContent,
-        { "data-testid": "popup", portal: false },
-        "Inline content",
-      ),
+      h(PopoverContent, { "data-testid": "popup", portal: false }, "Inline content"),
     ),
   );
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
   assert.notEqual(getPopup().parentElement, document.body);
 });
 
@@ -499,9 +441,7 @@ test("advanced Portal/Positioner/Popup composition works without Content", async
     ),
   );
 
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
   assert.equal(getPopup().className, "advanced-popup");
   assert.equal(getPopup().dataset.side, "right");
 });
@@ -552,9 +492,7 @@ test("supports a separate anchor and dynamic anchor replacement", async () => {
   setBox(second, { x: 500, y: 20, width: 60, height: 40 });
 
   fireEvent.click(getTrigger("Open"));
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
   await waitFor(() => assert.equal(getPopup().style.left, "380px"));
   fireEvent.click(document.getElementById("switch") as HTMLButtonElement);
   await waitFor(() => assert.equal(getPopup().style.left, "560px"));
@@ -578,17 +516,13 @@ test("does not steal focus by default and restores it when closing", async () =>
   const trigger = getTrigger("Focus");
   trigger.focus();
   fireEvent.click(trigger);
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
   assert.equal(document.activeElement, trigger);
 
   const inside = document.getElementById("inside") as HTMLButtonElement;
   inside.focus();
   fireEvent.click(getTrigger("Close"));
-  await waitFor(() =>
-    assert.equal(document.querySelector("[data-testid='popup']"), null),
-  );
+  await waitFor(() => assert.equal(document.querySelector("[data-testid='popup']"), null));
   assert.equal(document.activeElement, trigger);
 });
 
@@ -608,9 +542,7 @@ test("does not trap focus by default", async () => {
   );
 
   fireEvent.click(getTrigger("NoTrap"));
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
   const outside = document.getElementById("outside-focus") as HTMLButtonElement;
   outside.focus();
   assert.equal(document.activeElement, outside);
@@ -631,9 +563,7 @@ test("supports explicit initial focus and focus containment", async () => {
     ),
   );
 
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
   await waitFor(() => assert.equal(document.activeElement?.id, "first"));
   const first = document.getElementById("first") as HTMLButtonElement;
   const second = document.getElementById("second") as HTMLButtonElement;
@@ -667,30 +597,22 @@ test("nested popovers isolate child dismissal and preserve the parent", async ()
 
   render(h(Nested));
   fireEvent.click(getTrigger("Parent"));
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='parent-popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='parent-popup']")));
   fireEvent.click(getTrigger("Child"));
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='child-popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='child-popup']")));
 
   await act(async () => {
     dispatchEscape();
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelector("[data-testid='child-popup']"), null),
-  );
+  await waitFor(() => assert.equal(document.querySelector("[data-testid='child-popup']"), null));
   assert.ok(document.querySelector("[data-testid='parent-popup']"));
 
   await act(async () => {
     dispatchPointer(document.body);
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelector("[data-testid='parent-popup']"), null),
-  );
+  await waitFor(() => assert.equal(document.querySelector("[data-testid='parent-popup']"), null));
 });
 
 test("renders on the server and remains Strict Mode safe", async () => {
@@ -725,16 +647,12 @@ test("renders on the server and remains Strict Mode safe", async () => {
     ),
   );
   fireEvent.click(getTrigger("Strict"));
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
   await act(async () => {
     dispatchEscape();
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelector("[data-testid='popup']"), null),
-  );
+  await waitFor(() => assert.equal(document.querySelector("[data-testid='popup']"), null));
 });
 
 test("forwards side and align offsets without leaking positioning props to the DOM", async () => {
@@ -762,22 +680,14 @@ test("forwards side and align offsets without leaking positioning props to the D
   const trigger = getTrigger("Offset");
   setBox(trigger, { x: 10, y: 20, width: 100, height: 40 });
   fireEvent.click(trigger);
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
 
   await waitFor(() => {
     const popup = getPopup();
     assert.equal(popup.style.left, "118px");
     assert.equal(popup.style.top, "24px");
-    assert.equal(
-      popup.style.getPropertyValue("--popover-anchor-width"),
-      "100px",
-    );
-    assert.equal(
-      popup.style.getPropertyValue("--popover-anchor-height"),
-      "40px",
-    );
+    assert.equal(popup.style.getPropertyValue("--popover-anchor-width"), "100px");
+    assert.equal(popup.style.getPropertyValue("--popover-anchor-height"), "40px");
     assert.equal(popup.hasAttribute("side"), false);
     assert.equal(popup.hasAttribute("sideoffset"), false);
     assert.equal(popup.hasAttribute("alignoffset"), false);
@@ -813,9 +723,7 @@ test("collision avoidance can flip or be disabled", async () => {
   }
 
   const view = render(h(Case, { flip: true }));
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
   await waitFor(() => assert.equal(getPopup().dataset.side, "left"));
 
   view.rerender(h(Case, { flip: false }));
@@ -824,12 +732,11 @@ test("collision avoidance can flip or be disabled", async () => {
 
 test("supports custom button components and consumer event cancellation", async () => {
   const ref = createRef<HTMLButtonElement>();
-  const CustomButton = forwardRef<
-    HTMLButtonElement,
-    ButtonHTMLAttributes<HTMLButtonElement>
-  >(function CustomButton(props, forwardedRef) {
-    return h("button", { ...props, ref: forwardedRef, type: "button" });
-  });
+  const CustomButton = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(
+    function CustomButton(props, forwardedRef) {
+      return h("button", { ...props, ref: forwardedRef, type: "button" });
+    },
+  );
 
   const view = render(
     h(
@@ -849,9 +756,7 @@ test("supports custom button components and consumer event cancellation", async 
   assert.equal(trigger.getAttribute("aria-label"), "Open settings");
   trigger.focus();
   fireEvent.click(trigger);
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
   view.unmount();
 
   render(
@@ -898,9 +803,7 @@ test("supports a trigger inside an input group without nested interactive elemen
   assert.equal(document.querySelectorAll("button button").length, 0);
   assert.ok(document.querySelector("input[aria-label='Search input']"));
   fireEvent.click(getTrigger("Filters"));
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
 });
 
 test("supports dynamic content without closing the popover", async () => {
@@ -928,9 +831,7 @@ test("supports dynamic content without closing the popover", async () => {
   }
 
   render(h(Dynamic));
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
   fireEvent.click(document.getElementById("add") as HTMLButtonElement);
   await waitFor(() => assert.match(getPopup().textContent ?? "", /Items: 2/));
   assert.ok(document.querySelector("[data-testid='popup']"));
@@ -938,9 +839,7 @@ test("supports dynamic content without closing the popover", async () => {
 
 test("integrates a popover inside a dialog-like parent layer and respects layer order", async () => {
   function DialogFixture() {
-    const [dialogElement, setDialogElement] = useState<HTMLDivElement | null>(
-      null,
-    );
+    const [dialogElement, setDialogElement] = useState<HTMLDivElement | null>(null);
     const [dialogOpen, setDialogOpen] = useState(true);
     const layer = useLayer({
       element: dialogElement,
@@ -967,26 +866,20 @@ test("integrates a popover inside a dialog-like parent layer and respects layer 
 
   render(h(DialogFixture));
   fireEvent.click(getTrigger("Dialog popover"));
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
 
   await act(async () => {
     dispatchEscape();
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelector("[data-testid='popup']"), null),
-  );
+  await waitFor(() => assert.equal(document.querySelector("[data-testid='popup']"), null));
   assert.ok(document.querySelector("[data-testid='dialog']"));
 
   await act(async () => {
     dispatchEscape();
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelector("[data-testid='dialog']"), null),
-  );
+  await waitFor(() => assert.equal(document.querySelector("[data-testid='dialog']"), null));
 });
 
 test("a dialog-like layer inside a popover takes Escape priority", async () => {
@@ -1033,9 +926,7 @@ test("a dialog-like layer inside a popover takes Escape priority", async () => {
   }
 
   render(h(App));
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
   fireEvent.click(document.getElementById("open-dialog") as HTMLButtonElement);
   await waitFor(() => {
     const dialog = document.querySelector("[data-testid='inner-dialog']");
@@ -1047,9 +938,7 @@ test("a dialog-like layer inside a popover takes Escape priority", async () => {
     dispatchEscape();
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelector("[data-testid='inner-dialog']"), null),
-  );
+  await waitFor(() => assert.equal(document.querySelector("[data-testid='inner-dialog']"), null));
   assert.ok(document.querySelector("[data-testid='popup']"));
 });
 
@@ -1077,12 +966,8 @@ test("parent focus containment yields to an open child popover", async () => {
   );
 
   fireEvent.click(getTrigger("Focus child"));
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='child-popup']")),
-  );
-  const childFocus = document.getElementById(
-    "child-focus",
-  ) as HTMLButtonElement;
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='child-popup']")));
+  const childFocus = document.getElementById("child-focus") as HTMLButtonElement;
   childFocus.focus();
   assert.equal(document.activeElement, childFocus);
 });
@@ -1108,23 +993,17 @@ test("multiple independent popovers keep isolated state", async () => {
   );
 
   fireEvent.click(getTrigger("First"));
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='first-popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='first-popup']")));
 
   const secondTrigger = getTrigger("Second");
   await act(async () => {
     dispatchPointer(secondTrigger);
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelector("[data-testid='first-popup']"), null),
-  );
+  await waitFor(() => assert.equal(document.querySelector("[data-testid='first-popup']"), null));
 
   fireEvent.click(secondTrigger);
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='second-popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='second-popup']")));
 });
 
 test("supports disabled asChild triggers and asChild close controls", async () => {
@@ -1163,13 +1042,9 @@ test("supports disabled asChild triggers and asChild close controls", async () =
       ),
     ),
   );
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
   fireEvent.click(document.getElementById("custom-close") as HTMLButtonElement);
-  await waitFor(() =>
-    assert.equal(document.querySelector("[data-testid='popup']"), null),
-  );
+  await waitFor(() => assert.equal(document.querySelector("[data-testid='popup']"), null));
 });
 
 test("preserves consumer transform styles while positions use left/top", async () => {
@@ -1188,12 +1063,8 @@ test("preserves consumer transform styles while positions use left/top", async (
       ),
     ),
   );
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='transform-popup']")),
-  );
-  const popup = document.querySelector<HTMLElement>(
-    "[data-testid='transform-popup']",
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='transform-popup']")));
+  const popup = document.querySelector<HTMLElement>("[data-testid='transform-popup']");
   assert.ok(popup);
   assert.equal(popup.style.transform, "translateY(3px)");
   await waitFor(() => assert.notEqual(popup.style.left, ""));

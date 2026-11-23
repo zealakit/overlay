@@ -21,9 +21,7 @@ export type ContextMenuBehavior = {
 };
 
 /** Pointer/keyboard invocation, item navigation, and selection for menus. */
-export function createContextMenuBehavior(
-  host: ControllerHost,
-): ContextMenuBehavior {
+export function createContextMenuBehavior(host: ControllerHost): ContextMenuBehavior {
   const typeahead = createTypeaheadBuffer();
   let keyboardInvokedAt = 0;
 
@@ -42,11 +40,7 @@ export function createContextMenuBehavior(
     if (host.isDisabled() || !isMenu()) {
       return;
     }
-    if (
-      event.button === 0 &&
-      keyboardInvokedAt > 0 &&
-      Date.now() - keyboardInvokedAt < 500
-    ) {
+    if (event.button === 0 && keyboardInvokedAt > 0 && Date.now() - keyboardInvokedAt < 500) {
       keyboardInvokedAt = 0;
       event.preventDefault();
       return;
@@ -102,12 +96,7 @@ export function createContextMenuBehavior(
       }
       return;
     }
-    if (
-      event.key.length === 1 &&
-      !event.ctrlKey &&
-      !event.metaKey &&
-      !event.altKey
-    ) {
+    if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
       event.preventDefault();
       focusMenuTypeahead(content, typeahead.push(event.key), active);
     }
@@ -125,10 +114,7 @@ export function createContextMenuBehavior(
     if (!item || !options.content.contains(item)) {
       return;
     }
-    if (
-      item.getAttribute("aria-disabled") === "true" ||
-      item.hasAttribute("disabled")
-    ) {
+    if (item.getAttribute("aria-disabled") === "true" || item.hasAttribute("disabled")) {
       return;
     }
     options.onSelect?.(item, event);

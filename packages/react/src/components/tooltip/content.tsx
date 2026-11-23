@@ -30,10 +30,7 @@ import {
 } from "../../animation/presence.js";
 import { useTooltipContext } from "./context.js";
 
-export type TooltipContentProps = Omit<
-  PopoverPositionerProps,
-  "anchor" | "children"
-> &
+export type TooltipContentProps = Omit<PopoverPositionerProps, "anchor" | "children"> &
   HTMLAttributes<HTMLDivElement> &
   PopoverDataAttributes & {
     children?: ReactNode;
@@ -45,134 +42,126 @@ export type TooltipContentProps = Omit<
 
 type TooltipPopupProps = HTMLAttributes<HTMLDivElement> & PopoverDataAttributes;
 
-const TooltipPopup = forwardRef<HTMLDivElement, TooltipPopupProps>(
-  function TooltipPopup(
-    { onPointerEnter, onPointerLeave, children, ...rest },
-    forwardedRef,
-  ) {
-    const tooltip = useTooltipContext("TooltipContent");
-    const popover = usePopoverContext("TooltipContent");
-    const positioner = usePopoverPositionerContext("TooltipContent");
-    const presence = useOverlayPresenceContext();
-    const [anchorSize, setAnchorSize] = useState<{
-      width: number;
-      height: number;
-    } | null>(null);
+const TooltipPopup = forwardRef<HTMLDivElement, TooltipPopupProps>(function TooltipPopup(
+  { onPointerEnter, onPointerLeave, children, ...rest },
+  forwardedRef,
+) {
+  const tooltip = useTooltipContext("TooltipContent");
+  const popover = usePopoverContext("TooltipContent");
+  const positioner = usePopoverPositionerContext("TooltipContent");
+  const presence = useOverlayPresenceContext();
+  const [anchorSize, setAnchorSize] = useState<{
+    width: number;
+    height: number;
+  } | null>(null);
 
-    const refs = useMemo(
-      () =>
-        composeRefs(
-          forwardedRef,
-          positioner.floatingRef as RefCallback<HTMLDivElement>,
-          tooltip.setContentElement,
-        ),
-      [forwardedRef, positioner.floatingRef, tooltip.setContentElement],
+  const refs = useMemo(
+    () =>
+      composeRefs(
+        forwardedRef,
+        positioner.floatingRef as RefCallback<HTMLDivElement>,
+        tooltip.setContentElement,
+      ),
+    [forwardedRef, positioner.floatingRef, tooltip.setContentElement],
+  );
+
+  useOverlayElementAnimation({
+    element: positioner.result ? positioner.floatingElement : null,
+    phase: presence?.phase ?? "idle",
+    animation: presence?.animation ?? {
+      enabled: false,
+      type: "fade",
+      direction: "auto",
+      duration: 0,
+      delay: 0,
+      easing: "ease-out",
+      custom: null,
+    },
+    placement: positioner.result?.placement ?? positioner.placement,
+    onExitComplete: presence?.finishExit ?? (() => {}),
+  });
+
+  useEffect(() => {
+    const reference = positioner.referenceElement;
+    if (!reference || !positioner.result) {
+      return;
+    }
+    const rect = reference.getBoundingClientRect();
+    const next = { width: rect.width, height: rect.height };
+    setAnchorSize((previous) =>
+      previous !== null && previous.width === next.width && previous.height === next.height
+        ? previous
+        : next,
     );
+  }, [positioner.referenceElement, positioner.result]);
 
-    useOverlayElementAnimation({
-      element: positioner.result ? positioner.floatingElement : null,
-      phase: presence?.phase ?? "idle",
-      animation: presence?.animation ?? {
-        enabled: false,
-        type: "fade",
-        direction: "auto",
-        duration: 0,
-        delay: 0,
-        easing: "ease-out",
-        custom: null,
-      },
-      placement: positioner.result?.placement ?? positioner.placement,
-      onExitComplete: presence?.finishExit ?? (() => {}),
-    });
+  const handlePointerEnter = (event: ReactPointerEvent<HTMLDivElement>): void => {
+    onPointerEnter?.(event);
+    if (!event.defaultPrevented) {
+      tooltip.contentEnter();
+    }
+  };
 
-    useEffect(() => {
-      const reference = positioner.referenceElement;
-      if (!reference || !positioner.result) {
-        return;
-      }
-      const rect = reference.getBoundingClientRect();
-      const next = { width: rect.width, height: rect.height };
-      setAnchorSize((previous) =>
-        previous !== null &&
-        previous.width === next.width &&
-        previous.height === next.height
-          ? previous
-          : next,
-      );
-    }, [positioner.referenceElement, positioner.result]);
+  const handlePointerLeave = (event: ReactPointerEvent<HTMLDivElement>): void => {
+    onPointerLeave?.(event);
+    if (!event.defaultPrevented) {
+      tooltip.contentLeave();
+    }
+  };
 
-    const handlePointerEnter = (
-      event: ReactPointerEvent<HTMLDivElement>,
-    ): void => {
-      onPointerEnter?.(event);
-      if (!event.defaultPrevented) {
-        tooltip.contentEnter();
-      }
-    };
+  const placement = positioner.result?.placement ?? positioner.placement;
+  const parsed = parsePlacement(placement);
+  const style = {
+    ...rest.style,
+    ...(positioner.result
+      ? {
+          position: positioner.result.strategy,
+          left: `${positioner.result.x}px`,
+          top: `${positioner.result.y}px`,
+        }
+      : {
+          position: "fixed",
+          left: 0,
+          top: 0,
+          visibility: "hidden",
+        }),
+    ...(anchorSize
+      ? {
+          "--tooltip-anchor-width": `${anchorSize.width}px`,
+          "--tooltip-anchor-height": `${anchorSize.height}px`,
+        }
+      : {}),
+  } as CSSProperties;
 
-    const handlePointerLeave = (
-      event: ReactPointerEvent<HTMLDivElement>,
-    ): void => {
-      onPointerLeave?.(event);
-      if (!event.defaultPrevented) {
-        tooltip.contentLeave();
-      }
-    };
-
-    const placement = positioner.result?.placement ?? positioner.placement;
-    const parsed = parsePlacement(placement);
-    const style = {
-      ...rest.style,
-      ...(positioner.result
-        ? {
-            position: positioner.result.strategy,
-            left: `${positioner.result.x}px`,
-            top: `${positioner.result.y}px`,
-          }
-        : {
-            position: "fixed",
-            left: 0,
-            top: 0,
-            visibility: "hidden",
-          }),
-      ...(anchorSize
-        ? {
-            "--tooltip-anchor-width": `${anchorSize.width}px`,
-            "--tooltip-anchor-height": `${anchorSize.height}px`,
-          }
-        : {}),
-    } as CSSProperties;
-
-    return (
-      <div
-        {...rest}
-        ref={refs}
-        id={popover.contentId}
-        role="tooltip"
-        dir={rest.dir ?? (tooltip.direction === "rtl" ? "rtl" : undefined)}
-        data-state={tooltip.isOpen ? "open" : "closed"}
-        data-open={tooltip.isOpen ? "" : undefined}
-        data-closed={tooltip.isOpen ? undefined : ""}
-        data-side={parsed.side}
-        data-align={parsed.align}
-        style={style}
-        onPointerEnter={handlePointerEnter}
-        onPointerLeave={handlePointerLeave}
-      >
-        {positioner.arrow.shorthand ? (
-          <DefaultArrow
-            size={positioner.arrow.size}
-            padding={positioner.arrow.padding}
-            className={positioner.arrow.className}
-            style={positioner.arrow.style}
-            part="TooltipArrow"
-          />
-        ) : null}
-        {children}
-      </div>
-    );
-  },
-);
+  return (
+    <div
+      {...rest}
+      ref={refs}
+      id={popover.contentId}
+      role="tooltip"
+      dir={rest.dir ?? (tooltip.direction === "rtl" ? "rtl" : undefined)}
+      data-state={tooltip.isOpen ? "open" : "closed"}
+      data-open={tooltip.isOpen ? "" : undefined}
+      data-closed={tooltip.isOpen ? undefined : ""}
+      data-side={parsed.side}
+      data-align={parsed.align}
+      style={style}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+    >
+      {positioner.arrow.shorthand ? (
+        <DefaultArrow
+          size={positioner.arrow.size}
+          padding={positioner.arrow.padding}
+          className={positioner.arrow.className}
+          style={positioner.arrow.style}
+          part="TooltipArrow"
+        />
+      ) : null}
+      {children}
+    </div>
+  );
+});
 
 /**
  * Convenient Tooltip content: Portal -> Positioner -> Popup. The popup has
@@ -235,9 +224,7 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
           content
         ) : (
           <PopoverPortal
-            container={
-              typeof portal === "object" && portal !== null ? portal : undefined
-            }
+            container={typeof portal === "object" && portal !== null ? portal : undefined}
           >
             {content}
           </PopoverPortal>

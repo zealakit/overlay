@@ -1,14 +1,8 @@
 "use client";
 
 export { ContextMenu, type ContextMenuProps } from "./context-menu.js";
-export {
-  ContextMenuTrigger,
-  type ContextMenuTriggerProps,
-} from "./trigger.js";
-export {
-  ContextMenuContent,
-  type ContextMenuContentProps,
-} from "./content.js";
+export { ContextMenuTrigger, type ContextMenuTriggerProps } from "./trigger.js";
+export { ContextMenuContent, type ContextMenuContentProps } from "./content.js";
 export {
   ContextMenuCheckboxItem,
   ContextMenuGroup,
@@ -36,12 +30,5 @@ export {
   type ContextMenuSubProps,
   type ContextMenuSubTriggerProps,
 } from "./sub.js";
-export type {
-  ContextMenuChangeReason,
-  ContextMenuDirection,
-} from "./context.js";
-export type {
-  ContextMenuAlign,
-  ContextMenuCollisionAvoidance,
-  ContextMenuSide,
-} from "./types.js";
+export type { ContextMenuChangeReason, ContextMenuDirection } from "./context.js";
+export type { ContextMenuAlign, ContextMenuCollisionAvoidance, ContextMenuSide } from "./types.js";

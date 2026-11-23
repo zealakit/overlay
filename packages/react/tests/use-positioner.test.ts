@@ -2,13 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { StrictMode, createElement } from "react";
 import type { Placement, PositionerOptions } from "@zealakit/overlay-core";
-import {
-  act,
-  cleanup,
-  fireEvent,
-  render,
-  waitFor,
-} from "@testing-library/react";
+import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { usePositioner } from "../dist/index.js";
 import { resetDom, setBox, setViewport } from "./support/dom.ts";
 
@@ -28,14 +22,8 @@ function PositionerDemo({ options, showFloating = true }: DemoProps) {
   return createElement(
     "div",
     null,
-    createElement(
-      "button",
-      { ref: referenceRef, id: "trigger", type: "button" },
-      "trigger",
-    ),
-    showFloating
-      ? createElement("div", { ref: floatingRef, id: "panel" })
-      : null,
+    createElement("button", { ref: referenceRef, id: "trigger", type: "button" }, "trigger"),
+    showFloating ? createElement("div", { ref: floatingRef, id: "panel" }) : null,
     createElement(
       "button",
       {
@@ -88,10 +76,7 @@ test("positions once callback refs have mounted elements", async () => {
   await measure();
 
   await waitFor(() => {
-    assert.equal(
-      document.getElementById("result")?.textContent,
-      "10,68,bottom-start",
-    );
+    assert.equal(document.getElementById("result")?.textContent, "10,68,bottom-start");
   });
 });
 
@@ -111,10 +96,7 @@ test("updates when positioning options change", async () => {
   setGeometry();
   await measure();
   await waitFor(() => {
-    assert.equal(
-      document.getElementById("result")?.textContent,
-      "10,68,bottom-start",
-    );
+    assert.equal(document.getElementById("result")?.textContent, "10,68,bottom-start");
   });
 
   view.rerender(
@@ -130,10 +112,7 @@ test("updates when positioning options change", async () => {
   );
 
   await waitFor(() => {
-    assert.equal(
-      document.getElementById("result")?.textContent,
-      "114,20,right-start",
-    );
+    assert.equal(document.getElementById("result")?.textContent, "114,20,right-start");
   });
 });
 
@@ -189,11 +168,7 @@ function CountingDemo() {
         void update();
       },
     }),
-    createElement(
-      "output",
-      { id: "count-result" },
-      result ? `${result.x}` : "none",
-    ),
+    createElement("output", { id: "count-result" }, result ? `${result.x}` : "none"),
   );
 }
 
@@ -347,10 +322,7 @@ test("supports a virtual point reference without a DOM anchor", async () => {
 
   render(createElement(VirtualDemo));
   await waitFor(() => {
-    assert.equal(
-      document.getElementById("virtual-panel")?.getAttribute("data-result"),
-      "120,80",
-    );
+    assert.equal(document.getElementById("virtual-panel")?.getAttribute("data-result"), "120,80");
   });
 });
 
@@ -437,9 +409,7 @@ test("repositions on window scroll while open", async () => {
 
   render(createElement(ScrollDemo));
   const reference = document.getElementById("scroll-reference");
-  const panel = document.getElementById(
-    "scroll-panel",
-  ) as HTMLDivElement | null;
+  const panel = document.getElementById("scroll-panel") as HTMLDivElement | null;
   assert.ok(reference && panel);
   setBox(reference, { x: 10, y: 20, width: 100, height: 40 });
   setBox(panel, { x: 0, y: 0, width: 200, height: 80 });

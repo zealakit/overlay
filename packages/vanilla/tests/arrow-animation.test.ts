@@ -210,9 +210,7 @@ test("expand grows from the anchor edge and fades in and out", async () => {
   const { trigger, content } = setup();
   const calls: Array<{ keyframes: Keyframe[] }> = [];
   const finishers: Array<() => void> = [];
-  (content as unknown as { animate: unknown }).animate = (
-    keyframes: Keyframe[],
-  ) => {
+  (content as unknown as { animate: unknown }).animate = (keyframes: Keyframe[]) => {
     calls.push({ keyframes });
     return {
       finished: new Promise<void>((resolve) => finishers.push(resolve)),

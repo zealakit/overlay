@@ -1,20 +1,20 @@
 <script lang="ts">
-import {
-  ContextMenu,
-  ContextMenuContent,
-  ContextMenuGroup,
-  ContextMenuItem,
-  ContextMenuLabel,
-  ContextMenuSeparator,
-  ContextMenuShortcut,
-  ContextMenuTrigger,
-} from "@zealakit/overlay-svelte";
-import ExampleCard from "./example-card.svelte";
+  import {
+    ContextMenu,
+    ContextMenuContent,
+    ContextMenuGroup,
+    ContextMenuItem,
+    ContextMenuLabel,
+    ContextMenuSeparator,
+    ContextMenuShortcut,
+    ContextMenuTrigger,
+  } from "@zealakit/overlay-svelte";
+  import ExampleCard from "./example-card.svelte";
 
-let last = $state("Nothing selected.");
-const pick = (name: string): void => {
-  last = `Selected: ${name}`;
-};
+  let last = $state("Nothing selected.");
+  const pick = (name: string): void => {
+    last = `Selected: ${name}`;
+  };
 </script>
 
 <div class="example-grid">

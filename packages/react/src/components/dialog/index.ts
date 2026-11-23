@@ -27,7 +27,4 @@ export {
   type DialogHeaderProps,
   type DialogTitleProps,
 } from "./helpers.js";
-export type {
-  DialogChangeReason,
-  DialogDirection,
-} from "./context.js";
+export type { DialogChangeReason, DialogDirection } from "./context.js";

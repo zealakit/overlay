@@ -22,8 +22,6 @@ export function getRect(element: ReferenceElement): Rect {
  * Duck-typed `Element` check. Avoids relying on cross-realm globals such as
  * `instanceof Element`, which differ between an iframe and the parent document.
  */
-export function isElement(
-  value: ReferenceElement | null | undefined,
-): value is Element {
+export function isElement(value: ReferenceElement | null | undefined): value is Element {
   return typeof (value as Element | null | undefined)?.nodeType === "number";
 }

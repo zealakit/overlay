@@ -1,9 +1,4 @@
-import type {
-  Align,
-  NormalizedPlacement,
-  Placement,
-  Side,
-} from "../types/geometry.js";
+import type { Align, NormalizedPlacement, Placement, Side } from "../types/geometry.js";
 import type { ParsedPlacement } from "../types/positioning.js";
 
 export const DEFAULT_PLACEMENT: Placement = "bottom";
@@ -23,9 +18,7 @@ function isAlign(value: string): value is Align {
  * Split a placement into its side and alignment and normalize `center`
  * aliases (`"top"` and `"top-center"` are the same placement).
  */
-export function parsePlacement(
-  placement: Placement = DEFAULT_PLACEMENT,
-): ParsedPlacement {
+export function parsePlacement(placement: Placement = DEFAULT_PLACEMENT): ParsedPlacement {
   const [rawSide = "", rawAlign] = placement.split("-");
   if (!isSide(rawSide)) {
     throw new Error(`[overlay-core] Unknown placement side: "${rawSide}"`);
@@ -37,10 +30,7 @@ export function parsePlacement(
   }
 
   return {
-    placement:
-      align === "center"
-        ? rawSide
-        : (`${rawSide}-${align}` as NormalizedPlacement),
+    placement: align === "center" ? rawSide : (`${rawSide}-${align}` as NormalizedPlacement),
     side: rawSide,
     align,
   };

@@ -4,10 +4,7 @@ import {
   type OverlayControllerOptions,
 } from "@zealakit/overlay-core";
 
-type BaseOptions = Omit<
-  OverlayControllerOptions,
-  "kind" | "trigger" | "content"
-> & {
+type BaseOptions = Omit<OverlayControllerOptions, "kind" | "trigger" | "content"> & {
   trigger: HTMLElement;
   content: HTMLElement;
 };
@@ -34,8 +31,6 @@ export function createDialog(options: DialogOptions): DialogController {
   return createOverlayController({ ...options, kind: "dialog" });
 }
 
-export function createContextMenu(
-  options: ContextMenuOptions,
-): ContextMenuController {
+export function createContextMenu(options: ContextMenuOptions): ContextMenuController {
   return createOverlayController({ ...options, kind: "context-menu" });
 }

@@ -12,15 +12,9 @@ type DocumentState = {
   hidden: Map<HTMLElement, SavedAttributes>;
 };
 
-const states = getGlobalState(
-  "modal-background",
-  () => new WeakMap<Document, DocumentState>(),
-);
+const states = getGlobalState("modal-background", () => new WeakMap<Document, DocumentState>());
 
-function topLevelBodyChild(
-  root: Element,
-  body: HTMLElement,
-): HTMLElement | null {
+function topLevelBodyChild(root: Element, body: HTMLElement): HTMLElement | null {
   let node: Element | null = root;
   while (node?.parentElement && node.parentElement !== body) {
     node = node.parentElement;
@@ -37,9 +31,7 @@ function isLiveRegion(element: HTMLElement): boolean {
 }
 
 function isNonVisual(element: HTMLElement): boolean {
-  return ["SCRIPT", "STYLE", "LINK", "META", "TEMPLATE"].includes(
-    element.tagName,
-  );
+  return ["SCRIPT", "STYLE", "LINK", "META", "TEMPLATE"].includes(element.tagName);
 }
 
 function restore(element: HTMLElement, saved: SavedAttributes): void {
@@ -107,10 +99,7 @@ function apply(state: DocumentState, documentRef: Document): void {
  * releasing it re-applies the previous one. Cleanup is idempotent and restores
  * each element's original `inert`/`aria-hidden` attributes.
  */
-export function acquireModalBackground(
-  documentRef: Document,
-  roots: readonly Element[],
-): Cleanup {
+export function acquireModalBackground(documentRef: Document, roots: readonly Element[]): Cleanup {
   let state = states.get(documentRef);
   if (!state) {
     state = { entries: [], hidden: new Map() };

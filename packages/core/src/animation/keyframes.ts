@@ -59,11 +59,7 @@ function splitPlacement(placement: string | undefined): {
   const [rawSide = "", rawAlign] = (placement ?? "").split("-");
   const side = SIDES.includes(rawSide) ? (rawSide as Side) : null;
   const align: Align | null =
-    side === null
-      ? null
-      : rawAlign === "start" || rawAlign === "end"
-        ? rawAlign
-        : "center";
+    side === null ? null : rawAlign === "start" || rawAlign === "end" ? rawAlign : "center";
   return { side, align };
 }
 
@@ -76,30 +72,17 @@ const DIRECTION_SIDE: Record<AnimationDirection, Side> = {
 };
 
 /** CSS `transform-origin` on the edge facing the anchor (RTL aware). */
-export function getTransformOrigin(
-  side: Side | null,
-  align: Align | null,
-  rtl = false,
-): string {
+export function getTransformOrigin(side: Side | null, align: Align | null, rtl = false): string {
   if (side === null) {
     return "center";
   }
   const alignment = align ?? "center";
   if (side === "top" || side === "bottom") {
     const horizontal =
-      alignment === "center"
-        ? "center"
-        : (alignment === "start") !== rtl
-          ? "left"
-          : "right";
+      alignment === "center" ? "center" : (alignment === "start") !== rtl ? "left" : "right";
     return `${horizontal} ${side === "bottom" ? "top" : "bottom"}`;
   }
-  const vertical =
-    alignment === "center"
-      ? "center"
-      : alignment === "start"
-        ? "top"
-        : "bottom";
+  const vertical = alignment === "center" ? "center" : alignment === "start" ? "top" : "bottom";
   return `${side === "right" ? "left" : "right"} ${vertical}`;
 }
 
@@ -119,8 +102,7 @@ export function resolveExpandPlan({
   const parsed = splitPlacement(placement);
   const side = direction !== "auto" ? DIRECTION_SIDE[direction] : parsed.side;
   const align = side === null ? null : (parsed.align ?? "center");
-  const axis: ExpandAxis =
-    side === null ? "both" : side === "top" || side === "bottom" ? "y" : "x";
+  const axis: ExpandAxis = side === null ? "both" : side === "top" || side === "bottom" ? "y" : "x";
   return {
     axis,
     side,

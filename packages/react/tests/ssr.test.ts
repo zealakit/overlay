@@ -32,11 +32,10 @@ test("React adapter imports and renders on the server without browser globals", 
     console.log(JSON.stringify({ window: typeof window, document: typeof document, html }));
   `;
 
-  const output = execFileSync(
-    process.execPath,
-    ["--input-type=module", "--eval", script],
-    { cwd: packageRoot, encoding: "utf8" },
-  );
+  const output = execFileSync(process.execPath, ["--input-type=module", "--eval", script], {
+    cwd: packageRoot,
+    encoding: "utf8",
+  });
 
   const result = JSON.parse(output.trim()) as {
     window: string;
@@ -46,8 +45,5 @@ test("React adapter imports and renders on the server without browser globals", 
 
   assert.equal(result.window, "undefined");
   assert.equal(result.document, "undefined");
-  assert.match(
-    result.html.replaceAll("<!-- -->", ""),
-    /true\|bottom\|null\|null/,
-  );
+  assert.match(result.html.replaceAll("<!-- -->", ""), /true\|bottom\|null\|null/);
 });

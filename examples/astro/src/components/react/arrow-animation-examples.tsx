@@ -49,8 +49,8 @@ export function ArrowAnimationExamplesContent() {
     <section className="example-card">
       <h2>Arrow and animation</h2>
       <p className="example-description">
-        Both are opt-in. Toggle them and change the type, direction or timing.
-        For expand, direction is the growth direction.
+        Both are opt-in. Toggle them and change the type, direction or timing. For expand, direction
+        is the growth direction.
       </p>
       <div className="aa-controls">
         <label>
@@ -71,10 +71,7 @@ export function ArrowAnimationExamplesContent() {
         </label>
         <label>
           Type
-          <select
-            value={kind}
-            onChange={(event) => setKind(event.target.value as Kind)}
-          >
+          <select value={kind} onChange={(event) => setKind(event.target.value as Kind)}>
             <option>fade</option>
             <option>expand</option>
             <option>custom</option>
@@ -93,10 +90,7 @@ export function ArrowAnimationExamplesContent() {
         </label>
         <label>
           Easing
-          <select
-            value={easing}
-            onChange={(event) => setEasing(event.target.value as Easing)}
-          >
+          <select value={easing} onChange={(event) => setEasing(event.target.value as Easing)}>
             <option>ease-in-out</option>
             <option>linear</option>
           </select>

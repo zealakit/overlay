@@ -1,30 +1,26 @@
 <script lang="ts">
-import {
-  type Placement,
-  type PositionerResult,
-  floating,
-} from "@zealakit/overlay-svelte";
+  import { type Placement, type PositionerResult, floating } from "@zealakit/overlay-svelte";
 
-const PLACEMENTS = {
-  top: ["top-start", "top", "top-end"],
-  right: ["right-start", "right", "right-end"],
-  bottom: ["bottom-start", "bottom", "bottom-end"],
-  left: ["left-start", "left", "left-end"],
-} as const satisfies Record<string, readonly Placement[]>;
+  const PLACEMENTS = {
+    top: ["top-start", "top", "top-end"],
+    right: ["right-start", "right", "right-end"],
+    bottom: ["bottom-start", "bottom", "bottom-end"],
+    left: ["left-start", "left", "left-end"],
+  } as const satisfies Record<string, readonly Placement[]>;
 
-const RAILS = [
-  { label: "Top", side: "top" },
-  { label: "Left", side: "left" },
-  { label: "Right", side: "right" },
-  { label: "Bottom", side: "bottom" },
-] as const;
+  const RAILS = [
+    { label: "Top", side: "top" },
+    { label: "Left", side: "left" },
+    { label: "Right", side: "right" },
+    { label: "Bottom", side: "bottom" },
+  ] as const;
 
-let placement = $state<Placement>("bottom");
-let open = $state(true);
-let reference = $state<HTMLElement | null>(null);
-let result = $state<PositionerResult | null>(null);
+  let placement = $state<Placement>("bottom");
+  let open = $state(true);
+  let reference = $state<HTMLElement | null>(null);
+  let result = $state<PositionerResult | null>(null);
 
-const rendered = $derived(result?.placement ?? placement);
+  const rendered = $derived(result?.placement ?? placement);
 </script>
 
 <svelte:window
@@ -38,8 +34,7 @@ const rendered = $derived(result?.placement ?? placement);
     <div>
       <h2 id="placement-playground-title">Placement playground</h2>
       <p>
-        Choose one of the twelve placements around the reference. The preview
-        updates immediately.
+        Choose one of the twelve placements around the reference. The preview updates immediately.
       </p>
     </div>
     <p class="placement-indicator" aria-live="polite">

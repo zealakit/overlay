@@ -13,9 +13,7 @@ test("a compiled Svelte component renders on the server with adapter imports", a
   const fixture = join(directory, "fixture.mjs");
 
   try {
-    const adapterUrl = pathToFileURL(
-      join(packageRoot, "dist", "index.js"),
-    ).href;
+    const adapterUrl = pathToFileURL(join(packageRoot, "dist", "index.js")).href;
     const source = `
       <script>
         import { createLayer, createPositioner } from "${adapterUrl}";

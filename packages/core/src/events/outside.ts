@@ -17,8 +17,7 @@ export function isOutsidePress(
   const path = getComposedPath(event);
   if (path.length > 0) {
     return !elements.some(
-      (element) =>
-        element !== null && element !== undefined && path.includes(element),
+      (element) => element !== null && element !== undefined && path.includes(element),
     );
   }
 

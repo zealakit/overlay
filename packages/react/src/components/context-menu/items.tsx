@@ -29,9 +29,7 @@ export type ContextMenuSelectEvent = {
   readonly defaultPrevented: boolean;
 };
 
-function createSelectEvent(
-  originalEvent: MouseEvent | KeyboardEvent,
-): ContextMenuSelectEvent {
+function createSelectEvent(originalEvent: MouseEvent | KeyboardEvent): ContextMenuSelectEvent {
   let prevented = false;
   return {
     originalEvent,
@@ -147,89 +145,87 @@ export type ContextMenuCheckboxItemProps = Omit<
   closeOnSelect?: boolean;
 };
 
-export const ContextMenuCheckboxItem = forwardRef<
-  HTMLElement,
-  ContextMenuCheckboxItemProps
->(function ContextMenuCheckboxItem(
-  {
-    asChild = false,
-    checked: controlledChecked,
-    defaultChecked = false,
-    onCheckedChange,
-    closeOnSelect = false,
-    disabled = false,
-    onClick,
-    onKeyDown,
-    children,
-    ...rest
-  },
-  forwardedRef,
-) {
-  const [uncontrolledChecked, setUncontrolledChecked] =
-    useState(defaultChecked);
-  const isChecked = controlledChecked ?? uncontrolledChecked;
-  const menu = useContextMenuContext("ContextMenuCheckboxItem");
-  const refs = useMemo(() => composeRefs(forwardedRef), [forwardedRef]);
+export const ContextMenuCheckboxItem = forwardRef<HTMLElement, ContextMenuCheckboxItemProps>(
+  function ContextMenuCheckboxItem(
+    {
+      asChild = false,
+      checked: controlledChecked,
+      defaultChecked = false,
+      onCheckedChange,
+      closeOnSelect = false,
+      disabled = false,
+      onClick,
+      onKeyDown,
+      children,
+      ...rest
+    },
+    forwardedRef,
+  ) {
+    const [uncontrolledChecked, setUncontrolledChecked] = useState(defaultChecked);
+    const isChecked = controlledChecked ?? uncontrolledChecked;
+    const menu = useContextMenuContext("ContextMenuCheckboxItem");
+    const refs = useMemo(() => composeRefs(forwardedRef), [forwardedRef]);
 
-  const activate = (): void => {
-    if (disabled) {
-      return;
-    }
-    const next = !isChecked;
-    if (controlledChecked === undefined) {
-      setUncontrolledChecked(next);
-    }
-    onCheckedChange?.(next);
-    if (closeOnSelect) {
-      menu.close("select");
-    }
-  };
+    const activate = (): void => {
+      if (disabled) {
+        return;
+      }
+      const next = !isChecked;
+      if (controlledChecked === undefined) {
+        setUncontrolledChecked(next);
+      }
+      onCheckedChange?.(next);
+      if (closeOnSelect) {
+        menu.close("select");
+      }
+    };
 
-  const handleClick = (event: ReactMouseEvent<HTMLElement>): void => {
-    onClick?.(event as ReactMouseEvent<HTMLDivElement>);
-    if (event.defaultPrevented) {
-      return;
-    }
-    activate();
-  };
+    const handleClick = (event: ReactMouseEvent<HTMLElement>): void => {
+      onClick?.(event as ReactMouseEvent<HTMLDivElement>);
+      if (event.defaultPrevented) {
+        return;
+      }
+      activate();
+    };
 
-  const handleKeyDown = (event: ReactKeyboardEvent<HTMLElement>): void => {
-    onKeyDown?.(event as ReactKeyboardEvent<HTMLDivElement>);
-    if (event.defaultPrevented) {
-      return;
-    }
-    if (event.key !== "Enter" && event.key !== " ") {
-      return;
-    }
-    event.preventDefault();
-    activate();
-  };
+    const handleKeyDown = (event: ReactKeyboardEvent<HTMLElement>): void => {
+      onKeyDown?.(event as ReactKeyboardEvent<HTMLDivElement>);
+      if (event.defaultPrevented) {
+        return;
+      }
+      if (event.key !== "Enter" && event.key !== " ") {
+        return;
+      }
+      event.preventDefault();
+      activate();
+    };
 
-  const shared = {
-    ...rest,
-    role: "menuitemcheckbox" as const,
-    tabIndex: -1,
-    "aria-checked": isChecked,
-    "aria-disabled": disabled ? true : undefined,
-    "data-state": isChecked ? "checked" : "unchecked",
-    "data-disabled": disabled ? "" : undefined,
-    onClick: handleClick,
-    onKeyDown: handleKeyDown,
-  };
+    const shared = {
+      ...rest,
+      role: "menuitemcheckbox" as const,
+      tabIndex: -1,
+      "aria-checked": isChecked,
+      "aria-disabled": disabled ? true : undefined,
+      "data-state": isChecked ? "checked" : "unchecked",
+      "data-disabled": disabled ? "" : undefined,
+      onClick: handleClick,
+      onKeyDown: handleKeyDown,
+    };
 
-  if (asChild) {
+    if (asChild) {
+      return (
+        <Slot {...shared} ref={refs}>
+          {children}
+        </Slot>
+      );
+    }
     return (
-      <Slot {...shared} ref={refs}>
+      <div {...shared} ref={refs}>
         {children}
-      </Slot>
+      </div>
     );
-  }
-  return (
-    <div {...shared} ref={refs}>
-      {children}
-    </div>
-  );
-});
+  },
+);
 
 export type ContextMenuRadioGroupProps = ComponentPropsWithoutRef<"div"> &
   ContextMenuDataAttributes & {
@@ -238,58 +234,45 @@ export type ContextMenuRadioGroupProps = ComponentPropsWithoutRef<"div"> &
     onValueChange?: (value: string) => void;
   };
 
-export const ContextMenuRadioGroup = forwardRef<
-  HTMLDivElement,
-  ContextMenuRadioGroupProps
->(function ContextMenuRadioGroup(
-  {
-    value: controlledValue,
-    defaultValue,
-    onValueChange,
-    children,
-    role = "group",
-    ...rest
+export const ContextMenuRadioGroup = forwardRef<HTMLDivElement, ContextMenuRadioGroupProps>(
+  function ContextMenuRadioGroup(
+    { value: controlledValue, defaultValue, onValueChange, children, role = "group", ...rest },
+    forwardedRef,
+  ) {
+    const [uncontrolledValue, setUncontrolledValue] = useState<string | undefined>(defaultValue);
+    const value = controlledValue ?? uncontrolledValue;
+
+    const [labelId, setLabelId] = useState<string | null>(null);
+    const context = useMemo<ContextMenuRadioGroupContextValue>(
+      () => ({
+        value,
+        setValue(next) {
+          if (controlledValue === undefined) {
+            setUncontrolledValue(next);
+          }
+          onValueChange?.(next);
+        },
+      }),
+      [controlledValue, onValueChange, value],
+    );
+    const groupContext = useMemo<ContextMenuGroupContextValue>(() => ({ setLabelId }), []);
+
+    return (
+      <ContextMenuGroupContext.Provider value={groupContext}>
+        <ContextMenuRadioGroupContext.Provider value={context}>
+          <div
+            {...rest}
+            ref={forwardedRef}
+            role={role}
+            aria-labelledby={rest["aria-labelledby"] ?? labelId ?? undefined}
+          >
+            {children}
+          </div>
+        </ContextMenuRadioGroupContext.Provider>
+      </ContextMenuGroupContext.Provider>
+    );
   },
-  forwardedRef,
-) {
-  const [uncontrolledValue, setUncontrolledValue] = useState<
-    string | undefined
-  >(defaultValue);
-  const value = controlledValue ?? uncontrolledValue;
-
-  const [labelId, setLabelId] = useState<string | null>(null);
-  const context = useMemo<ContextMenuRadioGroupContextValue>(
-    () => ({
-      value,
-      setValue(next) {
-        if (controlledValue === undefined) {
-          setUncontrolledValue(next);
-        }
-        onValueChange?.(next);
-      },
-    }),
-    [controlledValue, onValueChange, value],
-  );
-  const groupContext = useMemo<ContextMenuGroupContextValue>(
-    () => ({ setLabelId }),
-    [],
-  );
-
-  return (
-    <ContextMenuGroupContext.Provider value={groupContext}>
-      <ContextMenuRadioGroupContext.Provider value={context}>
-        <div
-          {...rest}
-          ref={forwardedRef}
-          role={role}
-          aria-labelledby={rest["aria-labelledby"] ?? labelId ?? undefined}
-        >
-          {children}
-        </div>
-      </ContextMenuRadioGroupContext.Provider>
-    </ContextMenuGroupContext.Provider>
-  );
-});
+);
 
 export type ContextMenuRadioItemProps = Omit<
   ContextMenuItemProps,
@@ -300,161 +283,141 @@ export type ContextMenuRadioItemProps = Omit<
   closeOnSelect?: boolean;
 };
 
-export const ContextMenuRadioItem = forwardRef<
-  HTMLElement,
-  ContextMenuRadioItemProps
->(function ContextMenuRadioItem(
-  {
-    asChild = false,
-    value,
-    closeOnSelect = false,
-    disabled = false,
-    onClick,
-    onKeyDown,
-    children,
-    ...rest
-  },
-  forwardedRef,
-) {
-  const group = useContextMenuRadioGroup("ContextMenuRadioItem");
-  const menu = useContextMenuContext("ContextMenuRadioItem");
-  const checked = group.value === value;
-  const refs = useMemo(() => composeRefs(forwardedRef), [forwardedRef]);
+export const ContextMenuRadioItem = forwardRef<HTMLElement, ContextMenuRadioItemProps>(
+  function ContextMenuRadioItem(
+    {
+      asChild = false,
+      value,
+      closeOnSelect = false,
+      disabled = false,
+      onClick,
+      onKeyDown,
+      children,
+      ...rest
+    },
+    forwardedRef,
+  ) {
+    const group = useContextMenuRadioGroup("ContextMenuRadioItem");
+    const menu = useContextMenuContext("ContextMenuRadioItem");
+    const checked = group.value === value;
+    const refs = useMemo(() => composeRefs(forwardedRef), [forwardedRef]);
 
-  const activate = (): void => {
-    if (disabled) {
-      return;
-    }
-    group.setValue(value);
-    if (closeOnSelect) {
-      menu.close("select");
-    }
-  };
+    const activate = (): void => {
+      if (disabled) {
+        return;
+      }
+      group.setValue(value);
+      if (closeOnSelect) {
+        menu.close("select");
+      }
+    };
 
-  const handleClick = (event: ReactMouseEvent<HTMLElement>): void => {
-    onClick?.(event as ReactMouseEvent<HTMLDivElement>);
-    if (event.defaultPrevented) {
-      return;
-    }
-    activate();
-  };
+    const handleClick = (event: ReactMouseEvent<HTMLElement>): void => {
+      onClick?.(event as ReactMouseEvent<HTMLDivElement>);
+      if (event.defaultPrevented) {
+        return;
+      }
+      activate();
+    };
 
-  const handleKeyDown = (event: ReactKeyboardEvent<HTMLElement>): void => {
-    onKeyDown?.(event as ReactKeyboardEvent<HTMLDivElement>);
-    if (event.defaultPrevented) {
-      return;
-    }
-    if (event.key !== "Enter" && event.key !== " ") {
-      return;
-    }
-    event.preventDefault();
-    activate();
-  };
+    const handleKeyDown = (event: ReactKeyboardEvent<HTMLElement>): void => {
+      onKeyDown?.(event as ReactKeyboardEvent<HTMLDivElement>);
+      if (event.defaultPrevented) {
+        return;
+      }
+      if (event.key !== "Enter" && event.key !== " ") {
+        return;
+      }
+      event.preventDefault();
+      activate();
+    };
 
-  const shared = {
-    ...rest,
-    role: "menuitemradio" as const,
-    tabIndex: -1,
-    "aria-checked": checked,
-    "aria-disabled": disabled ? true : undefined,
-    "data-state": checked ? "checked" : "unchecked",
-    "data-disabled": disabled ? "" : undefined,
-    onClick: handleClick,
-    onKeyDown: handleKeyDown,
-  };
+    const shared = {
+      ...rest,
+      role: "menuitemradio" as const,
+      tabIndex: -1,
+      "aria-checked": checked,
+      "aria-disabled": disabled ? true : undefined,
+      "data-state": checked ? "checked" : "unchecked",
+      "data-disabled": disabled ? "" : undefined,
+      onClick: handleClick,
+      onKeyDown: handleKeyDown,
+    };
 
-  if (asChild) {
+    if (asChild) {
+      return (
+        <Slot {...shared} ref={refs}>
+          {children}
+        </Slot>
+      );
+    }
     return (
-      <Slot {...shared} ref={refs}>
+      <div {...shared} ref={refs}>
         {children}
-      </Slot>
+      </div>
     );
-  }
-  return (
-    <div {...shared} ref={refs}>
-      {children}
-    </div>
-  );
-});
+  },
+);
 
 export type ContextMenuGroupProps = ComponentPropsWithoutRef<"div"> &
   ContextMenuDataAttributes & {
     children?: ReactNode;
   };
 
-export const ContextMenuGroup = forwardRef<
-  HTMLDivElement,
-  ContextMenuGroupProps
->(function ContextMenuGroup({ children, ...rest }, forwardedRef) {
-  const [labelId, setLabelId] = useState<string | null>(null);
-  const context = useMemo<ContextMenuGroupContextValue>(
-    () => ({ setLabelId }),
-    [],
-  );
+export const ContextMenuGroup = forwardRef<HTMLDivElement, ContextMenuGroupProps>(
+  function ContextMenuGroup({ children, ...rest }, forwardedRef) {
+    const [labelId, setLabelId] = useState<string | null>(null);
+    const context = useMemo<ContextMenuGroupContextValue>(() => ({ setLabelId }), []);
 
-  return (
-    <ContextMenuGroupContext.Provider value={context}>
-      <div
-        {...rest}
-        ref={forwardedRef}
-        role={rest.role ?? "group"}
-        aria-labelledby={rest["aria-labelledby"] ?? labelId ?? undefined}
-      >
-        {children}
-      </div>
-    </ContextMenuGroupContext.Provider>
-  );
-});
+    return (
+      <ContextMenuGroupContext.Provider value={context}>
+        <div
+          {...rest}
+          ref={forwardedRef}
+          role={rest.role ?? "group"}
+          aria-labelledby={rest["aria-labelledby"] ?? labelId ?? undefined}
+        >
+          {children}
+        </div>
+      </ContextMenuGroupContext.Provider>
+    );
+  },
+);
 
-export type ContextMenuLabelProps = ComponentPropsWithoutRef<"div"> &
-  ContextMenuDataAttributes;
+export type ContextMenuLabelProps = ComponentPropsWithoutRef<"div"> & ContextMenuDataAttributes;
 
 /** Non-focusable group label. It is associated with the nearest Group. */
-export const ContextMenuLabel = forwardRef<
-  HTMLDivElement,
-  ContextMenuLabelProps
->(function ContextMenuLabel({ id, ...rest }, forwardedRef) {
-  const generatedId = useId();
-  const labelId = id ?? generatedId;
-  const group = useContext(ContextMenuGroupContext);
-  const setLabelId = group?.setLabelId;
-  useEffect(() => {
-    setLabelId?.(labelId);
-    return () => {
-      setLabelId?.(null);
-    };
-  }, [labelId, setLabelId]);
+export const ContextMenuLabel = forwardRef<HTMLDivElement, ContextMenuLabelProps>(
+  function ContextMenuLabel({ id, ...rest }, forwardedRef) {
+    const generatedId = useId();
+    const labelId = id ?? generatedId;
+    const group = useContext(ContextMenuGroupContext);
+    const setLabelId = group?.setLabelId;
+    useEffect(() => {
+      setLabelId?.(labelId);
+      return () => {
+        setLabelId?.(null);
+      };
+    }, [labelId, setLabelId]);
 
-  return (
-    <div {...rest} ref={forwardedRef} id={labelId} data-context-menu-label="" />
-  );
-});
+    return <div {...rest} ref={forwardedRef} id={labelId} data-context-menu-label="" />;
+  },
+);
 
-export type ContextMenuSeparatorProps = ComponentPropsWithoutRef<"hr"> &
-  ContextMenuDataAttributes;
+export type ContextMenuSeparatorProps = ComponentPropsWithoutRef<"hr"> & ContextMenuDataAttributes;
 
 /** Non-focusable semantic menu separator. */
-export const ContextMenuSeparator = forwardRef<
-  HTMLHRElement,
-  ContextMenuSeparatorProps
->(function ContextMenuSeparator(props, forwardedRef) {
-  return <hr {...props} ref={forwardedRef} data-context-menu-separator="" />;
-});
+export const ContextMenuSeparator = forwardRef<HTMLHRElement, ContextMenuSeparatorProps>(
+  function ContextMenuSeparator(props, forwardedRef) {
+    return <hr {...props} ref={forwardedRef} data-context-menu-separator="" />;
+  },
+);
 
-export type ContextMenuShortcutProps = ComponentPropsWithoutRef<"span"> &
-  ContextMenuDataAttributes;
+export type ContextMenuShortcutProps = ComponentPropsWithoutRef<"span"> & ContextMenuDataAttributes;
 
 /** Presentational keyboard hint. It does not register a shortcut. */
-export const ContextMenuShortcut = forwardRef<
-  HTMLSpanElement,
-  ContextMenuShortcutProps
->(function ContextMenuShortcut(props, forwardedRef) {
-  return (
-    <span
-      {...props}
-      ref={forwardedRef}
-      aria-hidden="true"
-      data-context-menu-shortcut=""
-    />
-  );
-});
+export const ContextMenuShortcut = forwardRef<HTMLSpanElement, ContextMenuShortcutProps>(
+  function ContextMenuShortcut(props, forwardedRef) {
+    return <span {...props} ref={forwardedRef} aria-hidden="true" data-context-menu-shortcut="" />;
+  },
+);

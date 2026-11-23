@@ -14,10 +14,10 @@ export type EscapeKeyActionParams = {
  * Layer actions already route Escape to the topmost layer; use this for
  * interactions outside that model.
  */
-export const escapeKey: Action<
-  HTMLElement,
-  EscapeKeyActionParams | undefined
-> = (_node, params) => {
+export const escapeKey: Action<HTMLElement, EscapeKeyActionParams | undefined> = (
+  _node,
+  params,
+) => {
   let current = params;
   let cleanup: (() => void) | null = null;
 
@@ -32,8 +32,7 @@ export const escapeKey: Action<
       return;
     }
 
-    const target =
-      current.target ?? (typeof document !== "undefined" ? document : null);
+    const target = current.target ?? (typeof document !== "undefined" ? document : null);
     if (!target) {
       return;
     }

@@ -1,14 +1,12 @@
 <script lang="ts">
-import { getOverlayContext } from "./context.js";
-import { register } from "./register.js";
-import type { PartProps } from "./types.js";
+  import { getOverlayContext } from "./context.js";
+  import { register } from "./register.js";
+  import type { PartProps } from "./types.js";
 
-let { as, children, ...rest }: PartProps = $props();
+  let { as, children, ...rest }: PartProps = $props();
 
-const context = getOverlayContext("Trigger");
-const tag = $derived(
-  as ?? (context.kind === "context-menu" ? "div" : "button"),
-);
+  const context = getOverlayContext("Trigger");
+  const tag = $derived(as ?? (context.kind === "context-menu" ? "div" : "button"));
 </script>
 
 <svelte:element

@@ -36,9 +36,7 @@ export const TooltipContext = createContext<TooltipContextValue | null>(null);
 export function useTooltipContext(part: string): TooltipContextValue {
   const context = useContext(TooltipContext);
   if (!context) {
-    throw new Error(
-      `[overlay-react] ${part} must be rendered inside <Tooltip>.`,
-    );
+    throw new Error(`[overlay-react] ${part} must be rendered inside <Tooltip>.`);
   }
   return context;
 }

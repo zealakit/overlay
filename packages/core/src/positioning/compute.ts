@@ -1,8 +1,5 @@
 import type { FloatingElement, ReferenceElement } from "../types/element.js";
-import type {
-  PlacementCoordinates,
-  PlacementOptions,
-} from "../types/positioning.js";
+import type { PlacementCoordinates, PlacementOptions } from "../types/positioning.js";
 import { getRect } from "../utils/dom.js";
 import { resolvePlacementCoordinates } from "./coordinates.js";
 

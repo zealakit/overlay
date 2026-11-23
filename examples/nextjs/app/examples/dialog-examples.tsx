@@ -41,12 +41,11 @@ function ExampleCard({
   );
 }
 
-const CustomButton = forwardRef<
-  HTMLButtonElement,
-  ButtonHTMLAttributes<HTMLButtonElement>
->(function CustomButton(props, ref) {
-  return <button {...props} ref={ref} type="button" />;
-});
+const CustomButton = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(
+  function CustomButton(props, ref) {
+    return <button {...props} ref={ref} type="button" />;
+  },
+);
 
 function BasicDialog() {
   return (
@@ -55,9 +54,7 @@ function BasicDialog() {
       description="A modal Dialog with a title, description, footer, and close control."
     >
       <Dialog>
-        <DialogTrigger className="example-trigger">
-          Open basic dialog
-        </DialogTrigger>
+        <DialogTrigger className="example-trigger">Open basic dialog</DialogTrigger>
         <DialogContent className="dialog-popup">
           <DialogHeader className="dialog-header">
             <DialogTitle>Edit profile</DialogTitle>
@@ -98,15 +95,11 @@ function FormDialog() {
       description="Focus enters the Dialog. Submitting does not close it; the consumer decides when completion is safe."
     >
       <Dialog>
-        <DialogTrigger className="example-trigger">
-          Open form dialog
-        </DialogTrigger>
+        <DialogTrigger className="example-trigger">Open form dialog</DialogTrigger>
         <DialogContent className="dialog-popup">
           <DialogHeader className="dialog-header">
             <DialogTitle>Notification settings</DialogTitle>
-            <DialogDescription>
-              Choose how account notifications are delivered.
-            </DialogDescription>
+            <DialogDescription>Choose how account notifications are delivered.</DialogDescription>
           </DialogHeader>
           <form className="dialog-form" onSubmit={handleSubmit}>
             <label>
@@ -126,11 +119,7 @@ function FormDialog() {
             </p>
             <DialogFooter className="dialog-footer">
               <DialogClose className="example-trigger">Cancel</DialogClose>
-              <button
-                type="submit"
-                className="example-trigger"
-                disabled={saving}
-              >
+              <button type="submit" className="example-trigger" disabled={saving}>
                 {saving ? "Saving…" : "Save"}
               </button>
             </DialogFooter>
@@ -149,11 +138,7 @@ function ControlledDialog() {
       description="Visibility is owned by React state. The trigger is outside the Dialog tree."
     >
       <div className="example-actions">
-        <button
-          type="button"
-          className="example-trigger"
-          onClick={() => setOpen(true)}
-        >
+        <button type="button" className="example-trigger" onClick={() => setOpen(true)}>
           Open controlled
         </button>
         <span className="example-small">State: {open ? "open" : "closed"}</span>
@@ -162,9 +147,7 @@ function ControlledDialog() {
         <DialogContent className="dialog-popup">
           <DialogHeader className="dialog-header">
             <DialogTitle>Controlled dialog</DialogTitle>
-            <DialogDescription>
-              External state controls visibility.
-            </DialogDescription>
+            <DialogDescription>External state controls visibility.</DialogDescription>
           </DialogHeader>
           <p>The parent can close this dialog from anywhere.</p>
           <DialogFooter className="dialog-footer">
@@ -185,9 +168,7 @@ function CustomTriggerDialog() {
       <div className="example-actions">
         <Dialog>
           <DialogTrigger asChild>
-            <CustomButton className="example-trigger">
-              Custom trigger
-            </CustomButton>
+            <CustomButton className="example-trigger">Custom trigger</CustomButton>
           </DialogTrigger>
           <DialogContent className="dialog-popup">
             <DialogHeader className="dialog-header">
@@ -198,11 +179,7 @@ function CustomTriggerDialog() {
         </Dialog>
         <Dialog>
           <DialogTrigger asChild>
-            <button
-              type="button"
-              className="icon-button"
-              aria-label="Open info dialog"
-            >
+            <button type="button" className="icon-button" aria-label="Open info dialog">
               <span aria-hidden="true">i</span>
             </button>
           </DialogTrigger>
@@ -226,15 +203,11 @@ function NoCloseButtonDialog() {
       description="Dialog never injects a close button. This example closes with Escape or outside interaction."
     >
       <Dialog>
-        <DialogTrigger className="example-trigger">
-          Open without close button
-        </DialogTrigger>
+        <DialogTrigger className="example-trigger">Open without close button</DialogTrigger>
         <DialogContent className="dialog-popup">
           <DialogHeader className="dialog-header">
             <DialogTitle>No built-in close control</DialogTitle>
-            <DialogDescription>
-              Press Escape or click outside to dismiss.
-            </DialogDescription>
+            <DialogDescription>Press Escape or click outside to dismiss.</DialogDescription>
           </DialogHeader>
           <p>Consumers can compose whatever action set they need.</p>
         </DialogContent>
@@ -250,20 +223,14 @@ function CustomCloseDialog() {
       description="DialogClose supports asChild for consumer controls and icon buttons."
     >
       <Dialog>
-        <DialogTrigger className="example-trigger">
-          Open custom close
-        </DialogTrigger>
+        <DialogTrigger className="example-trigger">Open custom close</DialogTrigger>
         <DialogContent className="dialog-popup">
           <div className="dialog-title-row">
             <DialogHeader className="dialog-header">
               <DialogTitle>Custom close control</DialogTitle>
             </DialogHeader>
             <DialogClose asChild>
-              <button
-                type="button"
-                className="dialog-icon-close"
-                aria-label="Close dialog"
-              >
+              <button type="button" className="dialog-icon-close" aria-label="Close dialog">
                 ×
               </button>
             </DialogClose>
@@ -282,24 +249,19 @@ function ScrollableDialog() {
       description="The content region scrolls independently; the library applies no default max-height or overflow."
     >
       <Dialog>
-        <DialogTrigger className="example-trigger">
-          Open scrollable
-        </DialogTrigger>
+        <DialogTrigger className="example-trigger">Open scrollable</DialogTrigger>
         <DialogContent className="dialog-popup dialog-popup--scroll">
           <DialogHeader className="dialog-header dialog-header--sticky">
             <DialogTitle>Terms and conditions</DialogTitle>
             <DialogDescription>A long readable document.</DialogDescription>
           </DialogHeader>
           <div className="dialog-scroll-body">
-            {Array.from({ length: 18 }, (_, index) => index + 1).map(
-              (section) => (
-                <p key={section}>
-                  Section {section}. This content scrolls inside its own region
-                  while the Dialog remains in place. Consumers control layout,
-                  padding, and overflow.
-                </p>
-              ),
-            )}
+            {Array.from({ length: 18 }, (_, index) => index + 1).map((section) => (
+              <p key={section}>
+                Section {section}. This content scrolls inside its own region while the Dialog
+                remains in place. Consumers control layout, padding, and overflow.
+              </p>
+            ))}
           </div>
           <DialogFooter className="dialog-footer dialog-footer--sticky">
             <DialogClose className="example-trigger">Done</DialogClose>
@@ -317,23 +279,19 @@ function StickyFooterDialog() {
       description="Header and footer stay visible while the middle region scrolls."
     >
       <Dialog>
-        <DialogTrigger className="example-trigger">
-          Open sticky footer
-        </DialogTrigger>
+        <DialogTrigger className="example-trigger">Open sticky footer</DialogTrigger>
         <DialogContent className="dialog-popup dialog-popup--scroll">
           <DialogHeader className="dialog-header dialog-header--sticky">
             <DialogTitle>Keyboard shortcuts</DialogTitle>
             <DialogDescription>Reference sheet</DialogDescription>
           </DialogHeader>
           <div className="dialog-scroll-body">
-            {Array.from({ length: 14 }, (_, index) => index + 1).map(
-              (group) => (
-                <p key={group}>
-                  Shortcut group {group}: use the command palette to search
-                  actions without leaving the current task.
-                </p>
-              ),
-            )}
+            {Array.from({ length: 14 }, (_, index) => index + 1).map((group) => (
+              <p key={group}>
+                Shortcut group {group}: use the command palette to search actions without leaving
+                the current task.
+              </p>
+            ))}
           </div>
           <DialogFooter className="dialog-footer dialog-footer--sticky">
             <DialogClose className="example-trigger">Close</DialogClose>
@@ -351,9 +309,7 @@ function FullscreenDialog() {
       description="Advanced composition uses a consumer-styled fullscreen viewport and popup."
     >
       <Dialog>
-        <DialogTrigger className="example-trigger">
-          Open fullscreen
-        </DialogTrigger>
+        <DialogTrigger className="example-trigger">Open fullscreen</DialogTrigger>
         <DialogPortal>
           <DialogBackdrop />
           <DialogViewport className="dialog-viewport--fullscreen">
@@ -387,15 +343,11 @@ function NonModalDialog() {
     >
       <div className="example-actions">
         <Dialog modal={false}>
-          <DialogTrigger className="example-trigger">
-            Open non-modal
-          </DialogTrigger>
+          <DialogTrigger className="example-trigger">Open non-modal</DialogTrigger>
           <DialogContent className="dialog-popup">
             <DialogHeader className="dialog-header">
               <DialogTitle>Non-modal panel</DialogTitle>
-              <DialogDescription>
-                You can still use the background.
-              </DialogDescription>
+              <DialogDescription>You can still use the background.</DialogDescription>
             </DialogHeader>
             <DialogClose className="example-trigger">Close</DialogClose>
           </DialogContent>
@@ -426,9 +378,7 @@ function NestedDialog() {
           </DialogHeader>
           <p>Open the child and press Escape.</p>
           <Dialog>
-            <DialogTrigger className="example-trigger">
-              Open child
-            </DialogTrigger>
+            <DialogTrigger className="example-trigger">Open child</DialogTrigger>
             <DialogContent className="dialog-popup">
               <DialogHeader className="dialog-header">
                 <DialogTitle>Child dialog</DialogTitle>
@@ -450,18 +400,14 @@ function DialogWithPopover() {
       description="A child Popover portals into the Dialog popup. Escape closes the Popover before the Dialog."
     >
       <Dialog>
-        <DialogTrigger className="example-trigger">
-          Open Dialog with Popover
-        </DialogTrigger>
+        <DialogTrigger className="example-trigger">Open Dialog with Popover</DialogTrigger>
         <DialogContent className="dialog-popup">
           <DialogHeader className="dialog-header">
             <DialogTitle>Dialog with a Popover</DialogTitle>
           </DialogHeader>
           <p>The Popover stays within the dialog interaction boundary.</p>
           <Popover>
-            <PopoverTrigger className="example-trigger">
-              Open child Popover
-            </PopoverTrigger>
+            <PopoverTrigger className="example-trigger">Open child Popover</PopoverTrigger>
             <PopoverContent className="example-popover">
               This is a child Popover. Escape closes it first.
             </PopoverContent>
@@ -482,23 +428,17 @@ function DialogInsidePopover() {
       description="The Dialog opens above the Popover. Escape closes the Dialog first, and the Popover remains available."
     >
       <Popover>
-        <PopoverTrigger className="example-trigger">
-          Open parent Popover
-        </PopoverTrigger>
+        <PopoverTrigger className="example-trigger">Open parent Popover</PopoverTrigger>
         <PopoverContent className="example-popover">
           <p>Popover content</p>
           <Dialog>
-            <DialogTrigger className="example-trigger">
-              Open Dialog from Popover
-            </DialogTrigger>
+            <DialogTrigger className="example-trigger">Open Dialog from Popover</DialogTrigger>
             <DialogContent className="dialog-popup">
               <DialogHeader className="dialog-header">
                 <DialogTitle>Dialog above Popover</DialogTitle>
               </DialogHeader>
               <p>Escape closes this Dialog, not the Popover.</p>
-              <DialogClose className="example-trigger">
-                Close dialog
-              </DialogClose>
+              <DialogClose className="example-trigger">Close dialog</DialogClose>
             </DialogContent>
           </Dialog>
         </PopoverContent>
@@ -519,16 +459,10 @@ function RtlDialog() {
           <div className="dialog-title-row">
             <DialogHeader className="dialog-header">
               <DialogTitle>إعدادات الحساب</DialogTitle>
-              <DialogDescription>
-                واجهة من اليمين إلى اليسار مع زر إغلاق مخصص.
-              </DialogDescription>
+              <DialogDescription>واجهة من اليمين إلى اليسار مع زر إغلاق مخصص.</DialogDescription>
             </DialogHeader>
             <DialogClose asChild>
-              <button
-                type="button"
-                className="dialog-icon-close"
-                aria-label="إغلاق"
-              >
+              <button type="button" className="dialog-icon-close" aria-label="إغلاق">
                 ×
               </button>
             </DialogClose>
@@ -547,15 +481,11 @@ function MobileDialog() {
       description="At narrow widths the example CSS aligns the Dialog to the bottom. The library imposes no mobile layout."
     >
       <Dialog>
-        <DialogTrigger className="example-trigger">
-          Open responsive dialog
-        </DialogTrigger>
+        <DialogTrigger className="example-trigger">Open responsive dialog</DialogTrigger>
         <DialogContent className="dialog-popup dialog-popup--mobile">
           <DialogHeader className="dialog-header">
             <DialogTitle>Responsive dialog</DialogTitle>
-            <DialogDescription>
-              Resize the preview to see the consumer CSS.
-            </DialogDescription>
+            <DialogDescription>Resize the preview to see the consumer CSS.</DialogDescription>
           </DialogHeader>
           <label>
             Email

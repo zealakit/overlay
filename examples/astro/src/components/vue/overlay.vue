@@ -1,8 +1,5 @@
 <script setup lang="ts">
-import {
-  type UseOverlayComponentOptions,
-  useOverlayComponent,
-} from "@zealakit/overlay-vue";
+import { type UseOverlayComponentOptions, useOverlayComponent } from "@zealakit/overlay-vue";
 import { computed, onMounted, ref, toValue, useSlots } from "vue";
 
 /**
@@ -85,9 +82,7 @@ onMounted(() => {
 });
 
 const placement = computed(() =>
-  props.side
-    ? (`${props.side}-${props.align ?? "center"}` as const)
-    : undefined,
+  props.side ? (`${props.side}-${props.align ?? "center"}` as const) : undefined,
 );
 
 const overlay = useOverlayComponent(props.kind, {
@@ -112,8 +107,7 @@ const overlay = useOverlayComponent(props.kind, {
           ? null
           : document.body
         : props.portal,
-  arrow: () =>
-    props.arrow ? { element: arrowElement, size: props.arrowSize } : null,
+  arrow: () => (props.arrow ? { element: arrowElement, size: props.arrowSize } : null),
   animation: () => toValue(props.animation),
   onOpenChange: (open) => emit("update:open", open),
   onSelect: (item, event) => emit("select", item, event),
@@ -136,23 +130,14 @@ const nonModalStyle = computed(() =>
 
 <template>
   <!-- Without a trigger slot (controlled usage) a hidden element stands in. -->
-  <span
-    ref="triggerHost"
-    :style="slots.trigger ? 'display: contents' : 'display: none'"
-  >
+  <span ref="triggerHost" :style="slots.trigger ? 'display: contents' : 'display: none'">
     <slot name="trigger" :is-open="overlay.isOpen.value" />
   </span>
 
   <div v-if="isModalDialog" ref="rootElement" hidden>
     <div v-if="showBackdrop" data-dialog-backdrop></div>
     <div data-dialog-viewport :class="viewportClass">
-      <div
-        ref="contentElement"
-        hidden
-        :class="contentClass"
-        :aria-label="label"
-        :dir="dir"
-      >
+      <div ref="contentElement" hidden :class="contentClass" :aria-label="label" :dir="dir">
         <slot :close="close" :is-open="overlay.isOpen.value" />
       </div>
     </div>

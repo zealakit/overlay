@@ -38,10 +38,7 @@ const OPTION_KEYS = [
   "autoUpdate",
 ] as const;
 
-function sameOptions(
-  first: PositionerOptions,
-  second: PositionerOptions,
-): boolean {
+function sameOptions(first: PositionerOptions, second: PositionerOptions): boolean {
   return OPTION_KEYS.every((key) => first[key] === second[key]);
 }
 
@@ -52,15 +49,8 @@ function sameOptions(
  * controller directly when you need manual `update()` control outside an
  * action or want to bind the result into a component.
  */
-export function createPositioner(
-  options: CreatePositionerOptions = {},
-): PositionerController {
-  const {
-    reference = null,
-    floating = null,
-    applyStyles = true,
-    ...positioning
-  } = options;
+export function createPositioner(options: CreatePositionerOptions = {}): PositionerController {
+  const { reference = null, floating = null, applyStyles = true, ...positioning } = options;
 
   let currentReference: ReferenceElement | null = reference;
   let currentFloating: HTMLElement | null = floating;

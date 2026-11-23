@@ -33,8 +33,7 @@ export function createOverlayAnimator(
   isDestroyed: () => boolean,
   onExitFinished: () => void,
 ): OverlayAnimator {
-  let config: ResolvedAnimationConfig =
-    normalizeAnimationConfig(initialSetting);
+  let config: ResolvedAnimationConfig = normalizeAnimationConfig(initialSetting);
   let enterHandles: OverlayAnimationHandle[] = [];
   let finalizeExit: (() => void) | null = null;
 

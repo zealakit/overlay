@@ -1,15 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "react",
-    "jsx-a11y",
-    "import",
-    "unicorn",
-    "vue",
-    "nextjs",
-    "oxc"
-  ],
+  "plugins": ["typescript", "react", "jsx-a11y", "import", "unicorn", "vue", "nextjs", "oxc"],
   "categories": {
     "correctness": "off"
   },
@@ -57,11 +48,7 @@
     "eslint/no-prototype-builtins": "error",
     "eslint/no-redeclare": "error",
     "eslint/no-regex-spaces": "error",
-    "eslint/no-restricted-globals": [
-      "error",
-      "isFinite",
-      "isNaN"
-    ],
+    "eslint/no-restricted-globals": ["error", "isFinite", "isNaN"],
     "eslint/no-script-url": "error",
     "eslint/no-self-assign": "error",
     "eslint/no-self-compare": "error",
@@ -164,10 +151,7 @@
         "ts-expect-error": false
       }
     ],
-    "typescript/consistent-type-definitions": [
-      "error",
-      "type"
-    ],
+    "typescript/consistent-type-definitions": ["error", "type"],
     "typescript/consistent-type-exports": "error",
     "typescript/consistent-type-imports": "error",
     "typescript/dot-notation": "off",
@@ -203,10 +187,7 @@
         "examples/nextjs/**",
         "examples/astro/**"
       ],
-      "excludeFiles": [
-        "**/*.vue",
-        "**/*.svelte"
-      ],
+      "excludeFiles": ["**/*.vue", "**/*.svelte"],
       "rules": {
         "react/button-has-type": "error",
         "react/jsx-no-useless-fragment": "error",
@@ -227,9 +208,7 @@
       }
     },
     {
-      "files": [
-        "examples/nextjs/**"
-      ],
+      "files": ["examples/nextjs/**"],
       "rules": {
         "nextjs/inline-script-id": "error",
         "nextjs/no-async-client-component": "error",
@@ -243,14 +222,8 @@
       }
     },
     {
-      "files": [
-        "packages/vue/**",
-        "examples/vue/**",
-        "examples/astro/**"
-      ],
-      "excludeFiles": [
-        "**/*.svelte"
-      ],
+      "files": ["packages/vue/**", "examples/vue/**", "examples/astro/**"],
+      "excludeFiles": ["**/*.svelte"],
       "rules": {
         "vue/no-deprecated-data-object-declaration": "error",
         "vue/no-dupe-keys": "error",
@@ -262,11 +235,7 @@
       }
     },
     {
-      "files": [
-        "**/*.vue",
-        "**/*.svelte",
-        "**/*.astro"
-      ],
+      "files": ["**/*.vue", "**/*.svelte", "**/*.astro"],
       "rules": {
         "eslint/no-unused-vars": "off",
         "react/rules-of-hooks": "off",

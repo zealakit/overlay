@@ -1,11 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
-import {
-  createContextMenu,
-  createDialog,
-  createPopover,
-  createTooltip,
-} from "../dist/index.js";
+import { createContextMenu, createDialog, createPopover, createTooltip } from "../dist/index.js";
 import { dispatchPointer, resetDom, setBox } from "./support/dom.ts";
 
 afterEach(() => {
@@ -20,9 +15,7 @@ function append<T extends HTMLElement>(markup: string): T {
 }
 
 function click(element: Element): void {
-  element.dispatchEvent(
-    new window.MouseEvent("click", { bubbles: true, cancelable: true }),
-  );
+  element.dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true }));
 }
 
 function pointer(
@@ -50,9 +43,7 @@ function key(target: EventTarget, keyName: string, shiftKey = false): void {
 }
 
 test("Vanilla Popover opens, positions, dismisses, and cleans up", async () => {
-  const trigger = append<HTMLButtonElement>(
-    '<button id="p-trigger" type="button">Open</button>',
-  );
+  const trigger = append<HTMLButtonElement>('<button id="p-trigger" type="button">Open</button>');
   const content = append<HTMLDivElement>('<div id="p-content">Popover</div>');
   const popover = createPopover({
     trigger,
@@ -85,9 +76,7 @@ test("Vanilla Popover opens, positions, dismisses, and cleans up", async () => {
 });
 
 test("RTL start alignment resolves to the physical end once", async () => {
-  const trigger = append<HTMLButtonElement>(
-    '<button id="rtl-trigger" type="button">فتح</button>',
-  );
+  const trigger = append<HTMLButtonElement>('<button id="rtl-trigger" type="button">فتح</button>');
   const content = append<HTMLDivElement>('<div id="rtl-content">محتوى</div>');
   setBox(trigger, { x: 900, y: 20, width: 80, height: 40 });
   setBox(content, { x: 0, y: 0, width: 200, height: 80 });
@@ -112,9 +101,7 @@ test("RTL start alignment resolves to the physical end once", async () => {
 });
 
 test("Vanilla Tooltip opens on hover/focus with tooltip semantics", async () => {
-  const trigger = append<HTMLButtonElement>(
-    '<button id="t-trigger" type="button">Info</button>',
-  );
+  const trigger = append<HTMLButtonElement>('<button id="t-trigger" type="button">Info</button>');
   const content = append<HTMLDivElement>('<div id="t-content">Hint</div>');
   const tooltip2 = createTooltip({
     trigger,
@@ -173,9 +160,7 @@ test("Vanilla Dialog manages modal focus, scroll, and restoration", async () => 
 });
 
 test("Vanilla Dialog non-modal leaves background interactive", () => {
-  const trigger = append<HTMLButtonElement>(
-    '<button id="dn-trigger" type="button">Open</button>',
-  );
+  const trigger = append<HTMLButtonElement>('<button id="dn-trigger" type="button">Open</button>');
   const content = append<HTMLDivElement>('<div id="dn-content">Panel</div>');
   const dialog = createDialog({
     trigger,
@@ -245,9 +230,7 @@ test("Vanilla controlled Popover and nested Dialog layers coordinate", async () 
   const trigger = append<HTMLButtonElement>(
     '<button id="ctrl-trigger" type="button">Controlled</button>',
   );
-  const content = append<HTMLDivElement>(
-    '<div id="ctrl-content">Controlled</div>',
-  );
+  const content = append<HTMLDivElement>('<div id="ctrl-content">Controlled</div>');
   // oxlint-disable-next-line eslint/prefer-const -- assigned once, but read by the initializer callback
   let controlled: ReturnType<typeof createPopover>;
   controlled = createPopover({
@@ -270,9 +253,7 @@ test("Vanilla controlled Popover and nested Dialog layers coordinate", async () 
   const parentContent = append<HTMLDivElement>(
     '<div id="nested-parent-content"><button id="nested-child-trigger" type="button">Child</button></div>',
   );
-  const childContent = append<HTMLDivElement>(
-    '<div id="nested-child-content">Child dialog</div>',
-  );
+  const childContent = append<HTMLDivElement>('<div id="nested-child-content">Child dialog</div>');
   const parent = createDialog({
     trigger: parentTrigger,
     content: parentContent,

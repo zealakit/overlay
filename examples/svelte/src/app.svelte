@@ -1,22 +1,22 @@
 <script lang="ts">
-import ArrowAnimationDemo from "./components/arrow-animation-demo.svelte";
-import ContextMenuExamples from "./components/context-menu-examples.svelte";
-import DialogExamples from "./components/dialog-examples.svelte";
-import PlacementPlayground from "./components/placement-playground.svelte";
-import PopoverExamples from "./components/popover-examples.svelte";
-import TooltipExamples from "./components/tooltip-examples.svelte";
+  import ArrowAnimationDemo from "./components/arrow-animation-demo.svelte";
+  import ContextMenuExamples from "./components/context-menu-examples.svelte";
+  import DialogExamples from "./components/dialog-examples.svelte";
+  import PlacementPlayground from "./components/placement-playground.svelte";
+  import PopoverExamples from "./components/popover-examples.svelte";
+  import TooltipExamples from "./components/tooltip-examples.svelte";
 
-const scrollToHash = (): void => {
-  const id = window.location.hash.replace(/^#/, "");
-  if (!id) return;
-  requestAnimationFrame(() => {
-    document.getElementById(id)?.scrollIntoView({ block: "start" });
+  const scrollToHash = (): void => {
+    const id = window.location.hash.replace(/^#/, "");
+    if (!id) return;
+    requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ block: "start" });
+    });
+  };
+
+  $effect(() => {
+    scrollToHash();
   });
-};
-
-$effect(() => {
-  scrollToHash();
-});
 </script>
 
 <svelte:window onhashchange={scrollToHash} />
@@ -26,8 +26,8 @@ $effect(() => {
     <p class="eyebrow">@zealakit/overlay-svelte</p>
     <h1>Overlay examples</h1>
     <p class="lede">
-      All Svelte controller examples on one page. Use the section links to jump
-      between the placement playground and each overlay family.
+      All Svelte controller examples on one page. Use the section links to jump between the
+      placement playground and each overlay family.
     </p>
     <nav class="examples-nav" aria-label="Example sections">
       <a href="#playground">Playground</a>

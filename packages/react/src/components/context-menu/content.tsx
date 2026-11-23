@@ -8,17 +8,10 @@ import type {
   ReferenceElement,
   Strategy,
 } from "@zealakit/overlay-core";
-import {
-  OverlayPresenceContext,
-  useOverlayPresence,
-} from "../../animation/presence.js";
+import { OverlayPresenceContext, useOverlayPresence } from "../../animation/presence.js";
 import { MenuSurface } from "./menu-surface.js";
 import { useContextMenuContext } from "./context.js";
-import type {
-  ContextMenuAlign,
-  ContextMenuCollisionAvoidance,
-  ContextMenuSide,
-} from "./types.js";
+import type { ContextMenuAlign, ContextMenuCollisionAvoidance, ContextMenuSide } from "./types.js";
 
 export type ContextMenuContentProps = HTMLAttributes<HTMLDivElement> & {
   [key: `data-${string}`]: string | number | boolean | undefined;
@@ -53,87 +46,86 @@ function toMenuReason(reason: DismissReason) {
  * Convenient root menu content: virtual pointer or trigger-element anchor,
  * portal, layer registration, focus, and keyboard navigation.
  */
-export const ContextMenuContent = forwardRef<
-  HTMLDivElement,
-  ContextMenuContentProps
->(function ContextMenuContent(
-  {
-    side = "bottom",
-    align = "start",
-    sideOffset = 0,
-    alignOffset = 0,
-    collisionBoundary,
-    collisionPadding = 0,
-    collisionAvoidance,
-    positionMethod,
-    portal = true,
-    animation,
-    ...rest
-  },
-  forwardedRef,
-) {
-  const menu = useContextMenuContext("ContextMenuContent");
-  const point = menu.point;
-  const triggerElement = menu.triggerElement;
-
-  const reference = useMemo<ReferenceElement | null>(() => {
-    if (point) {
-      return {
-        getBoundingClientRect: () => ({
-          x: point.x,
-          y: point.y,
-          width: 0,
-          height: 0,
-        }),
-      };
-    }
-    return triggerElement;
-  }, [point, triggerElement]);
-
-  const placement = (
-    align === "center" ? side : `${side}-${align}`
-  ) as `${ContextMenuSide}-${ContextMenuAlign}`;
-
-  const handleDismiss = useCallback(
-    (reason: DismissReason) => {
-      menu.close(toMenuReason(reason));
+export const ContextMenuContent = forwardRef<HTMLDivElement, ContextMenuContentProps>(
+  function ContextMenuContent(
+    {
+      side = "bottom",
+      align = "start",
+      sideOffset = 0,
+      alignOffset = 0,
+      collisionBoundary,
+      collisionPadding = 0,
+      collisionAvoidance,
+      positionMethod,
+      portal = true,
+      animation,
+      ...rest
     },
-    [menu],
-  );
-  const handleContextMenuOutside = useCallback(() => {
-    menu.close("outside-press");
-  }, [menu]);
+    forwardedRef,
+  ) {
+    const menu = useContextMenuContext("ContextMenuContent");
+    const point = menu.point;
+    const triggerElement = menu.triggerElement;
 
-  const presence = useOverlayPresence(menu.isOpen, animation);
-  if (!presence.present) {
-    return null;
-  }
+    const reference = useMemo<ReferenceElement | null>(() => {
+      if (point) {
+        return {
+          getBoundingClientRect: () => ({
+            x: point.x,
+            y: point.y,
+            width: 0,
+            height: 0,
+          }),
+        };
+      }
+      return triggerElement;
+    }, [point, triggerElement]);
 
-  return (
-    <OverlayPresenceContext.Provider value={presence}>
-      <MenuSurface
-        {...rest}
-        ref={forwardedRef}
-        reference={reference}
-        boundaryReference={triggerElement}
-        focusRestoreTarget={triggerElement}
-        menuId={menu.contentId}
-        placement={placement}
-        offset={sideOffset}
-        alignOffset={alignOffset}
-        padding={collisionPadding}
-        boundary={collisionBoundary}
-        strategy={positionMethod}
-        flip={collisionAvoidance?.flip ?? true}
-        shift={collisionAvoidance?.shift ?? true}
-        portal={portal}
-        parentLayer={menu.parentLayer}
-        dir={menu.direction}
-        open={menu.isOpen}
-        onDismiss={handleDismiss}
-        onContextMenuOutside={handleContextMenuOutside}
-        onContextMenu={(event) => event.preventDefault()}
-      />
-    </OverlayPresenceContext.Provider>
-  );
-});
+    const placement = (
+      align === "center" ? side : `${side}-${align}`
+    ) as `${ContextMenuSide}-${ContextMenuAlign}`;
+
+    const handleDismiss = useCallback(
+      (reason: DismissReason) => {
+        menu.close(toMenuReason(reason));
+      },
+      [menu],
+    );
+    const handleContextMenuOutside = useCallback(() => {
+      menu.close("outside-press");
+    }, [menu]);
+
+    const presence = useOverlayPresence(menu.isOpen, animation);
+    if (!presence.present) {
+      return null;
+    }
+
+    return (
+      <OverlayPresenceContext.Provider value={presence}>
+        <MenuSurface
+          {...rest}
+          ref={forwardedRef}
+          reference={reference}
+          boundaryReference={triggerElement}
+          focusRestoreTarget={triggerElement}
+          menuId={menu.contentId}
+          placement={placement}
+          offset={sideOffset}
+          alignOffset={alignOffset}
+          padding={collisionPadding}
+          boundary={collisionBoundary}
+          strategy={positionMethod}
+          flip={collisionAvoidance?.flip ?? true}
+          shift={collisionAvoidance?.shift ?? true}
+          portal={portal}
+          parentLayer={menu.parentLayer}
+          dir={menu.direction}
+          open={menu.isOpen}
+          onDismiss={handleDismiss}
+          onContextMenuOutside={handleContextMenuOutside}
+          onContextMenu={(event) => event.preventDefault()}
+        />
+      </OverlayPresenceContext.Provider>
+    );
+  },
+);

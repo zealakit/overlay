@@ -24,9 +24,7 @@ export function useEscapeKey(
         return;
       }
 
-      const target =
-        toValue(options.target) ??
-        (typeof document !== "undefined" ? document : null);
+      const target = toValue(options.target) ?? (typeof document !== "undefined" ? document : null);
       if (!target) {
         return;
       }

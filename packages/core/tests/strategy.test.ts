@@ -91,8 +91,5 @@ test("an explicit strategy always wins", async () => {
   bar.style.position = "fixed";
   document.body.append(bar);
   const second = pair(bar);
-  assert.equal(
-    await strategyFor(second.reference, second.floating, "absolute"),
-    "absolute",
-  );
+  assert.equal(await strategyFor(second.reference, second.floating, "absolute"), "absolute");
 });

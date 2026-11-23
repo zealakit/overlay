@@ -3,33 +3,16 @@ import { afterEach, test } from "node:test";
 import { StrictMode, createElement } from "react";
 import type { LayerStack } from "@zealakit/overlay-core";
 import { createLayerStack } from "@zealakit/overlay-core";
-import {
-  act,
-  cleanup,
-  fireEvent,
-  render,
-  waitFor,
-} from "@testing-library/react";
+import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { useOverlay } from "../dist/index.js";
-import {
-  dispatchEscape,
-  dispatchPointer,
-  resetDom,
-  setBox,
-} from "./support/dom.ts";
+import { dispatchEscape, dispatchPointer, resetDom, setBox } from "./support/dom.ts";
 
 afterEach(() => {
   cleanup();
   resetDom();
 });
 
-function OverlayDemo({
-  stack,
-  defaultOpen = false,
-}: {
-  stack: LayerStack;
-  defaultOpen?: boolean;
-}) {
+function OverlayDemo({ stack, defaultOpen = false }: { stack: LayerStack; defaultOpen?: boolean }) {
   const overlay = useOverlay({
     stack,
     autoUpdate: false,
@@ -58,11 +41,7 @@ function OverlayDemo({
       id: "panel",
       style: overlay.floatingStyles,
     }),
-    createElement(
-      "button",
-      { id: "open", type: "button", onClick: overlay.open },
-      "open",
-    ),
+    createElement("button", { id: "open", type: "button", onClick: overlay.open }, "open"),
     createElement(
       "button",
       {
@@ -113,10 +92,7 @@ test("opens, positions, and registers a layer", async () => {
   assert.equal(panel.style.position, "absolute");
   assert.equal(panel.style.left, "10px");
   assert.equal(panel.style.top, "68px");
-  assert.equal(
-    document.getElementById("placement")?.textContent,
-    "bottom-start",
-  );
+  assert.equal(document.getElementById("placement")?.textContent, "bottom-start");
 
   stack.dispose();
 });
@@ -185,9 +161,7 @@ test("supports defaultOpen and cleans up on unmount", async () => {
 
 test("Strict Mode keeps a single registration while open", async () => {
   const stack = createLayerStack({ document });
-  const view = render(
-    createElement(StrictMode, null, createElement(OverlayDemo, { stack })),
-  );
+  const view = render(createElement(StrictMode, null, createElement(OverlayDemo, { stack })));
   setGeometry();
 
   fireEvent.click(document.getElementById("open") as HTMLElement);

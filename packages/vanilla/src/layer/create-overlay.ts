@@ -124,8 +124,7 @@ export function createOverlay(options: OverlayOptions): Overlay {
     },
     open: () => controller.open(),
     close: (reason = "imperative") => controller.close(reason),
-    toggle: () =>
-      controller.isOpen ? controller.close("imperative") : controller.open(),
+    toggle: () => (controller.isOpen ? controller.close("imperative") : controller.open()),
     update: (): Promise<PositionerResult | null> => controller.update(),
     subscribe(listener: OverlayListener) {
       let initial = true;

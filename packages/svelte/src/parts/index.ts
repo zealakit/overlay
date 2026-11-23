@@ -18,10 +18,7 @@ export {
   default as PopoverTrigger,
   default as TooltipTrigger,
 } from "./overlay-trigger.svelte";
-export {
-  default as PopoverArrow,
-  default as TooltipArrow,
-} from "./overlay-arrow.svelte";
+export { default as PopoverArrow, default as TooltipArrow } from "./overlay-arrow.svelte";
 export { default as DialogBackdrop } from "./overlay-backdrop.svelte";
 export {
   default as ContextMenuLabel,
@@ -29,18 +26,12 @@ export {
   default as DialogHeader,
   default as PopoverHeader,
 } from "./overlay-block.svelte";
-export {
-  default as DialogClose,
-  default as PopoverClose,
-} from "./overlay-close.svelte";
+export { default as DialogClose, default as PopoverClose } from "./overlay-close.svelte";
 export {
   default as DialogDescription,
   default as PopoverDescription,
 } from "./overlay-description.svelte";
-export {
-  default as DialogTitle,
-  default as PopoverTitle,
-} from "./overlay-title.svelte";
+export { default as DialogTitle, default as PopoverTitle } from "./overlay-title.svelte";
 export type {
   ContextMenuProps,
   DialogProps,

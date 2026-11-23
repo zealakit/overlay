@@ -1,11 +1,11 @@
 <script lang="ts">
-import { getOverlayContext } from "./context.js";
-import { register } from "./register.js";
-import type { PartProps } from "./types.js";
+  import { getOverlayContext } from "./context.js";
+  import { register } from "./register.js";
+  import type { PartProps } from "./types.js";
 
-let { as, children, ...rest }: PartProps = $props();
+  let { as, children, ...rest }: PartProps = $props();
 
-const context = getOverlayContext("Backdrop");
+  const context = getOverlayContext("Backdrop");
 </script>
 
 <svelte:element

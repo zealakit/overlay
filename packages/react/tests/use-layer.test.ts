@@ -1,11 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { StrictMode, createElement, useState } from "react";
-import type {
-  DismissReason,
-  LayerStack,
-  LayerStackHandle,
-} from "@zealakit/overlay-core";
+import type { DismissReason, LayerStack, LayerStackHandle } from "@zealakit/overlay-core";
 import { createLayerStack } from "@zealakit/overlay-core";
 import { cleanup, render, waitFor } from "@testing-library/react";
 import { useLayer } from "../dist/index.js";
@@ -99,11 +95,7 @@ function ChildLayer({
   );
 }
 
-function ParentDemo({
-  stack,
-  onParentDismiss,
-  onChildDismiss,
-}: ParentDemoProps) {
+function ParentDemo({ stack, onParentDismiss, onChildDismiss }: ParentDemoProps) {
   const [element, setElement] = useState<HTMLDivElement | null>(null);
   const [reference, setReference] = useState<HTMLButtonElement | null>(null);
   const parent = useLayer({
@@ -142,10 +134,7 @@ test("registers a layer, tracks topmost state, and removes it on unmount", async
   });
   assert.ok(stack.getTopmost());
   await waitFor(() => {
-    assert.match(
-      document.getElementById("a-state")?.textContent ?? "",
-      /^layer-\d+:true$/,
-    );
+    assert.match(document.getElementById("a-state")?.textContent ?? "", /^layer-\d+:true$/);
   });
 
   view.unmount();
@@ -156,11 +145,7 @@ test("registers a layer, tracks topmost state, and removes it on unmount", async
 test("Strict Mode does not duplicate registrations", async () => {
   const stack = createLayerStack({ document });
   const view = render(
-    createElement(
-      StrictMode,
-      null,
-      createElement(LayerDemo, { stack, id: "a" }),
-    ),
+    createElement(StrictMode, null, createElement(LayerDemo, { stack, id: "a" })),
   );
 
   await waitFor(() => {
@@ -189,10 +174,7 @@ test("supports nested layers and routes Escape to the child", async () => {
     assert.equal(stack.size, 2);
   });
   await waitFor(() => {
-    assert.equal(
-      document.getElementById("child-state")?.textContent,
-      stack.getTopmost()?.id,
-    );
+    assert.equal(document.getElementById("child-state")?.textContent, stack.getTopmost()?.id);
   });
 
   dispatchEscape();
@@ -282,9 +264,7 @@ test("outside presses ignore the reference and secondary buttons", async () => {
 
 test("disabled layers do not register until enabled", async () => {
   const stack = createLayerStack({ document });
-  const view = render(
-    createElement(LayerDemo, { stack, id: "a", disabled: true }),
-  );
+  const view = render(createElement(LayerDemo, { stack, id: "a", disabled: true }));
 
   assert.equal(stack.size, 0);
 

@@ -56,15 +56,13 @@ export default function ReactOverlayDemo() {
           description="A native button trigger, compact content, Escape, outside press, and an optional close control."
         >
           <Popover>
-            <PopoverTrigger className="example-trigger">
-              Open basic
-            </PopoverTrigger>
+            <PopoverTrigger className="example-trigger">Open basic</PopoverTrigger>
             <PopoverContent className="example-popover" sideOffset={8}>
               <PopoverHeader>
                 <PopoverTitle>Basic popover</PopoverTitle>
                 <PopoverDescription>
-                  This is a non-modal popover. Focus stays on the trigger unless
-                  you configure otherwise.
+                  This is a non-modal popover. Focus stays on the trigger unless you configure
+                  otherwise.
                 </PopoverDescription>
               </PopoverHeader>
               <PopoverClose className="example-close">Close</PopoverClose>
@@ -77,9 +75,7 @@ export default function ReactOverlayDemo() {
           description="Hover or keyboard-focus the trigger. Tooltip content is informational and is not a focus destination."
         >
           <Tooltip>
-            <TooltipTrigger className="example-trigger">
-              Hover or focus
-            </TooltipTrigger>
+            <TooltipTrigger className="example-trigger">Hover or focus</TooltipTrigger>
             <TooltipContent className="tooltip-surface">
               A concise, non-interactive hint.
             </TooltipContent>
@@ -91,9 +87,7 @@ export default function ReactOverlayDemo() {
           description="A modal Dialog with a title, description, footer, and close control."
         >
           <Dialog>
-            <DialogTrigger className="example-trigger">
-              Open basic dialog
-            </DialogTrigger>
+            <DialogTrigger className="example-trigger">Open basic dialog</DialogTrigger>
             <DialogContent className="dialog-popup">
               <DialogHeader className="dialog-header">
                 <DialogTitle>Edit profile</DialogTitle>

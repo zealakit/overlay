@@ -49,8 +49,7 @@ export function createLayerStack(options: LayerStackOptions = {}): LayerStack {
     }
 
     for (const layer of layers.values()) {
-      const element =
-        resolveElement(layer.element) ?? resolveElement(layer.reference);
+      const element = resolveElement(layer.element) ?? resolveElement(layer.reference);
       if (element) {
         activeDocument = element.ownerDocument;
         return activeDocument;
@@ -143,11 +142,7 @@ export function createLayerStack(options: LayerStackOptions = {}): LayerStack {
       return;
     }
 
-    const offKeyDown = listen<KeyboardEvent>(
-      ownerDocument,
-      "keydown",
-      handleKeyDown,
-    );
+    const offKeyDown = listen<KeyboardEvent>(ownerDocument, "keydown", handleKeyDown);
     const offPointerDown = listen<PointerEvent>(
       ownerDocument,
       "pointerdown",
@@ -196,14 +191,10 @@ export function createLayerStack(options: LayerStackOptions = {}): LayerStack {
       if (parent) {
         const known = handles.get(parent.id);
         if (!known) {
-          throw new Error(
-            `[overlay-core] Unknown parent layer: "${parent.id}".`,
-          );
+          throw new Error(`[overlay-core] Unknown parent layer: "${parent.id}".`);
         }
         if (known !== parent) {
-          throw new Error(
-            "[overlay-core] Parent layer belongs to a different stack.",
-          );
+          throw new Error("[overlay-core] Parent layer belongs to a different stack.");
         }
       }
 
@@ -273,10 +264,7 @@ export function createLayerStack(options: LayerStackOptions = {}): LayerStack {
  * when the last consumer unmounts.
  */
 export function createLayerStackRegistry(): LayerStackRegistry {
-  const stacks = new WeakMap<
-    Document,
-    { stack: LayerStack; references: number }
-  >();
+  const stacks = new WeakMap<Document, { stack: LayerStack; references: number }>();
 
   return {
     acquire(documentRef: Document): LayerStackLease {
@@ -309,10 +297,7 @@ export function createLayerStackRegistry(): LayerStackRegistry {
   };
 }
 
-const sharedLayerStackRegistry = getGlobalState(
-  "shared-layer-stack",
-  createLayerStackRegistry,
-);
+const sharedLayerStackRegistry = getGlobalState("shared-layer-stack", createLayerStackRegistry);
 
 /**
  * Shared per-document layer stack used by all adapters by default.
@@ -321,8 +306,6 @@ const sharedLayerStackRegistry = getGlobalState(
  * example a React overlay and a Vue overlay on the same page) still share one
  * listener pair and one ordering stack.
  */
-export function acquireSharedLayerStack(
-  documentRef: Document,
-): LayerStackLease {
+export function acquireSharedLayerStack(documentRef: Document): LayerStackLease {
   return sharedLayerStackRegistry.acquire(documentRef);
 }

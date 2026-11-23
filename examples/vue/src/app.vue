@@ -27,8 +27,8 @@ onBeforeUnmount(() => window.removeEventListener("hashchange", scrollToHash));
       <p class="eyebrow">@zealakit/overlay-vue</p>
       <h1>Overlay examples</h1>
       <p class="lede">
-        All Vue composable examples on one page. Use the section links to jump
-        between the placement playground and each overlay family.
+        All Vue composable examples on one page. Use the section links to jump between the placement
+        playground and each overlay family.
       </p>
       <nav class="examples-nav" aria-label="Example sections">
         <a href="#playground">Playground</a>

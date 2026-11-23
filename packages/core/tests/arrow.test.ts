@@ -28,10 +28,7 @@ test("styles follow placement and use styling variables", () => {
   assert.equal(top?.side, "top");
   assert.equal(top?.style.bottom, "-5px");
   assert.equal(top?.style.left, "12px");
-  assert.match(
-    String(top?.style.backgroundColor),
-    /--overlay-arrow-background/,
-  );
+  assert.match(String(top?.style.backgroundColor), /--overlay-arrow-background/);
   const right = getArrowStyles({
     placement: "right",
     arrow: { y: 4, centerOffset: 0 },
@@ -78,10 +75,7 @@ test("apply and reset restore the consumer element", () => {
   assert.equal(element.style.top, "-4px");
   assert.equal(element.style.left, "3px");
   // A flip must not keep the previous edge.
-  applyArrowStyles(
-    element,
-    getArrowStyles({ placement: "top", arrow: { x: 3, centerOffset: 0 } }),
-  );
+  applyArrowStyles(element, getArrowStyles({ placement: "top", arrow: { x: 3, centerOffset: 0 } }));
   assert.equal(element.style.top, "");
   assert.equal(element.style.bottom, "-4px");
   resetArrowStyles(element, snapshot);

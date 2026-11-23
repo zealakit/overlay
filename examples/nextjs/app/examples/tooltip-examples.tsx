@@ -34,9 +34,7 @@ function BasicTooltip() {
       description="Hover or keyboard-focus the trigger. Tooltip content is informational and is not a focus destination."
     >
       <Tooltip>
-        <TooltipTrigger className="example-trigger">
-          Hover or focus
-        </TooltipTrigger>
+        <TooltipTrigger className="example-trigger">Hover or focus</TooltipTrigger>
         <TooltipContent className="tooltip-surface">
           A concise, non-interactive hint.
         </TooltipContent>
@@ -53,11 +51,7 @@ function IconTooltip() {
     >
       <Tooltip>
         <TooltipTrigger asChild>
-          <button
-            type="button"
-            className="icon-button"
-            aria-label="Delete item"
-          >
+          <button type="button" className="icon-button" aria-label="Delete item">
             <span aria-hidden="true">⌫</span>
           </button>
         </TooltipTrigger>
@@ -74,9 +68,7 @@ function KeyboardTooltip() {
       description="Tab to the trigger. Focus opens the Tooltip immediately, without needing hover or click."
     >
       <Tooltip>
-        <TooltipTrigger className="example-trigger">
-          Tab to focus me
-        </TooltipTrigger>
+        <TooltipTrigger className="example-trigger">Tab to focus me</TooltipTrigger>
         <TooltipContent className="tooltip-surface">
           Keyboard focus supplements the trigger's accessible name.
         </TooltipContent>
@@ -111,11 +103,7 @@ function PlacementTooltip() {
         {(["top", "bottom", "left", "right"] as const).map((side) => (
           <Tooltip key={side} delay={0}>
             <TooltipTrigger className="example-trigger">{side}</TooltipTrigger>
-            <TooltipContent
-              className="tooltip-surface"
-              side={side}
-              sideOffset={8}
-            >
+            <TooltipContent className="tooltip-surface" side={side} sideOffset={8}>
               Placed on the {side}
             </TooltipContent>
           </Tooltip>
@@ -135,9 +123,7 @@ function MultipleTooltips() {
         <div className="example-actions">
           {["Bold", "Italic", "Underline"].map((label) => (
             <Tooltip key={label}>
-              <TooltipTrigger className="example-trigger">
-                {label}
-              </TooltipTrigger>
+              <TooltipTrigger className="example-trigger">{label}</TooltipTrigger>
               <TooltipContent className="tooltip-surface">
                 Format text: {label.toLowerCase()}
               </TooltipContent>
@@ -146,8 +132,7 @@ function MultipleTooltips() {
         </div>
       </TooltipProvider>
       <p className="example-small">
-        The outer page provider supplies defaults; this nested provider
-        demonstrates scoped timing.
+        The outer page provider supplies defaults; this nested provider demonstrates scoped timing.
       </p>
     </ExampleCard>
   );
@@ -174,19 +159,18 @@ function DisabledTooltip() {
         </TooltipContent>
       </Tooltip>
       <p className="example-small">
-        The wrapper owns the tooltip focus/description relationship. The
-        consumer remains responsible for the disabled action.
+        The wrapper owns the tooltip focus/description relationship. The consumer remains
+        responsible for the disabled action.
       </p>
     </ExampleCard>
   );
 }
 
-const CustomButton = forwardRef<
-  HTMLButtonElement,
-  ButtonHTMLAttributes<HTMLButtonElement>
->(function CustomButton(props, ref) {
-  return <button {...props} ref={ref} type="button" />;
-});
+const CustomButton = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(
+  function CustomButton(props, ref) {
+    return <button {...props} ref={ref} type="button" />;
+  },
+);
 
 function CustomTriggerTooltip() {
   return (
@@ -198,9 +182,7 @@ function CustomTriggerTooltip() {
         <TooltipTrigger asChild>
           <CustomButton className="example-trigger">Custom button</CustomButton>
         </TooltipTrigger>
-        <TooltipContent className="tooltip-surface">
-          Rendered by a custom component.
-        </TooltipContent>
+        <TooltipContent className="tooltip-surface">Rendered by a custom component.</TooltipContent>
       </Tooltip>
     </ExampleCard>
   );
@@ -236,15 +218,11 @@ function NestedOverlayTooltip() {
       description="A Tooltip inside a Popover. Escape closes the Tooltip first, then the Popover can still be used."
     >
       <Popover>
-        <PopoverTrigger className="example-trigger">
-          Open overlay
-        </PopoverTrigger>
+        <PopoverTrigger className="example-trigger">Open overlay</PopoverTrigger>
         <PopoverContent className="example-popover">
           <p>Popover content</p>
           <Tooltip delay={0}>
-            <TooltipTrigger className="example-trigger">
-              Hover in Popover
-            </TooltipTrigger>
+            <TooltipTrigger className="example-trigger">Hover in Popover</TooltipTrigger>
             <TooltipContent className="tooltip-surface">
               Tooltip inside a parent overlay.
             </TooltipContent>
@@ -252,8 +230,8 @@ function NestedOverlayTooltip() {
         </PopoverContent>
       </Popover>
       <p className="example-small">
-        Dialog integration is covered by the automated layer/focus tests; no
-        Dialog component is implemented yet.
+        Dialog integration is covered by the automated layer/focus tests; no Dialog component is
+        implemented yet.
       </p>
     </ExampleCard>
   );

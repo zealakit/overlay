@@ -25,19 +25,12 @@ function popover(contentProps: Record<string, unknown>, children?: unknown) {
     Popover,
     { defaultOpen: true },
     h(PopoverTrigger, null, "Open"),
-    h(
-      PopoverContent,
-      { "data-testid": "popup", ...contentProps },
-      "Body",
-      children as never,
-    ),
+    h(PopoverContent, { "data-testid": "popup", ...contentProps }, "Body", children as never),
   );
 }
 
 async function popup(): Promise<HTMLElement> {
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popup']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popup']")));
   const element = document.querySelector<HTMLElement>("[data-testid='popup']");
   assert.ok(element);
   return element;
@@ -89,9 +82,7 @@ test("animation is off by default and unmounts immediately", async () => {
   render(popover({}));
   await popup();
   fireEvent.keyDown(document, { key: "Escape" });
-  await waitFor(() =>
-    assert.equal(document.querySelector("[data-testid='popup']"), null),
-  );
+  await waitFor(() => assert.equal(document.querySelector("[data-testid='popup']"), null));
 });
 
 test("animation true keeps the popup until the exit animation finishes", async () => {
@@ -126,9 +117,7 @@ test("animation true keeps the popup until the exit animation finishes", async (
     for (const finish of finishers.splice(0)) {
       finish();
     }
-    await waitFor(() =>
-      assert.ok(!document.querySelector("[data-testid='popup']")),
-    );
+    await waitFor(() => assert.ok(!document.querySelector("[data-testid='popup']")));
   } finally {
     HTMLElement.prototype.animate = original;
   }

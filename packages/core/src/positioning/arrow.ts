@@ -37,10 +37,7 @@ const ARROW_BORDER =
 const ARROW_OUTWARD: Record<
   Side,
   {
-    edges: readonly [
-      "Top" | "Right" | "Bottom" | "Left",
-      "Top" | "Right" | "Bottom" | "Left",
-    ];
+    edges: readonly ["Top" | "Right" | "Bottom" | "Left", "Top" | "Right" | "Bottom" | "Left"];
     clip: string;
   }
 > = {
@@ -127,10 +124,7 @@ const ARROW_PROPERTIES = [
   "visibility",
 ] as const;
 
-export type ArrowSnapshot = Record<
-  (typeof ARROW_PROPERTIES)[number],
-  string
-> & {
+export type ArrowSnapshot = Record<(typeof ARROW_PROPERTIES)[number], string> & {
   side: string | null;
 };
 
@@ -148,10 +142,7 @@ export function snapshotArrowStyles(element: HTMLElement): ArrowSnapshot {
 }
 
 /** Write computed arrow styles and `data-side` to a consumer-owned element. */
-export function applyArrowStyles(
-  element: HTMLElement,
-  styles: ArrowStyles | null,
-): void {
+export function applyArrowStyles(element: HTMLElement, styles: ArrowStyles | null): void {
   if (!styles) {
     element.style.visibility = "hidden";
     return;
@@ -169,10 +160,7 @@ export function applyArrowStyles(
   element.setAttribute("data-arrow", "");
 }
 
-export function resetArrowStyles(
-  element: HTMLElement,
-  snapshot: ArrowSnapshot,
-): void {
+export function resetArrowStyles(element: HTMLElement, snapshot: ArrowSnapshot): void {
   for (const name of ARROW_PROPERTIES) {
     if (snapshot[name]) {
       element.style.setProperty(name, snapshot[name]);

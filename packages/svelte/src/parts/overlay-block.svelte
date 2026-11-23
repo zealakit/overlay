@@ -1,10 +1,10 @@
 <script lang="ts">
-import { getOverlayContext } from "./context.js";
-import type { PartProps } from "./types.js";
+  import { getOverlayContext } from "./context.js";
+  import type { PartProps } from "./types.js";
 
-let { as, children, ...rest }: PartProps = $props();
+  let { as, children, ...rest }: PartProps = $props();
 
-const context = getOverlayContext("Block");
+  const context = getOverlayContext("Block");
 </script>
 
 <svelte:element this={as ?? "div"} {...rest}>

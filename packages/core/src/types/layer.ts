@@ -51,9 +51,7 @@ export type LayerElementSource = Element | (() => Element | null) | null;
  * Additional elements that belong to a layer's interaction boundary.
  * The primary `element` and `reference` are always included.
  */
-export type LayerBoundarySource =
-  | LayerElementSource
-  | readonly LayerElementSource[];
+export type LayerBoundarySource = LayerElementSource | readonly LayerElementSource[];
 
 export type RegisterLayerOptions = {
   /** Defaults to a manager-local incrementing id. */

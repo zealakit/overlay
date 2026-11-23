@@ -14,9 +14,7 @@ const packageDir = dirname(dirname(fileURLToPath(import.meta.url)));
 // Inside the package so the copy still resolves `@floating-ui/dom`.
 const copyDir = mkdtempSync(join(packageDir, ".tmp-core-copy-"));
 cpSync(join(packageDir, "dist"), copyDir, { recursive: true });
-const secondary = (await import(
-  pathToFileURL(join(copyDir, "index.js")).href
-)) as typeof primary;
+const secondary = (await import(pathToFileURL(join(copyDir, "index.js")).href)) as typeof primary;
 
 after(() => {
   rmSync(copyDir, { recursive: true, force: true });

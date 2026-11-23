@@ -1,11 +1,8 @@
 <script lang="ts">
-import type { Snippet } from "svelte";
+  import type { Snippet } from "svelte";
 
-let {
-  title,
-  description,
-  children,
-}: { title: string; description: string; children?: Snippet } = $props();
+  let { title, description, children }: { title: string; description: string; children?: Snippet } =
+    $props();
 </script>
 
 <section class="example-card">

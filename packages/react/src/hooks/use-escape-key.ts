@@ -31,8 +31,7 @@ export function useEscapeKey(
       return;
     }
 
-    const eventTarget =
-      target ?? (typeof document !== "undefined" ? document : null);
+    const eventTarget = target ?? (typeof document !== "undefined" ? document : null);
     if (!eventTarget) {
       return;
     }

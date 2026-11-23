@@ -144,17 +144,12 @@ export type PopoverPositionerContextValue = {
   setArrowPadding(padding: number): void;
 };
 
-const PopoverPositionerContext =
-  createContext<PopoverPositionerContextValue | null>(null);
+const PopoverPositionerContext = createContext<PopoverPositionerContextValue | null>(null);
 
-export function usePopoverPositionerContext(
-  part: string,
-): PopoverPositionerContextValue {
+export function usePopoverPositionerContext(part: string): PopoverPositionerContextValue {
   const context = useContext(PopoverPositionerContext);
   if (!context) {
-    throw new Error(
-      `[overlay-react] ${part} must be rendered inside <PopoverPositioner>.`,
-    );
+    throw new Error(`[overlay-react] ${part} must be rendered inside <PopoverPositioner>.`);
   }
   return context;
 }
@@ -176,22 +171,14 @@ function sameAnchorSize(
   previous: { width: number; height: number } | null,
   next: { width: number; height: number },
 ): boolean {
-  return (
-    previous !== null &&
-    previous.width === next.width &&
-    previous.height === next.height
-  );
+  return previous !== null && previous.width === next.width && previous.height === next.height;
 }
 
 /**
  * Portal part for advanced composition. The convenience Content uses it by
  * default. It renders nothing while the Popover is closed.
  */
-export function PopoverPortal({
-  children,
-  container,
-  disabled = false,
-}: PopoverPortalProps) {
+export function PopoverPortal({ children, container, disabled = false }: PopoverPortalProps) {
   const popover = usePopoverContext("PopoverPortal");
   const presence = useOverlayPresenceContext();
   const inheritedContainer = useContext(OverlayPortalContainerContext);
@@ -228,9 +215,7 @@ export function PopoverPositioner({
   arrowStyle,
 }: PopoverPositionerProps) {
   const popover = usePopoverContext("PopoverPositioner");
-  const placement = (
-    align === "center" ? side : `${side}-${align}`
-  ) as Placement;
+  const placement = (align === "center" ? side : `${side}-${align}`) as Placement;
   const reference = anchor ?? popover.triggerElement;
   const [arrowElement, setArrowElement] = useState<Element | null>(null);
   const [activeArrowPadding, setActiveArrowPadding] = useState(arrowPadding);
@@ -240,20 +225,11 @@ export function PopoverPositioner({
   }, [arrowPadding]);
 
   const arrowOptions = useMemo(
-    () =>
-      arrowElement
-        ? { element: arrowElement, padding: activeArrowPadding }
-        : null,
+    () => (arrowElement ? { element: arrowElement, padding: activeArrowPadding } : null),
     [activeArrowPadding, arrowElement],
   );
 
-  const {
-    referenceRef,
-    floatingRef,
-    referenceElement,
-    floatingElement,
-    result,
-  } = usePositioner({
+  const { referenceRef, floatingRef, referenceElement, floatingElement, result } = usePositioner({
     placement,
     offset: sideOffset,
     alignOffset,
@@ -302,9 +278,7 @@ export function PopoverPositioner({
   );
 
   return (
-    <PopoverPositionerContext.Provider value={value}>
-      {children}
-    </PopoverPositionerContext.Provider>
+    <PopoverPositionerContext.Provider value={value}>{children}</PopoverPositionerContext.Provider>
   );
 }
 
@@ -312,216 +286,207 @@ export function PopoverPositioner({
  * Advanced popup part. Owns the floating element, layer registration, ARIA
  * title/description wiring, focus policy, and state/data attributes.
  */
-export const PopoverPopup = forwardRef<HTMLDivElement, PopoverPopupProps>(
-  function PopoverPopup(
-    {
-      children,
-      initialFocus = false,
-      trapFocus = false,
-      restoreFocus: restoreOnClose = true,
-      animation,
-      ...rest
-    },
-    forwardedRef,
-  ) {
-    const popover = usePopoverContext("PopoverPopup");
-    const positioner = usePopoverPositionerContext("PopoverPopup");
-    const inheritedPresence = useOverlayPresenceContext();
-    const localPresence = useOverlayPresence(popover.isOpen, animation);
-    const presence = inheritedPresence ?? localPresence;
-    const [popupElement, setPopupElement] = useState<HTMLDivElement | null>(
-      null,
-    );
-    const [titleId, setTitleId] = useState<string | null>(null);
-    const [descriptionId, setDescriptionId] = useState<string | null>(null);
-    const focusInsideRef = useRef(false);
-    const initialFocusAppliedRef = useRef(false);
-    const triggerElementRef = useRef(popover.triggerElement);
-    triggerElementRef.current = popover.triggerElement;
-
-    const layer = useLayer({
-      element: popupElement,
-      reference: positioner.referenceElement,
-      parent: popover.parentLayer,
-      dismissOnEscape: popover.dismissOnEscape,
-      dismissOnOutsidePress: popover.dismissOnOutsidePress,
-      disabled: !popover.isOpen,
-      onDismiss: (reason) => {
-        popover.close(toPopoverReason(reason));
-      },
-    });
-
-    useOverlayElementAnimation({
-      element: positioner.result ? popupElement : null,
-      phase: presence.phase,
-      animation: presence.animation,
-      placement: positioner.result?.placement ?? positioner.placement,
-      onExitComplete: presence.finishExit,
-    });
-
-    const refs = useMemo(
-      () =>
-        composeRefs(
-          forwardedRef,
-          positioner.floatingRef as RefCallback<HTMLDivElement>,
-          setPopupElement,
-        ),
-      [forwardedRef, positioner.floatingRef],
-    );
-
-    useEffect(() => {
-      if (!popover.isOpen || !popupElement) {
-        return;
-      }
-      const handleFocusIn = (): void => {
-        focusInsideRef.current = true;
-      };
-      const handleFocusOut = (event: globalThis.FocusEvent): void => {
-        const next = event.relatedTarget as Node | null;
-        if (!next || !popupElement.contains(next)) {
-          focusInsideRef.current = false;
-        }
-      };
-      popupElement.addEventListener("focusin", handleFocusIn);
-      popupElement.addEventListener("focusout", handleFocusOut);
-      return () => {
-        popupElement.removeEventListener("focusin", handleFocusIn);
-        popupElement.removeEventListener("focusout", handleFocusOut);
-      };
-    }, [popover.isOpen, popupElement]);
-
-    useEffect(() => {
-      if (
-        !popover.isOpen ||
-        !initialFocus ||
-        !popupElement ||
-        !positioner.result ||
-        initialFocusAppliedRef.current
-      ) {
-        return;
-      }
-      initialFocusAppliedRef.current = true;
-      focusFirst(popupElement);
-    }, [initialFocus, popover.isOpen, popupElement, positioner.result]);
-
-    useEffect(() => {
-      if (!popover.isOpen || !restoreOnClose || !popupElement) {
-        return;
-      }
-      return () => {
-        const active = getActiveElement();
-        const focusWasInside =
-          focusInsideRef.current ||
-          (active !== null && popupElement.contains(active));
-        focusInsideRef.current = false;
-        if (focusWasInside) {
-          restoreFocus(triggerElementRef.current);
-        }
-      };
-    }, [popover.isOpen, popupElement, restoreOnClose]);
-
-    useEffect(() => {
-      if (!popover.isOpen || !trapFocus || !popupElement) {
-        return;
-      }
-      const containment = createFocusContainment({
-        container: popupElement,
-        enabled: layer.isTopmost,
-        restoreFocus: false,
-      });
-      return () => {
-        containment.dispose();
-      };
-    }, [layer.isTopmost, popover.isOpen, popupElement, trapFocus]);
-
-    const [anchorSize, setAnchorSize] = useState<{
-      width: number;
-      height: number;
-    } | null>(null);
-    useEffect(() => {
-      const reference = positioner.referenceElement;
-      if (!reference || !positioner.result) {
-        return;
-      }
-      const rect = reference.getBoundingClientRect();
-      const next = { width: rect.width, height: rect.height };
-      setAnchorSize((previous) =>
-        sameAnchorSize(previous, next) ? previous : next,
-      );
-    }, [positioner.referenceElement, positioner.result]);
-
-    const labelContext = useMemo<PopoverContentContextValue>(
-      () => ({ setTitleId, setDescriptionId }),
-      [],
-    );
-    const layerContext = useMemo<OverlayLayerContextValue>(
-      () => ({ handle: layer.handle, isTopmost: layer.isTopmost }),
-      [layer.handle, layer.isTopmost],
-    );
-
-    if (!presence.present) {
-      return null;
-    }
-
-    const placement = positioner.result?.placement ?? positioner.placement;
-    const parsed = parsePlacement(placement);
-    const style = {
-      ...rest.style,
-      ...(positioner.result
-        ? {
-            position: positioner.result.strategy,
-            left: `${positioner.result.x}px`,
-            top: `${positioner.result.y}px`,
-          }
-        : {
-            position: "fixed",
-            left: 0,
-            top: 0,
-            visibility: "hidden",
-          }),
-      ...(anchorSize
-        ? {
-            "--popover-anchor-width": `${anchorSize.width}px`,
-            "--popover-anchor-height": `${anchorSize.height}px`,
-          }
-        : {}),
-    } as CSSProperties;
-
-    return (
-      <OverlayLayerContext.Provider value={layerContext}>
-        <PopoverContentContext.Provider value={labelContext}>
-          <div
-            {...rest}
-            ref={refs}
-            id={popover.contentId}
-            dir={rest.dir ?? (popover.direction === "rtl" ? "rtl" : undefined)}
-            data-state={popover.isOpen ? "open" : "closed"}
-            data-open={popover.isOpen ? "" : undefined}
-            data-closed={popover.isOpen ? undefined : ""}
-            data-side={parsed.side}
-            data-align={parsed.align}
-            aria-labelledby={rest["aria-labelledby"] ?? titleId ?? undefined}
-            aria-describedby={
-              rest["aria-describedby"] ?? descriptionId ?? undefined
-            }
-            style={style}
-          >
-            {positioner.arrow.shorthand ? (
-              <DefaultArrow
-                size={positioner.arrow.size}
-                padding={positioner.arrow.padding}
-                className={positioner.arrow.className}
-                style={positioner.arrow.style}
-                part="PopoverArrow"
-              />
-            ) : null}
-            {children}
-          </div>
-        </PopoverContentContext.Provider>
-      </OverlayLayerContext.Provider>
-    );
+export const PopoverPopup = forwardRef<HTMLDivElement, PopoverPopupProps>(function PopoverPopup(
+  {
+    children,
+    initialFocus = false,
+    trapFocus = false,
+    restoreFocus: restoreOnClose = true,
+    animation,
+    ...rest
   },
-);
+  forwardedRef,
+) {
+  const popover = usePopoverContext("PopoverPopup");
+  const positioner = usePopoverPositionerContext("PopoverPopup");
+  const inheritedPresence = useOverlayPresenceContext();
+  const localPresence = useOverlayPresence(popover.isOpen, animation);
+  const presence = inheritedPresence ?? localPresence;
+  const [popupElement, setPopupElement] = useState<HTMLDivElement | null>(null);
+  const [titleId, setTitleId] = useState<string | null>(null);
+  const [descriptionId, setDescriptionId] = useState<string | null>(null);
+  const focusInsideRef = useRef(false);
+  const initialFocusAppliedRef = useRef(false);
+  const triggerElementRef = useRef(popover.triggerElement);
+  triggerElementRef.current = popover.triggerElement;
+
+  const layer = useLayer({
+    element: popupElement,
+    reference: positioner.referenceElement,
+    parent: popover.parentLayer,
+    dismissOnEscape: popover.dismissOnEscape,
+    dismissOnOutsidePress: popover.dismissOnOutsidePress,
+    disabled: !popover.isOpen,
+    onDismiss: (reason) => {
+      popover.close(toPopoverReason(reason));
+    },
+  });
+
+  useOverlayElementAnimation({
+    element: positioner.result ? popupElement : null,
+    phase: presence.phase,
+    animation: presence.animation,
+    placement: positioner.result?.placement ?? positioner.placement,
+    onExitComplete: presence.finishExit,
+  });
+
+  const refs = useMemo(
+    () =>
+      composeRefs(
+        forwardedRef,
+        positioner.floatingRef as RefCallback<HTMLDivElement>,
+        setPopupElement,
+      ),
+    [forwardedRef, positioner.floatingRef],
+  );
+
+  useEffect(() => {
+    if (!popover.isOpen || !popupElement) {
+      return;
+    }
+    const handleFocusIn = (): void => {
+      focusInsideRef.current = true;
+    };
+    const handleFocusOut = (event: globalThis.FocusEvent): void => {
+      const next = event.relatedTarget as Node | null;
+      if (!next || !popupElement.contains(next)) {
+        focusInsideRef.current = false;
+      }
+    };
+    popupElement.addEventListener("focusin", handleFocusIn);
+    popupElement.addEventListener("focusout", handleFocusOut);
+    return () => {
+      popupElement.removeEventListener("focusin", handleFocusIn);
+      popupElement.removeEventListener("focusout", handleFocusOut);
+    };
+  }, [popover.isOpen, popupElement]);
+
+  useEffect(() => {
+    if (
+      !popover.isOpen ||
+      !initialFocus ||
+      !popupElement ||
+      !positioner.result ||
+      initialFocusAppliedRef.current
+    ) {
+      return;
+    }
+    initialFocusAppliedRef.current = true;
+    focusFirst(popupElement);
+  }, [initialFocus, popover.isOpen, popupElement, positioner.result]);
+
+  useEffect(() => {
+    if (!popover.isOpen || !restoreOnClose || !popupElement) {
+      return;
+    }
+    return () => {
+      const active = getActiveElement();
+      const focusWasInside =
+        focusInsideRef.current || (active !== null && popupElement.contains(active));
+      focusInsideRef.current = false;
+      if (focusWasInside) {
+        restoreFocus(triggerElementRef.current);
+      }
+    };
+  }, [popover.isOpen, popupElement, restoreOnClose]);
+
+  useEffect(() => {
+    if (!popover.isOpen || !trapFocus || !popupElement) {
+      return;
+    }
+    const containment = createFocusContainment({
+      container: popupElement,
+      enabled: layer.isTopmost,
+      restoreFocus: false,
+    });
+    return () => {
+      containment.dispose();
+    };
+  }, [layer.isTopmost, popover.isOpen, popupElement, trapFocus]);
+
+  const [anchorSize, setAnchorSize] = useState<{
+    width: number;
+    height: number;
+  } | null>(null);
+  useEffect(() => {
+    const reference = positioner.referenceElement;
+    if (!reference || !positioner.result) {
+      return;
+    }
+    const rect = reference.getBoundingClientRect();
+    const next = { width: rect.width, height: rect.height };
+    setAnchorSize((previous) => (sameAnchorSize(previous, next) ? previous : next));
+  }, [positioner.referenceElement, positioner.result]);
+
+  const labelContext = useMemo<PopoverContentContextValue>(
+    () => ({ setTitleId, setDescriptionId }),
+    [],
+  );
+  const layerContext = useMemo<OverlayLayerContextValue>(
+    () => ({ handle: layer.handle, isTopmost: layer.isTopmost }),
+    [layer.handle, layer.isTopmost],
+  );
+
+  if (!presence.present) {
+    return null;
+  }
+
+  const placement = positioner.result?.placement ?? positioner.placement;
+  const parsed = parsePlacement(placement);
+  const style = {
+    ...rest.style,
+    ...(positioner.result
+      ? {
+          position: positioner.result.strategy,
+          left: `${positioner.result.x}px`,
+          top: `${positioner.result.y}px`,
+        }
+      : {
+          position: "fixed",
+          left: 0,
+          top: 0,
+          visibility: "hidden",
+        }),
+    ...(anchorSize
+      ? {
+          "--popover-anchor-width": `${anchorSize.width}px`,
+          "--popover-anchor-height": `${anchorSize.height}px`,
+        }
+      : {}),
+  } as CSSProperties;
+
+  return (
+    <OverlayLayerContext.Provider value={layerContext}>
+      <PopoverContentContext.Provider value={labelContext}>
+        <div
+          {...rest}
+          ref={refs}
+          id={popover.contentId}
+          dir={rest.dir ?? (popover.direction === "rtl" ? "rtl" : undefined)}
+          data-state={popover.isOpen ? "open" : "closed"}
+          data-open={popover.isOpen ? "" : undefined}
+          data-closed={popover.isOpen ? undefined : ""}
+          data-side={parsed.side}
+          data-align={parsed.align}
+          aria-labelledby={rest["aria-labelledby"] ?? titleId ?? undefined}
+          aria-describedby={rest["aria-describedby"] ?? descriptionId ?? undefined}
+          style={style}
+        >
+          {positioner.arrow.shorthand ? (
+            <DefaultArrow
+              size={positioner.arrow.size}
+              padding={positioner.arrow.padding}
+              className={positioner.arrow.className}
+              style={positioner.arrow.style}
+              part="PopoverArrow"
+            />
+          ) : null}
+          {children}
+        </div>
+      </PopoverContentContext.Provider>
+    </OverlayLayerContext.Provider>
+  );
+});
 
 /**
  * Convenience composition: Portal -> Positioner -> Popup. Positioning props are
@@ -586,9 +551,7 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
           content
         ) : (
           <PopoverPortal
-            container={
-              typeof portal === "object" && portal !== null ? portal : undefined
-            }
+            container={typeof portal === "object" && portal !== null ? portal : undefined}
           >
             {content}
           </PopoverPortal>

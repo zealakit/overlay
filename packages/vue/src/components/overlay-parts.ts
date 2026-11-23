@@ -95,9 +95,7 @@ const kindProps = {
   popover: {
     trapFocus: optionalBoolean,
     initialFocus: {
-      type: [Boolean, String, Object] as PropType<
-        boolean | "container" | "first" | Element | null
-      >,
+      type: [Boolean, String, Object] as PropType<boolean | "container" | "first" | Element | null>,
       default: undefined,
     },
     restoreFocus: { type: Boolean, default: true },
@@ -112,9 +110,7 @@ const kindProps = {
     lockScroll: optionalBoolean,
     trapFocus: optionalBoolean,
     initialFocus: {
-      type: [Boolean, String, Object] as PropType<
-        boolean | "container" | "first" | Element | null
-      >,
+      type: [Boolean, String, Object] as PropType<boolean | "container" | "first" | Element | null>,
       default: undefined,
     },
     restoreFocus: { type: Boolean, default: true },
@@ -324,9 +320,7 @@ function createCloseButton(prefix: string, part: string) {
             type: props.as === "button" ? "button" : undefined,
             ...attrs,
             onClick: (event: MouseEvent) => {
-              (attrs.onClick as ((event: MouseEvent) => void) | undefined)?.(
-                event,
-              );
+              (attrs.onClick as ((event: MouseEvent) => void) | undefined)?.(event);
               if (!event.defaultPrevented) {
                 context.close("programmatic");
               }
@@ -338,11 +332,7 @@ function createCloseButton(prefix: string, part: string) {
   });
 }
 
-function createPlainPart(
-  part: string,
-  tag: string,
-  extra?: Record<string, unknown>,
-) {
+function createPlainPart(part: string, tag: string, extra?: Record<string, unknown>) {
   return defineComponent({
     name: part,
     inheritAttrs: false,
@@ -365,8 +355,7 @@ function createBaseParts(
     Trigger: createElementPart(prefix, `${prefix}Trigger`, {
       defaultTag: triggerTag,
       slot: "triggerEl",
-      attrs: () =>
-        triggerTag === "button" ? { type: "button" } : { tabindex: 0 },
+      attrs: () => (triggerTag === "button" ? { type: "button" } : { tabindex: 0 }),
     }),
     Content: createElementPart(prefix, `${prefix}Content`, {
       defaultTag: "div",
@@ -395,12 +384,7 @@ export const PopoverArrow = createElementPart("Popover", "PopoverArrow", {
   attrs: () => ({ "aria-hidden": "true" }),
 });
 export const PopoverHeader = createPlainPart("PopoverHeader", "div");
-export const PopoverTitle = createLabelPart(
-  "Popover",
-  "PopoverTitle",
-  "h2",
-  "titleId",
-);
+export const PopoverTitle = createLabelPart("Popover", "PopoverTitle", "h2", "titleId");
 export const PopoverDescription = createLabelPart(
   "Popover",
   "PopoverDescription",
@@ -430,12 +414,7 @@ export const DialogBackdrop = createElementPart("Dialog", "DialogBackdrop", {
 });
 export const DialogHeader = createPlainPart("DialogHeader", "div");
 export const DialogFooter = createPlainPart("DialogFooter", "div");
-export const DialogTitle = createLabelPart(
-  "Dialog",
-  "DialogTitle",
-  "h2",
-  "titleId",
-);
+export const DialogTitle = createLabelPart("Dialog", "DialogTitle", "h2", "titleId");
 export const DialogDescription = createLabelPart(
   "Dialog",
   "DialogDescription",
@@ -452,15 +431,10 @@ export const ContextMenuGroup = createPlainPart("ContextMenuGroup", "div", {
   role: "group",
 });
 export const ContextMenuLabel = createPlainPart("ContextMenuLabel", "div");
-export const ContextMenuSeparator = createPlainPart(
-  "ContextMenuSeparator",
-  "hr",
-);
-export const ContextMenuShortcut = createPlainPart(
-  "ContextMenuShortcut",
-  "span",
-  { "aria-hidden": "true" },
-);
+export const ContextMenuSeparator = createPlainPart("ContextMenuSeparator", "hr");
+export const ContextMenuShortcut = createPlainPart("ContextMenuShortcut", "span", {
+  "aria-hidden": "true",
+});
 
 export const ContextMenuItem = defineComponent({
   name: "ContextMenuItem",

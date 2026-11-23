@@ -50,9 +50,7 @@ export type UsePositionerReturn = {
  * watchers). Cleanup is tied to the active effect scope and is also exposed as
  * `dispose()` for callers outside a scope.
  */
-export function usePositioner(
-  options: UsePositionerOptions = {},
-): UsePositionerReturn {
+export function usePositioner(options: UsePositionerOptions = {}): UsePositionerReturn {
   const referenceElement = computed(() => toValue(options.reference) ?? null);
   const floatingElement = computed(() => toValue(options.floating) ?? null);
   const resolvedOptions = computed<PositionerOptions>(() => ({

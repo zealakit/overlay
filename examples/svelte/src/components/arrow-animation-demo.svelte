@@ -1,48 +1,48 @@
 <script lang="ts">
-import ExampleCard from "./example-card.svelte";
-import {
-  Popover,
-  PopoverArrow,
-  PopoverContent,
-  PopoverTrigger,
-  Tooltip,
-  TooltipArrow,
-  TooltipContent,
-  TooltipTrigger,
-} from "@zealakit/overlay-svelte";
+  import ExampleCard from "./example-card.svelte";
+  import {
+    Popover,
+    PopoverArrow,
+    PopoverContent,
+    PopoverTrigger,
+    Tooltip,
+    TooltipArrow,
+    TooltipContent,
+    TooltipTrigger,
+  } from "@zealakit/overlay-svelte";
 
-let arrow = $state(true);
-let animate = $state(true);
-let kind = $state<"fade" | "expand" | "custom">("fade");
-let direction = $state<"auto" | "up" | "down" | "left" | "right">("auto");
-let easing = $state<"ease-in-out" | "linear">("ease-in-out");
-let duration = $state(200);
+  let arrow = $state(true);
+  let animate = $state(true);
+  let kind = $state<"fade" | "expand" | "custom">("fade");
+  let direction = $state<"auto" | "up" | "down" | "left" | "right">("auto");
+  let easing = $state<"ease-in-out" | "linear">("ease-in-out");
+  let duration = $state(200);
 
-// Custom animation: grow from the anchor with a small overshoot.
-const custom = {
-  enter: (context: { transformOrigin: string }) => [
-    { opacity: 0, scale: "0.6", transformOrigin: context.transformOrigin },
-    {
-      opacity: 1,
-      scale: "1.06",
-      offset: 0.7,
-      transformOrigin: context.transformOrigin,
-    },
-    { opacity: 1, scale: "1", transformOrigin: context.transformOrigin },
-  ],
-};
+  // Custom animation: grow from the anchor with a small overshoot.
+  const custom = {
+    enter: (context: { transformOrigin: string }) => [
+      { opacity: 0, scale: "0.6", transformOrigin: context.transformOrigin },
+      {
+        opacity: 1,
+        scale: "1.06",
+        offset: 0.7,
+        transformOrigin: context.transformOrigin,
+      },
+      { opacity: 1, scale: "1", transformOrigin: context.transformOrigin },
+    ],
+  };
 
-const animation = $derived(
-  animate
-    ? {
-        type: kind,
-        direction,
-        easing,
-        duration,
-        ...(kind === "custom" ? { custom } : {}),
-      }
-    : false,
-);
+  const animation = $derived(
+    animate
+      ? {
+          type: kind,
+          direction,
+          easing,
+          duration,
+          ...(kind === "custom" ? { custom } : {}),
+        }
+      : false,
+  );
 </script>
 
 <ExampleCard

@@ -12,9 +12,7 @@ function append(markup: string): void {
 }
 
 function click(element: Element): void {
-  element.dispatchEvent(
-    new window.MouseEvent("click", { bubbles: true, cancelable: true }),
-  );
+  element.dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true }));
 }
 
 function byId(id: string): HTMLElement {

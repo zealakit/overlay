@@ -33,9 +33,7 @@ export type OverlayAnimationHandle = {
 
 /** Lazily read the user's reduced-motion preference (SSR-safe). */
 export function prefersReducedMotion(
-  win: Window | null | undefined = typeof window === "undefined"
-    ? undefined
-    : window,
+  win: Window | null | undefined = typeof window === "undefined" ? undefined : window,
 ): boolean {
   if (!win || typeof win.matchMedia !== "function") {
     return false;
@@ -53,8 +51,7 @@ const ORIGIN_VARIABLE = "--overlay-transform-origin";
 function isRtl(element: HTMLElement): boolean {
   const view = element.ownerDocument?.defaultView;
   return (
-    element.dir === "rtl" ||
-    (view ? view.getComputedStyle(element).direction === "rtl" : false)
+    element.dir === "rtl" || (view ? view.getComputedStyle(element).direction === "rtl" : false)
   );
 }
 
@@ -69,12 +66,7 @@ function isRtl(element: HTMLElement): boolean {
  */
 export function runOverlayAnimation(
   element: HTMLElement,
-  {
-    phase,
-    config,
-    placement,
-    reducedMotion = false,
-  }: RunOverlayAnimationOptions,
+  { phase, config, placement, reducedMotion = false }: RunOverlayAnimationOptions,
 ): OverlayAnimationHandle {
   if (!config.enabled) {
     return IMMEDIATE;
@@ -152,9 +144,7 @@ export function runOverlayAnimation(
             return;
           }
           const animations =
-            typeof element.getAnimations === "function"
-              ? element.getAnimations()
-              : [];
+            typeof element.getAnimations === "function" ? element.getAnimations() : [];
           if (animations.length === 0) {
             // Missing/empty custom CSS must not leave a popup mounted forever.
             settle();

@@ -20,8 +20,8 @@ import Overlay from "./overlay.vue";
           <div>
             <h3>Basic popover</h3>
             <p>
-              This is a non-modal popover. Focus stays on the trigger unless you
-              configure otherwise.
+              This is a non-modal popover. Focus stays on the trigger unless you configure
+              otherwise.
             </p>
           </div>
           <button type="button" class="example-close" @click="close">Close</button>

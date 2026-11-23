@@ -25,9 +25,7 @@ const pick = (name: string): void => {
       description="Right-click, press the Context Menu key, or Shift+F10 on the target."
     >
       <ContextMenu>
-        <ContextMenuTrigger class="context-menu-target">
-          Right-click here
-        </ContextMenuTrigger>
+        <ContextMenuTrigger class="context-menu-target"> Right-click here </ContextMenuTrigger>
         <ContextMenuContent class="context-menu-surface">
           <ContextMenuItem @select="pick('Copy')">Copy</ContextMenuItem>
           <ContextMenuItem @select="pick('Paste')">Paste</ContextMenuItem>

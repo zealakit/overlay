@@ -24,19 +24,8 @@ import {
   TooltipTrigger,
   useLayer,
 } from "../dist/index.js";
-import {
-  act,
-  cleanup,
-  fireEvent,
-  render,
-  waitFor,
-} from "@testing-library/react";
-import {
-  dispatchEscape,
-  dispatchKey,
-  dispatchPointer,
-  resetDom,
-} from "./support/dom.ts";
+import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
+import { dispatchEscape, dispatchKey, dispatchPointer, resetDom } from "./support/dom.ts";
 
 afterEach(() => {
   cleanup();
@@ -88,14 +77,8 @@ test("opens modally with dialog semantics, container focus, and background inert
   assert.ok(dialog);
   assert.equal(dialog.getAttribute("role"), "dialog");
   assert.equal(dialog.getAttribute("aria-modal"), "true");
-  assert.equal(
-    dialog.getAttribute("aria-labelledby"),
-    dialog.querySelector("h2")?.id,
-  );
-  assert.equal(
-    dialog.getAttribute("aria-describedby"),
-    dialog.querySelector("p")?.id,
-  );
+  assert.equal(dialog.getAttribute("aria-labelledby"), dialog.querySelector("h2")?.id);
+  assert.equal(dialog.getAttribute("aria-describedby"), dialog.querySelector("p")?.id);
   assert.equal(document.activeElement, dialog);
   assert.equal(dialog.tabIndex, -1);
 
@@ -130,23 +113,17 @@ test("DialogClose closes with the close-button relationship", async () => {
     h(
       Dialog,
       {
-        onOpenChange: (open: boolean, reason: DialogChangeReason) =>
-          changes.push([open, reason]),
+        onOpenChange: (open: boolean, reason: DialogChangeReason) => changes.push([open, reason]),
       },
       h(DialogTrigger, null, "Open dialog"),
-      h(
-        DialogContent,
-        null,
-        h(DialogTitle, null, "Close test"),
-        h(DialogClose, null, "Cancel"),
-      ),
+      h(DialogContent, null, h(DialogTitle, null, "Close test"), h(DialogClose, null, "Cancel")),
     ),
   );
   fireEvent.click(getTrigger());
   await waitFor(() => assert.ok(getDialog()));
-  const cancel = [
-    ...document.querySelectorAll<HTMLButtonElement>("button"),
-  ].find((button) => button.textContent?.trim() === "Cancel");
+  const cancel = [...document.querySelectorAll<HTMLButtonElement>("button")].find(
+    (button) => button.textContent?.trim() === "Cancel",
+  );
   assert.ok(cancel);
   fireEvent.click(cancel);
   await waitFor(() => assert.equal(getDialog(), null));
@@ -204,8 +181,7 @@ test("controlled state is not changed by trigger interaction", async () => {
       Dialog,
       {
         open: false,
-        onOpenChange: (open: boolean, reason: DialogChangeReason) =>
-          changes.push([open, reason]),
+        onOpenChange: (open: boolean, reason: DialogChangeReason) => changes.push([open, reason]),
       },
       h(DialogTrigger, null, "Open dialog"),
       h(DialogContent, null, h(DialogTitle, null, "Controlled")),
@@ -255,9 +231,7 @@ test("non-modal leaves the background interactive, untrapped, and unscrolled", a
   assert.equal(document.activeElement, trigger);
   assert.equal(dialog.getAttribute("aria-modal"), null);
 
-  const background = document.getElementById(
-    "background-action",
-  ) as HTMLButtonElement;
+  const background = document.getElementById("background-action") as HTMLButtonElement;
   background.focus();
   assert.equal(document.activeElement, background);
 
@@ -319,8 +293,7 @@ test("supports custom initial and final focus targets", async () => {
         "button",
         {
           type: "button",
-          onClick: () =>
-            setFinalTarget(document.getElementById("final-target")),
+          onClick: () => setFinalTarget(document.getElementById("final-target")),
         },
         "Set final",
       ),
@@ -343,10 +316,7 @@ test("supports custom initial and final focus targets", async () => {
   });
   await waitFor(() => assert.equal(getDialog(), null));
   await waitFor(() =>
-    assert.equal(
-      document.activeElement,
-      document.getElementById("final-target"),
-    ),
+    assert.equal(document.activeElement, document.getElementById("final-target")),
   );
 });
 
@@ -367,11 +337,7 @@ test("works without a close button and can be closed programmatically", async ()
           h("button", { type: "button" }, "Save action"),
         ),
       ),
-      h(
-        "button",
-        { type: "button", onClick: () => setOpen(false) },
-        "Programmatic close",
-      ),
+      h("button", { type: "button", onClick: () => setOpen(false) }, "Programmatic close"),
     );
   }
   render(h(Fixture));
@@ -414,12 +380,8 @@ test("inside form interaction and submit do not close the Dialog", async () => {
   );
   fireEvent.click(getTrigger());
   await waitFor(() => assert.ok(getDialog()));
-  const input = document.querySelector<HTMLInputElement>(
-    "input[aria-label='Name']",
-  );
-  const textarea = document.querySelector<HTMLTextAreaElement>(
-    "textarea[aria-label='Notes']",
-  );
+  const input = document.querySelector<HTMLInputElement>("input[aria-label='Name']");
+  const textarea = document.querySelector<HTMLTextAreaElement>("textarea[aria-label='Notes']");
   assert.ok(input && textarea);
   input.focus();
   fireEvent.change(input, { target: { value: "Ada" } });
@@ -427,9 +389,9 @@ test("inside form interaction and submit do not close the Dialog", async () => {
   fireEvent.change(textarea, { target: { value: "Notes" } });
   assert.ok(getDialog());
 
-  const submit = [
-    ...document.querySelectorAll<HTMLButtonElement>("button"),
-  ].find((button) => button.textContent?.trim() === "Save");
+  const submit = [...document.querySelectorAll<HTMLButtonElement>("button")].find(
+    (button) => button.textContent?.trim() === "Save",
+  );
   assert.ok(submit);
   fireEvent.click(submit);
   await act(async () => {
@@ -448,19 +410,12 @@ test("supports custom portal containers and inline composition", async () => {
       Dialog,
       null,
       h(DialogTrigger, null, "Open dialog"),
-      h(
-        DialogContent,
-        { portal: custom },
-        h(DialogTitle, null, "Custom portal"),
-      ),
+      h(DialogContent, { portal: custom }, h(DialogTitle, null, "Custom portal")),
     ),
   );
   fireEvent.click(getTrigger());
   await waitFor(() => assert.ok(getDialog()));
-  assert.equal(
-    getDialog()?.closest("[data-dialog-portal]")?.parentElement,
-    custom,
-  );
+  assert.equal(getDialog()?.closest("[data-dialog-portal]")?.parentElement, custom);
   portalView.unmount();
 
   const inlineView = render(
@@ -474,10 +429,7 @@ test("supports custom portal containers and inline composition", async () => {
   fireEvent.click(getTrigger());
   await waitFor(() => assert.ok(getDialog()));
   assert.equal(getDialog()?.closest("[data-dialog-portal]"), null);
-  assert.equal(
-    (inlineView.container as HTMLElement).hasAttribute("inert"),
-    false,
-  );
+  assert.equal((inlineView.container as HTMLElement).hasAttribute("inert"), false);
 });
 
 test("supports advanced Portal/Backdrop/Viewport/Popup composition", async () => {
@@ -537,13 +489,9 @@ test("nested Dialogs give Escape priority to the child and restore focus/scroll 
   );
 
   fireEvent.click(getTrigger("Open dialog"));
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='dialog']").length, 1),
-  );
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='dialog']").length, 1));
   fireEvent.click(getTrigger("Open child"));
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='dialog']").length, 2),
-  );
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='dialog']").length, 2));
   assert.equal(document.body.style.overflow, "hidden");
   assert.equal((view.container as HTMLElement).getAttribute("inert"), "");
 
@@ -551,18 +499,14 @@ test("nested Dialogs give Escape priority to the child and restore focus/scroll 
     dispatchEscape();
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='dialog']").length, 1),
-  );
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='dialog']").length, 1));
   const childTrigger = getTrigger("Open child");
   await waitFor(() => assert.equal(document.activeElement, childTrigger));
   assert.equal(document.body.style.overflow, "hidden");
 
   fireEvent.click(getTrigger("Close parent"));
   await waitFor(() => assert.equal(getDialog(), null));
-  await waitFor(() =>
-    assert.equal(document.activeElement, getTrigger("Open dialog")),
-  );
+  await waitFor(() => assert.equal(document.activeElement, getTrigger("Open dialog")));
   assert.equal((view.container as HTMLElement).hasAttribute("inert"), false);
   assert.equal(document.body.style.overflow, "");
 });
@@ -591,9 +535,7 @@ test("Dialog inside Popover closes first and does not dismiss the Popover", asyn
     ),
   );
 
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='popover']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='popover']")));
   fireEvent.click(getTrigger("Open dialog"));
   await waitFor(() => assert.ok(getDialog()));
   assert.equal(document.activeElement, getDialog());
@@ -633,9 +575,7 @@ test("Popover inside Dialog portals into the dialog boundary and keeps the Dialo
 
   await waitFor(() => assert.ok(getDialog()));
   fireEvent.click(getTrigger("Open child popover"));
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='child-popover']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='child-popover']")));
   const popover = document.querySelector("[data-testid='child-popover']");
   assert.ok(popover);
   assert.ok(popover.closest("[role='dialog']"));
@@ -644,9 +584,7 @@ test("Popover inside Dialog portals into the dialog boundary and keeps the Dialo
     dispatchEscape();
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelector("[data-testid='child-popover']"), null),
-  );
+  await waitFor(() => assert.equal(document.querySelector("[data-testid='child-popover']"), null));
   assert.ok(getDialog());
 });
 
@@ -681,9 +619,7 @@ test("Tooltip inside Dialog closes independently without closing the Dialog", as
     dispatchEscape();
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelector("[role='tooltip']"), null),
-  );
+  await waitFor(() => assert.equal(document.querySelector("[role='tooltip']"), null));
   assert.ok(getDialog());
   assert.equal(document.activeElement, trigger);
 });
@@ -694,11 +630,7 @@ test("supports external controlled triggers and restores the active element", as
     return h(
       "div",
       null,
-      h(
-        "button",
-        { type: "button", onClick: () => setOpen(true) },
-        "External open",
-      ),
+      h("button", { type: "button", onClick: () => setOpen(true) }, "External open"),
       h(
         Dialog,
         { open, onOpenChange: setOpen },
@@ -735,11 +667,7 @@ test("supports custom trigger components and disabled triggers", async () => {
         h(
           DialogTrigger,
           { asChild: true },
-          h(
-            "a",
-            { href: "#dialog", "aria-label": "Settings dialog" },
-            "Settings",
-          ),
+          h("a", { href: "#dialog", "aria-label": "Settings dialog" }, "Settings"),
         ),
         h(DialogContent, null, h(DialogTitle, null, "Custom trigger")),
       ),
@@ -752,9 +680,7 @@ test("supports custom trigger components and disabled triggers", async () => {
     ),
   );
 
-  const custom = document.querySelector<HTMLAnchorElement>(
-    "a[aria-label='Settings dialog']",
-  );
+  const custom = document.querySelector<HTMLAnchorElement>("a[aria-label='Settings dialog']");
   assert.ok(custom);
   assert.equal(custom.getAttribute("aria-haspopup"), "dialog");
   fireEvent.click(custom);
@@ -813,12 +739,7 @@ test("supports RTL direction and SSR/Strict Mode safely", async () => {
         Dialog,
         { dir: "rtl" },
         h(DialogTrigger, null, "Open dialog"),
-        h(
-          DialogContent,
-          null,
-          h(DialogTitle, null, "RTL"),
-          h(DialogClose, null, "Close"),
-        ),
+        h(DialogContent, null, h(DialogTitle, null, "RTL"), h(DialogClose, null, "Close")),
       ),
     ),
   );
@@ -870,9 +791,7 @@ test("Tooltip and Dialog layers respect the deepest overlay on Escape", async ()
     dispatchEscape();
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelector("[role='tooltip']"), null),
-  );
+  await waitFor(() => assert.equal(document.querySelector("[role='tooltip']"), null));
   assert.ok(document.querySelector("[data-testid='dialog-fixture']"));
 });
 
@@ -883,19 +802,14 @@ test("DialogClose supports asChild and outside/escape reasons are reported", asy
       Dialog,
       {
         defaultOpen: true,
-        onOpenChange: (open: boolean, reason: DialogChangeReason) =>
-          changes.push([open, reason]),
+        onOpenChange: (open: boolean, reason: DialogChangeReason) => changes.push([open, reason]),
       },
       h(DialogTrigger, null, "Open dialog"),
       h(
         DialogContent,
         null,
         h(DialogTitle, null, "Reasons"),
-        h(
-          DialogClose,
-          { asChild: true },
-          h("a", { href: "#close" }, "Custom cancel"),
-        ),
+        h(DialogClose, { asChild: true }, h("a", { href: "#close" }, "Custom cancel")),
       ),
     ),
   );
@@ -919,11 +833,7 @@ test("focus containment discovers dynamically added focusable content", async ()
         null,
         h(DialogTitle, null, "Dynamic"),
         h("button", { type: "button" }, "First"),
-        h(
-          "button",
-          { type: "button", onClick: () => setExtra(true) },
-          "Add action",
-        ),
+        h("button", { type: "button", onClick: () => setExtra(true) }, "Add action"),
         extra ? h("button", { type: "button" }, "New action") : null,
       ),
     );
@@ -939,9 +849,7 @@ test("focus containment discovers dynamically added focusable content", async ()
   fireEvent.click(add);
   await waitFor(() =>
     assert.ok(
-      [...dialog.querySelectorAll("button")].some(
-        (button) => button.textContent === "New action",
-      ),
+      [...dialog.querySelectorAll("button")].some((button) => button.textContent === "New action"),
     ),
   );
   const buttons = [...dialog.querySelectorAll<HTMLButtonElement>("button")];
@@ -971,21 +879,15 @@ test("Dialog inside Popover restores focus to the Dialog trigger after closing",
       ),
     ),
   );
-  await waitFor(() =>
-    assert.ok(document.querySelector("[data-testid='dialog-popover']")),
-  );
+  await waitFor(() => assert.ok(document.querySelector("[data-testid='dialog-popover']")));
   const inner = getTrigger("Open inner dialog");
   fireEvent.click(inner);
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='dialog']").length, 1),
-  );
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='dialog']").length, 1));
   await act(async () => {
     dispatchEscape();
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='dialog']").length, 0),
-  );
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='dialog']").length, 0));
   await waitFor(() => assert.equal(document.activeElement, inner));
   assert.ok(document.querySelector("[data-testid='dialog-popover']"));
 });
@@ -1017,15 +919,11 @@ test("nested Dialogs expose state attributes and keep the parent modal boundary 
   );
 
   fireEvent.click(getTrigger("Open parent"));
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='dialog']").length, 1),
-  );
-  const parentPopup = [
-    ...document.querySelectorAll<HTMLElement>("[role='dialog']"),
-  ].find(
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='dialog']").length, 1));
+  const parentPopup = [...document.querySelectorAll<HTMLElement>("[role='dialog']")].find(
     (dialog) =>
-      document.getElementById(dialog.getAttribute("aria-labelledby") ?? "")
-        ?.textContent === "Parent",
+      document.getElementById(dialog.getAttribute("aria-labelledby") ?? "")?.textContent ===
+      "Parent",
   );
   assert.ok(parentPopup);
   const parentRoot = parentPopup.closest<HTMLElement>("[data-dialog-portal]");
@@ -1033,15 +931,11 @@ test("nested Dialogs expose state attributes and keep the parent modal boundary 
   assert.equal(parentPopup.hasAttribute("data-nested"), false);
 
   fireEvent.click(getTrigger("Open nested"));
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='dialog']").length, 2),
-  );
-  const nestedPopup = [
-    ...document.querySelectorAll<HTMLElement>("[role='dialog']"),
-  ].find(
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='dialog']").length, 2));
+  const nestedPopup = [...document.querySelectorAll<HTMLElement>("[role='dialog']")].find(
     (dialog) =>
-      document.getElementById(dialog.getAttribute("aria-labelledby") ?? "")
-        ?.textContent === "Nested",
+      document.getElementById(dialog.getAttribute("aria-labelledby") ?? "")?.textContent ===
+      "Nested",
   );
   assert.ok(nestedPopup);
   const nestedRoot = nestedPopup.closest<HTMLElement>("[data-dialog-portal]");
@@ -1055,9 +949,7 @@ test("nested Dialogs expose state attributes and keep the parent modal boundary 
     dispatchEscape();
     await Promise.resolve();
   });
-  await waitFor(() =>
-    assert.equal(document.querySelectorAll("[role='dialog']").length, 1),
-  );
+  await waitFor(() => assert.equal(document.querySelectorAll("[role='dialog']").length, 1));
   assert.equal(parentRoot.hasAttribute("inert"), false);
   assert.equal(parentPopup.hasAttribute("data-nested-dialog-open"), false);
 });
@@ -1077,9 +969,7 @@ test("keepMounted exposes closed state without trapping, locking, or inerting", 
     ),
   );
 
-  const popup = document.querySelector<HTMLElement>(
-    "[data-testid='mounted-dialog']",
-  );
+  const popup = document.querySelector<HTMLElement>("[data-testid='mounted-dialog']");
   assert.ok(popup);
   assert.equal(popup.hidden, true);
   assert.equal(popup.dataset.state, "closed");

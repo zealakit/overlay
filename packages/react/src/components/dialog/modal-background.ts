@@ -9,10 +9,7 @@ import { acquireModalBackground } from "@zealakit/overlay-core";
  * not fight nested dialog lifecycles or sibling overlays rendered inside the
  * dialog portal.
  */
-export function useModalBackground(
-  root: Element | null,
-  enabled: boolean,
-): void {
+export function useModalBackground(root: Element | null, enabled: boolean): void {
   useEffect(() => {
     if (!enabled || !root?.isConnected) {
       return;

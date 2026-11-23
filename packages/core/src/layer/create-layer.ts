@@ -19,11 +19,9 @@ export type CreateLayerOptions = LayerConfig;
 function resolveConfig(config: LayerConfig): ResolvedLayerConfig {
   return {
     defaultOpen: config.defaultOpen ?? DEFAULT_LAYER_CONFIG.defaultOpen,
-    dismissOnEscape:
-      config.dismissOnEscape ?? DEFAULT_LAYER_CONFIG.dismissOnEscape,
+    dismissOnEscape: config.dismissOnEscape ?? DEFAULT_LAYER_CONFIG.dismissOnEscape,
     dismissOnOutsidePress:
-      config.dismissOnOutsidePress ??
-      DEFAULT_LAYER_CONFIG.dismissOnOutsidePress,
+      config.dismissOnOutsidePress ?? DEFAULT_LAYER_CONFIG.dismissOnOutsidePress,
   };
 }
 

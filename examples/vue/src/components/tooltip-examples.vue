@@ -1,10 +1,5 @@
 <script setup lang="ts">
-import {
-  Tooltip,
-  TooltipArrow,
-  TooltipContent,
-  TooltipTrigger,
-} from "@zealakit/overlay-vue";
+import { Tooltip, TooltipArrow, TooltipContent, TooltipTrigger } from "@zealakit/overlay-vue";
 import ExampleCard from "./example-card.vue";
 </script>
 

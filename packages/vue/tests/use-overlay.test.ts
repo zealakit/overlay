@@ -5,13 +5,7 @@ import type { LayerStack } from "@zealakit/overlay-core";
 import { createLayerStack } from "@zealakit/overlay-core";
 import { enableAutoUnmount, mount } from "@vue/test-utils";
 import { useOverlay } from "../dist/index.js";
-import {
-  dispatchEscape,
-  dispatchPointer,
-  resetDom,
-  setBox,
-  waitFor,
-} from "./support/dom.ts";
+import { dispatchEscape, dispatchPointer, resetDom, setBox, waitFor } from "./support/dom.ts";
 
 enableAutoUnmount(afterEach);
 
@@ -19,10 +13,7 @@ afterEach(() => {
   resetDom();
 });
 
-function createOverlayView(options: {
-  stack: LayerStack;
-  defaultOpen?: boolean;
-}) {
+function createOverlayView(options: { stack: LayerStack; defaultOpen?: boolean }) {
   const view = defineComponent({
     setup() {
       const overlay = useOverlay({
@@ -47,11 +38,7 @@ function createOverlayView(options: {
             id: "panel",
             style: overlay.floatingStyles.value,
           }),
-          h(
-            "button",
-            { id: "open", type: "button", onClick: overlay.open },
-            "open",
-          ),
+          h("button", { id: "open", type: "button", onClick: overlay.open }, "open"),
           h("output", { id: "state" }, String(overlay.isOpen.value)),
           h("output", { id: "placement" }, overlay.placement.value),
         ]);

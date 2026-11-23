@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  type KeyboardEvent as ReactKeyboardEvent,
-} from "react";
+import { useCallback, useEffect, useMemo, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import {
   createTypeaheadBuffer,
   focusFirstMenuItem,
@@ -15,10 +10,7 @@ import {
   moveMenuFocus,
 } from "@zealakit/overlay-core";
 
-export function useMenuAutoFocus(
-  container: HTMLElement | null,
-  enabled: boolean,
-): void {
+export function useMenuAutoFocus(container: HTMLElement | null, enabled: boolean): void {
   useEffect(() => {
     if (!enabled || !container) {
       return;

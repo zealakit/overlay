@@ -1,32 +1,32 @@
 <script lang="ts">
-import { getOverlayContext } from "./context.js";
-import type { PartProps } from "./types.js";
+  import { getOverlayContext } from "./context.js";
+  import type { PartProps } from "./types.js";
 
-let {
-  as,
-  disabled = false,
-  closeOnSelect = true,
-  onselect,
-  onclick,
-  children,
-  ...rest
-}: PartProps & {
-  disabled?: boolean;
-  closeOnSelect?: boolean;
-  /** Called when the item is activated by click or keyboard. */
-  onselect?: (event: MouseEvent) => void;
-} = $props();
+  let {
+    as,
+    disabled = false,
+    closeOnSelect = true,
+    onselect,
+    onclick,
+    children,
+    ...rest
+  }: PartProps & {
+    disabled?: boolean;
+    closeOnSelect?: boolean;
+    /** Called when the item is activated by click or keyboard. */
+    onselect?: (event: MouseEvent) => void;
+  } = $props();
 
-const context = getOverlayContext("ContextMenuItem");
+  const context = getOverlayContext("ContextMenuItem");
 
-function handleClick(event: MouseEvent & { currentTarget: HTMLElement }): void {
-  (onclick as ((event: MouseEvent) => void) | null | undefined)?.(event);
-  if (disabled) {
-    event.preventDefault();
-    return;
+  function handleClick(event: MouseEvent & { currentTarget: HTMLElement }): void {
+    (onclick as ((event: MouseEvent) => void) | null | undefined)?.(event);
+    if (disabled) {
+      event.preventDefault();
+      return;
+    }
+    onselect?.(event);
   }
-  onselect?.(event);
-}
 </script>
 
 <svelte:element

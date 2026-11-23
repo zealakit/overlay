@@ -1,15 +1,7 @@
 "use client";
 
-export {
-  Popover,
-  PopoverTrigger,
-  type PopoverProps,
-  type PopoverTriggerProps,
-} from "./popover.js";
-export type {
-  PopoverChangeReason,
-  PopoverDirection,
-} from "./context.js";
+export { Popover, PopoverTrigger, type PopoverProps, type PopoverTriggerProps } from "./popover.js";
+export type { PopoverChangeReason, PopoverDirection } from "./context.js";
 export {
   PopoverContent,
   PopoverPopup,

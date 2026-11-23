@@ -1,11 +1,4 @@
-import type {
-  Align,
-  NormalizedPlacement,
-  Placement,
-  Rect,
-  Side,
-  Size,
-} from "./geometry.js";
+import type { Align, NormalizedPlacement, Placement, Rect, Side, Size } from "./geometry.js";
 
 export type PlacementOptions = {
   placement?: Placement;

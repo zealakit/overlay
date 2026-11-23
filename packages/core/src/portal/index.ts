@@ -1,5 +1,1 @@
-export {
-  moveToPortal,
-  restorePortal,
-  type PortalState,
-} from "./portal.js";
+export { moveToPortal, restorePortal, type PortalState } from "./portal.js";

@@ -2,11 +2,7 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 import { get } from "svelte/store";
 import type { PositionerResult } from "@zealakit/overlay-core";
-import {
-  type FloatingActionParams,
-  createPositioner,
-  floating,
-} from "../dist/index.js";
+import { type FloatingActionParams, createPositioner, floating } from "../dist/index.js";
 import { resetDom, setBox, waitFor } from "./support/dom.ts";
 
 beforeEach(() => {
