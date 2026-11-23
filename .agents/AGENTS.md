@@ -46,8 +46,8 @@ pnpm test         # core + vanilla + react + vue + svelte tests (Node test runne
 pnpm lint         # oxlint (lint for packages, examples, scripts, monitor)
 pnpm lint:fix     # oxlint --fix
 pnpm format       # oxfmt (format JS/TS/JSON/CSS/HTML/Vue/Svelte/Astro)
-pnpm format:check # oxfmt --check .
-pnpm check        # build + typecheck + test + lint
+pnpm format:check # oxfmt --check
+pnpm check        # build + typecheck + test + lint + format check
 pnpm clean        # remove package/example build output and local tarballs
 pnpm pack:packages # pack the four adapter tarballs, Core bundled in, into artifacts/ (no publish)
 pnpm release:check # full checks + package tarballs (no publish)
