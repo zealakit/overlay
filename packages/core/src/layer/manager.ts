@@ -1,3 +1,4 @@
+import { createId } from "@zealakit/ui-engine";
 import { isOutsidePress } from "../events/outside.js";
 import type {
   LayerEntry,
@@ -35,7 +36,6 @@ function normalizeElement(source: RegisterLayerOptions["element"]): (() => Eleme
 export function createLayerManager(): LayerManager {
   const layers: InternalLayer[] = [];
   const listeners = new Set<LayerStackListener>();
-  let nextId = 0;
   let disposed = false;
 
   const toEntry = (layer: InternalLayer): LayerEntry =>
@@ -123,8 +123,7 @@ export function createLayerManager(): LayerManager {
         throw new Error(`[overlay-core] Unknown parent layer: "${parentId}".`);
       }
 
-      nextId += 1;
-      const id = options.id ?? `layer-${nextId}`;
+      const id = options.id ?? createId("overlay-layer");
       if (find(id)) {
         throw new Error(`[overlay-core] Duplicate layer id: "${id}".`);
       }

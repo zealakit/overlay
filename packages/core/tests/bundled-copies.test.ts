@@ -39,7 +39,7 @@ test("copies share the reference-counted scroll lock", () => {
   const unlockPrimary = primary.lockBodyScroll(document);
   const unlockSecondary = secondary.lockBodyScroll(document);
   unlockPrimary();
-  assert.equal(document.body.style.overflow, "hidden");
+  assert.equal(document.documentElement.style.overflow, "hidden");
   unlockSecondary();
-  assert.equal(document.body.style.overflow, "");
+  assert.equal(document.documentElement.style.overflow, "");
 });

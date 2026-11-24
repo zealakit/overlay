@@ -148,13 +148,13 @@ test("Vanilla Dialog manages modal focus, scroll, and restoration", async () => 
   assert.equal(content.getAttribute("role"), "dialog");
   assert.equal(content.getAttribute("aria-modal"), "true");
   assert.equal(document.activeElement, content);
-  assert.equal(document.body.style.overflow, "hidden");
+  assert.equal(document.documentElement.style.overflow, "hidden");
   assert.equal(shell.getAttribute("inert"), "");
 
   key(document, "Escape");
   assert.equal(dialog.isOpen, false);
   assert.equal(document.activeElement, trigger);
-  assert.equal(document.body.style.overflow, "");
+  assert.equal(document.documentElement.style.overflow, "");
   assert.equal(shell.hasAttribute("inert"), false);
   dialog.destroy();
 });
@@ -171,7 +171,7 @@ test("Vanilla Dialog non-modal leaves background interactive", () => {
   click(trigger);
   assert.equal(dialog.isOpen, true);
   assert.equal(content.getAttribute("aria-modal"), null);
-  assert.equal(document.body.style.overflow, "");
+  assert.equal(document.documentElement.style.overflow, "");
   key(document, "Escape");
   dialog.destroy();
 });
@@ -270,14 +270,14 @@ test("Vanilla controlled Popover and nested Dialog layers coordinate", async () 
   assert.equal(parent.isOpen, true);
   click(document.getElementById("nested-child-trigger") as HTMLElement);
   assert.equal(child.isOpen, true);
-  assert.equal(document.body.style.overflow, "hidden");
+  assert.equal(document.documentElement.style.overflow, "hidden");
   key(document, "Escape");
   assert.equal(child.isOpen, false);
   assert.equal(parent.isOpen, true);
-  assert.equal(document.body.style.overflow, "hidden");
+  assert.equal(document.documentElement.style.overflow, "hidden");
   key(document, "Escape");
   assert.equal(parent.isOpen, false);
-  assert.equal(document.body.style.overflow, "");
+  assert.equal(document.documentElement.style.overflow, "");
   parent.destroy();
   child.destroy();
 });

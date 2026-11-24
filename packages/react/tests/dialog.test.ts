@@ -85,7 +85,7 @@ test("opens modally with dialog semantics, container focus, and background inert
   const container = view.container as HTMLElement;
   assert.equal(container.getAttribute("inert"), "");
   assert.equal(container.getAttribute("aria-hidden"), "true");
-  assert.equal(document.body.style.overflow, "hidden");
+  assert.equal(document.documentElement.style.overflow, "hidden");
 });
 
 test("Escape closes and restores trigger focus, background, and scrolling", async () => {
@@ -104,7 +104,7 @@ test("Escape closes and restores trigger focus, background, and scrolling", asyn
   await waitFor(() => assert.equal(getDialog(), null));
   await waitFor(() => assert.equal(document.activeElement, trigger));
   assert.equal((view.container as HTMLElement).hasAttribute("inert"), false);
-  assert.equal(document.body.style.overflow, "");
+  assert.equal(document.documentElement.style.overflow, "");
 });
 
 test("DialogClose closes with the close-button relationship", async () => {
@@ -227,7 +227,7 @@ test("non-modal leaves the background interactive, untrapped, and unscrolled", a
   assert.equal(dialog.hasAttribute("data-non-modal"), true);
   assert.equal(document.querySelector("[data-dialog-backdrop]"), null);
   assert.equal((view.container as HTMLElement).hasAttribute("inert"), false);
-  assert.equal(document.body.style.overflow, "");
+  assert.equal(document.documentElement.style.overflow, "");
   assert.equal(document.activeElement, trigger);
   assert.equal(dialog.getAttribute("aria-modal"), null);
 
@@ -492,7 +492,7 @@ test("nested Dialogs give Escape priority to the child and restore focus/scroll 
   await waitFor(() => assert.equal(document.querySelectorAll("[role='dialog']").length, 1));
   fireEvent.click(getTrigger("Open child"));
   await waitFor(() => assert.equal(document.querySelectorAll("[role='dialog']").length, 2));
-  assert.equal(document.body.style.overflow, "hidden");
+  assert.equal(document.documentElement.style.overflow, "hidden");
   assert.equal((view.container as HTMLElement).getAttribute("inert"), "");
 
   await act(async () => {
@@ -502,13 +502,13 @@ test("nested Dialogs give Escape priority to the child and restore focus/scroll 
   await waitFor(() => assert.equal(document.querySelectorAll("[role='dialog']").length, 1));
   const childTrigger = getTrigger("Open child");
   await waitFor(() => assert.equal(document.activeElement, childTrigger));
-  assert.equal(document.body.style.overflow, "hidden");
+  assert.equal(document.documentElement.style.overflow, "hidden");
 
   fireEvent.click(getTrigger("Close parent"));
   await waitFor(() => assert.equal(getDialog(), null));
   await waitFor(() => assert.equal(document.activeElement, getTrigger("Open dialog")));
   assert.equal((view.container as HTMLElement).hasAttribute("inert"), false);
-  assert.equal(document.body.style.overflow, "");
+  assert.equal(document.documentElement.style.overflow, "");
 });
 
 test("Dialog inside Popover closes first and does not dismiss the Popover", async () => {
@@ -757,9 +757,9 @@ test("cleans up scroll lock and inert background on unmount", async () => {
   const view = render(basicDialog());
   fireEvent.click(getTrigger());
   await waitFor(() => assert.ok(getDialog()));
-  assert.equal(document.body.style.overflow, "hidden");
+  assert.equal(document.documentElement.style.overflow, "hidden");
   view.unmount();
-  await waitFor(() => assert.equal(document.body.style.overflow, ""));
+  await waitFor(() => assert.equal(document.documentElement.style.overflow, ""));
   assert.equal((view.container as HTMLElement).hasAttribute("inert"), false);
   assert.equal(getDialog(), null);
 });
@@ -975,7 +975,7 @@ test("keepMounted exposes closed state without trapping, locking, or inerting", 
   assert.equal(popup.dataset.state, "closed");
   assert.equal(popup.hasAttribute("data-closed"), true);
   assert.equal((view.container as HTMLElement).hasAttribute("inert"), false);
-  assert.equal(document.body.style.overflow, "");
+  assert.equal(document.documentElement.style.overflow, "");
 
   fireEvent.click(getTrigger());
   await waitFor(() => assert.ok(getDialog()));
@@ -987,7 +987,7 @@ test("keepMounted exposes closed state without trapping, locking, or inerting", 
   fireEvent.click(getTrigger("Close"));
   await waitFor(() => assert.equal(popup.hidden, true));
   assert.equal(popup.dataset.state, "closed");
-  assert.equal(document.body.style.overflow, "");
+  assert.equal(document.documentElement.style.overflow, "");
   assert.equal((view.container as HTMLElement).hasAttribute("inert"), false);
 });
 

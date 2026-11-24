@@ -136,11 +136,11 @@ test("Vue useDialog handles modal focus, scroll, and cleanup", async () => {
   assert.equal(contentEl.getAttribute("role"), "dialog");
   assert.equal(contentEl.getAttribute("aria-modal"), "true");
   assert.equal(document.activeElement, contentEl);
-  assert.equal(document.body.style.overflow, "hidden");
+  assert.equal(document.documentElement.style.overflow, "hidden");
   dispatchEscape(document);
   await nextTick();
   assert.equal(document.activeElement, triggerEl);
-  assert.equal(document.body.style.overflow, "");
+  assert.equal(document.documentElement.style.overflow, "");
   wrapper.unmount();
 });
 

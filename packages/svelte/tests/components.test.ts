@@ -84,10 +84,10 @@ test("Svelte createDialog handles modal focus, scroll, and restoration", () => {
   assert.equal(content.getAttribute("role"), "dialog");
   assert.equal(content.getAttribute("aria-modal"), "true");
   assert.equal(document.activeElement, content);
-  assert.equal(document.body.style.overflow, "hidden");
+  assert.equal(document.documentElement.style.overflow, "hidden");
   dispatchEscape(document);
   assert.equal(document.activeElement, trigger);
-  assert.equal(document.body.style.overflow, "");
+  assert.equal(document.documentElement.style.overflow, "");
   dialog.destroy();
 });
 
