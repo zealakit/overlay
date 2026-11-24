@@ -41,9 +41,6 @@
     },
     "./package.json": "./package.json"
   },
-  "dependencies": {
-    "@floating-ui/dom": "^1.8.0"
-  },
   "devDependencies": {
     "happy-dom": "^21.0.4",
     "@zealakit/ui-engine": "link:../../../ui-engine"
