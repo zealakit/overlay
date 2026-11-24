@@ -16,7 +16,15 @@ test("layer stack registers, orders, and notifies subscribers", () => {
   assert.equal(stack.size, 2);
   assert.equal(stack.getTopmost()?.id, second.id);
   assert.equal(stack.isTopmost(second.id), true);
-  assert.deepEqual(snapshots, [["layer-1"], ["layer-1", "layer-2"]]);
+  assert.deepEqual(
+    snapshots.map((ids) => ids.length),
+    [1, 2],
+  );
+  assert.match(snapshots[0]?.[0] ?? "", /^zealakit-layer-\d+$/);
+  assert.match(snapshots[1]?.[0] ?? "", /^zealakit-layer-\d+$/);
+  assert.match(snapshots[1]?.[1] ?? "", /^zealakit-layer-\d+$/);
+  assert.notEqual(snapshots[1]?.[0], snapshots[1]?.[1]);
+  assert.equal(snapshots[1]?.[1], second.id);
 
   unsubscribe();
   first.dispose();
@@ -63,60 +71,129 @@ test("layer stack registry reuses and disposes stacks per document", () => {
   third.release();
 });
 
-test("nested layers route outside and Escape to the child only", () => {
+test("a press on empty page dismisses a nested chain from the top", () => {
   const stack = createLayerStack({ document });
   const parentPanel = document.createElement("div");
-  const parentTrigger = document.createElement("button");
   const childPanel = document.createElement("div");
   const outside = document.createElement("p");
-  document.body.append(parentPanel, parentTrigger, childPanel, outside);
+  document.body.append(parentPanel, childPanel, outside);
 
   const parentCalls: string[] = [];
   const childCalls: string[] = [];
   const parent = stack.register({
     element: parentPanel,
-    reference: parentTrigger,
-    onDismiss: (reason) => parentCalls.push(reason),
+    onDismiss: (reason) => {
+      parentCalls.push(reason);
+      parent.dispose();
+    },
   });
   const child = stack.register({
     element: childPanel,
     parent,
-    onDismiss: (reason) => childCalls.push(reason),
+    onDismiss: (reason) => {
+      childCalls.push(reason);
+      child.dispose();
+    },
   });
 
-  dispatchPointer(childPanel);
-  assert.equal(parentCalls.length, 0);
-  assert.equal(childCalls.length, 0);
-
   dispatchPointer(outside);
+
+  // §4.4: an empty-page press walks the chain, top first.
   assert.deepEqual(childCalls, ["outside-press"]);
-  assert.equal(parentCalls.length, 0);
-
-  dispatchKey(document);
-  assert.deepEqual(childCalls, ["outside-press", "escape-key"]);
-  assert.equal(parentCalls.length, 0);
-
-  child.dispose();
-  assert.equal(stack.isTopmost(parent.id), true);
-
-  dispatchKey(document);
-  assert.deepEqual(parentCalls, ["escape-key"]);
+  assert.deepEqual(parentCalls, ["outside-press"]);
+  assert.equal(stack.size, 0);
 
   stack.dispose();
 });
 
-test("removing a parent layer removes its descendants", () => {
+test("Escape goes to the topmost nested layer only", () => {
+  const stack = createLayerStack({ document });
+  const parentPanel = document.createElement("div");
+  const childPanel = document.createElement("div");
+  document.body.append(parentPanel, childPanel);
+
+  const parentCalls: string[] = [];
+  const childCalls: string[] = [];
+  const parent = stack.register({
+    element: parentPanel,
+    onDismiss: (reason) => {
+      parentCalls.push(reason);
+    },
+  });
+  stack.register({
+    element: childPanel,
+    parent,
+    onDismiss: (reason) => {
+      childCalls.push(reason);
+    },
+  });
+
+  dispatchKey(document);
+
+  assert.deepEqual(childCalls, ["escape-key"]);
+  assert.deepEqual(parentCalls, []);
+
+  stack.dispose();
+});
+
+test("Escape closes a nested popover before its dialog", () => {
+  const stack = createLayerStack({ document });
+  const dialogPanel = document.createElement("div");
+  const popoverPanel = document.createElement("div");
+  document.body.append(dialogPanel, popoverPanel);
+
+  const order: string[] = [];
+  const dialog = stack.register({
+    element: dialogPanel,
+    modal: true,
+    onDismiss: (reason) => {
+      order.push(`dialog:${reason}`);
+      dialog.dispose();
+    },
+  });
+  const popover = stack.register({
+    element: popoverPanel,
+    parent: dialog,
+    onDismiss: (reason) => {
+      order.push(`popover:${reason}`);
+      popover.dispose();
+    },
+  });
+
+  dispatchKey(document);
+  assert.deepEqual(order, ["popover:escape-key"]);
+  assert.equal(stack.isTopmost(dialog.id), true);
+
+  dispatchKey(document);
+  assert.deepEqual(order, ["popover:escape-key", "dialog:escape-key"]);
+  assert.equal(stack.size, 0);
+
+  stack.dispose();
+});
+
+test("releasing a parent notifies descendants but keeps them registered", () => {
   const stack = createLayerStack({ document });
   const parent = stack.register({ element: document.createElement("div") });
+  const calls: string[] = [];
   const child = stack.register({
     element: document.createElement("div"),
     parent,
+    onDismiss: (reason) => {
+      calls.push(reason);
+    },
   });
 
   assert.equal(stack.size, 2);
   parent.dispose();
+
+  // D4: a child that ignores "parent-dismissed" stays and is re-parented.
+  assert.deepEqual(calls, ["parent-dismissed"]);
+  assert.equal(stack.size, 1);
+  assert.equal(child.isRegistered, true);
+  assert.equal(stack.getTopmost()?.parentId, null);
+
+  child.dispose();
   assert.equal(stack.size, 0);
-  assert.equal(child.isRegistered, false);
 
   stack.dispose();
 });

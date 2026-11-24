@@ -85,6 +85,8 @@ export type LayerStackRegistration = {
   boundaries?: LayerBoundarySource;
   dismissOnEscape?: boolean;
   dismissOnOutsidePress?: boolean;
+  /** Stops the engine's outside-press walk at this layer (dialogs). */
+  modal?: boolean;
   onDismiss?: (reason: DismissReason) => void;
 };
 

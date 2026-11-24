@@ -1,12 +1,12 @@
-import { isEscapeKey } from "../events/keyboard.js";
-import { isPointerOutside } from "../events/pointer.js";
-import { listen } from "../lifecycle/events.js";
-import type { DismissReason } from "../types/dismissal.js";
-import type { Cleanup } from "../types/lifecycle.js";
-import { getGlobalState } from "../utils/global-state.js";
+import { createLayer } from "@zealakit/ui-engine";
+import type {
+  LayerHandle as EngineLayerHandle,
+  LayerOptions as EngineLayerOptions,
+} from "@zealakit/ui-engine";
 import type {
   LayerBoundarySource,
   LayerElementSource,
+  LayerEntry,
   LayerStack,
   LayerStackHandle,
   LayerStackLease,
@@ -15,253 +15,192 @@ import type {
   LayerStackRegistration,
   LayerStackRegistry,
 } from "../types/layer.js";
+import { getGlobalState } from "../utils/global-state.js";
 import { resolveElement } from "../utils/element.js";
-import { createLayerManager } from "./manager.js";
 
-type InternalLayer = {
-  id: string;
-  dismissOnEscape: boolean;
-  dismissOnOutsidePress: boolean;
-  onDismiss: ((reason: DismissReason) => void) | null;
-  element: LayerElementSource;
-  reference: LayerElementSource;
-  boundaries: readonly LayerElementSource[];
+type StackRecord = {
+  handle: LayerStackHandle;
+  engine: EngineLayerHandle;
+  parentId: string | null;
 };
 
 /**
- * Shared stack for layered UI.
+ * Shared layer stack backed by the engine's page-wide stack.
  *
- * A single set of document listeners is attached while at least one registered
- * layer has dismissal enabled. Escape and outside presses are routed to the
- * topmost layer only; per-layer flags decide whether it reacts.
+ * The engine owns ordering, Escape and outside-press dismissal; this wrapper
+ * keeps overlay's `LayerStack` vocabulary for the adapters: registration
+ * options map to `LayerOptions`, engine reasons map to overlay's
+ * `DismissReason`, and snapshots expose overlay handles.
+ *
+ * There are no document listeners here: the engine's listener hub owns them
+ * (§3 rule 5, P1/P2).
  */
-export function createLayerStack(options: LayerStackOptions = {}): LayerStack {
-  const manager = createLayerManager();
-  const layers = new Map<string, InternalLayer>();
-  const handles = new Map<string, LayerStackHandle>();
-  let activeDocument: Document | null = options.document ?? null;
-  let detach: Cleanup | null = null;
+export function createLayerStack(_options: LayerStackOptions = {}): LayerStack {
+  const records = new Map<string, StackRecord>();
+  const order: StackRecord[] = [];
+  const byHandle = new WeakMap<LayerStackHandle, StackRecord>();
+  const listeners = new Set<LayerStackListener>();
   let disposed = false;
 
-  const resolveDocument = (): Document | null => {
-    if (activeDocument) {
-      return activeDocument;
+  const toEntry = (record: StackRecord): LayerEntry => ({
+    id: record.handle.id,
+    parentId: record.parentId,
+  });
+
+  const notify = (): void => {
+    const snapshot = order.map(toEntry);
+    for (const listener of [...listeners]) {
+      listener(snapshot);
     }
-
-    for (const layer of layers.values()) {
-      const element = resolveElement(layer.element) ?? resolveElement(layer.reference);
-      if (element) {
-        activeDocument = element.ownerDocument;
-        return activeDocument;
-      }
-    }
-
-    if (typeof document !== "undefined") {
-      activeDocument = document;
-      return activeDocument;
-    }
-
-    return null;
-  };
-
-  const topLayer = (): InternalLayer | null => {
-    const top = manager.getTopmost();
-    return top ? (layers.get(top.id) ?? null) : null;
-  };
-
-  const resolveBoundaries = (
-    source: LayerBoundarySource | undefined,
-  ): readonly LayerElementSource[] => {
-    if (!source) {
-      return [];
-    }
-    if (Array.isArray(source)) {
-      return source as readonly LayerElementSource[];
-    }
-    return [source as LayerElementSource];
-  };
-
-  const handleKeyDown = (event: KeyboardEvent): void => {
-    if (event.defaultPrevented) {
-      return;
-    }
-
-    const top = topLayer();
-    if (!top?.dismissOnEscape || !isEscapeKey(event)) {
-      return;
-    }
-    top.onDismiss?.("escape-key");
-  };
-
-  const handlePointerDown = (event: PointerEvent): void => {
-    if (event.defaultPrevented) {
-      return;
-    }
-
-    const top = topLayer();
-    if (!top?.dismissOnOutsidePress) {
-      return;
-    }
-
-    const elements: Element[] = [];
-    const sources = [top.element, top.reference, ...top.boundaries];
-    for (const source of sources) {
-      const element = resolveElement(source);
-      if (element && !elements.includes(element)) {
-        elements.push(element);
-      }
-    }
-    if (elements.length === 0) {
-      return;
-    }
-
-    if (isPointerOutside(event, elements)) {
-      top.onDismiss?.("outside-press");
-    }
-  };
-
-  const detachListeners = (): void => {
-    detach?.();
-    detach = null;
-  };
-
-  const syncListeners = (): void => {
-    const needed = [...layers.values()].some(
-      (layer) => layer.dismissOnEscape || layer.dismissOnOutsidePress,
-    );
-    if (!needed) {
-      detachListeners();
-      return;
-    }
-    if (detach) {
-      return;
-    }
-
-    const ownerDocument = resolveDocument();
-    if (!ownerDocument) {
-      return;
-    }
-
-    const offKeyDown = listen<KeyboardEvent>(ownerDocument, "keydown", handleKeyDown);
-    const offPointerDown = listen<PointerEvent>(
-      ownerDocument,
-      "pointerdown",
-      handlePointerDown,
-      true,
-    );
-
-    detach = () => {
-      offKeyDown();
-      offPointerDown();
-    };
   };
 
   const remove = (id: string): boolean => {
-    if (disposed || !layers.has(id)) {
+    const record = records.get(id);
+    if (disposed || record === undefined) {
       return false;
     }
 
-    const removed = manager.unregister(id);
-    const activeIds = new Set(manager.getStack().map((entry) => entry.id));
-    for (const key of [...layers.keys()]) {
-      if (!activeIds.has(key)) {
-        layers.delete(key);
-      }
+    records.delete(id);
+    byHandle.delete(record.handle);
+    const index = order.indexOf(record);
+    if (index !== -1) {
+      order.splice(index, 1);
     }
-    for (const key of [...handles.keys()]) {
-      if (!activeIds.has(key)) {
-        handles.delete(key);
+
+    // The engine re-parents surviving children to this layer's parent (D4);
+    // mirror that in the snapshots.
+    for (const child of order) {
+      if (child.parentId === id) {
+        child.parentId = record.parentId;
       }
     }
 
-    syncListeners();
-    return removed;
+    record.engine.release();
+    notify();
+    return true;
   };
 
   return {
     get size() {
-      return layers.size;
+      return records.size;
     },
+
     register(layerOptions: LayerStackRegistration = {}) {
       if (disposed) {
         throw new Error("[overlay-core] Layer stack is disposed.");
       }
 
       const parent = layerOptions.parent ?? null;
-      if (parent) {
-        const known = handles.get(parent.id);
-        if (!known) {
-          throw new Error(`[overlay-core] Unknown parent layer: "${parent.id}".`);
-        }
-        if (known !== parent) {
-          throw new Error("[overlay-core] Parent layer belongs to a different stack.");
+      if (parent !== null && !byHandle.has(parent)) {
+        // Page-global engine ids are unique, so a handle from another stack is
+        // reported as unknown rather than colliding on the old `layer-1` id.
+        throw new Error(`[overlay-core] Unknown parent layer: "${parent.id}".`);
+      }
+      const parentRecord = parent === null ? null : (byHandle.get(parent) ?? null);
+
+      const inside: EngineLayerOptions["inside"] = [];
+      const reference = resolveElement(layerOptions.reference ?? null);
+      if (reference !== null) {
+        inside.push(reference as HTMLElement);
+      }
+      for (const boundary of resolveBoundaries(layerOptions.boundaries)) {
+        const element = resolveElement(boundary);
+        if (element !== null) {
+          inside.push(element as HTMLElement);
         }
       }
 
-      const parentId = parent?.id ?? null;
-      const coreHandle = manager.register({
-        id: layerOptions.id,
-        parentId,
-        element: layerOptions.element ?? null,
+      const engine = createLayer({
+        // Overlay works in `Element`; the engine's sources are `HTMLElement`.
+        element: (layerOptions.element ?? null) as EngineLayerOptions["element"],
+        inside,
+        parent: parentRecord?.engine ?? null,
+        modal: layerOptions.modal ?? false,
+        dismiss: {
+          escapeKey: layerOptions.dismissOnEscape ?? true,
+          outsidePress: layerOptions.dismissOnOutsidePress ?? true,
+        },
+        onDismiss: (reason) => {
+          layerOptions.onDismiss?.(reason);
+        },
       });
 
-      const layer: InternalLayer = {
-        id: coreHandle.id,
-        dismissOnEscape: layerOptions.dismissOnEscape ?? true,
-        dismissOnOutsidePress: layerOptions.dismissOnOutsidePress ?? true,
-        onDismiss: layerOptions.onDismiss ?? null,
-        element: layerOptions.element ?? null,
-        reference: layerOptions.reference ?? null,
-        boundaries: resolveBoundaries(layerOptions.boundaries),
-      };
-      layers.set(layer.id, layer);
+      const id = layerOptions.id ?? engine.id;
+      if (records.has(id)) {
+        engine.release();
+        throw new Error(`[overlay-core] Duplicate layer id: "${id}".`);
+      }
 
+      const parentId = parentRecord?.handle.id ?? null;
       const handle: LayerStackHandle = {
-        id: layer.id,
-        parentId: coreHandle.parentId,
+        id,
+        parentId,
         get isRegistered() {
-          return layers.has(layer.id) && manager.get(layer.id) !== null;
+          return records.has(id) && !disposed;
         },
         get isTopmost() {
-          return manager.isTopmost(layer.id);
+          return order[order.length - 1]?.handle.id === id;
         },
         dispose() {
-          remove(layer.id);
+          remove(id);
         },
       };
-      handles.set(layer.id, handle);
-      syncListeners();
+
+      const record: StackRecord = { handle, engine, parentId };
+      records.set(id, record);
+      byHandle.set(handle, record);
+      order.push(record);
+      notify();
 
       return handle;
     },
+
     getTopmost() {
-      return manager.getTopmost();
+      const top = order[order.length - 1];
+      return top === undefined ? null : toEntry(top);
     },
+
     isTopmost(id: string) {
-      return manager.isTopmost(id);
+      return order[order.length - 1]?.handle.id === id;
     },
+
     subscribe(listener: LayerStackListener) {
-      return manager.subscribe(listener);
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
     },
+
     dispose() {
       if (disposed) {
         return;
       }
       disposed = true;
-      detachListeners();
-      layers.clear();
-      handles.clear();
-      manager.dispose();
+      for (const record of [...order]) {
+        record.engine.release();
+      }
+      records.clear();
+      listeners.clear();
+      order.length = 0;
     },
   };
 }
 
+function resolveBoundaries(source: LayerBoundarySource | undefined): readonly LayerElementSource[] {
+  if (source === undefined) {
+    return [];
+  }
+  if (Array.isArray(source)) {
+    return source as readonly LayerElementSource[];
+  }
+  return [source as LayerElementSource];
+}
+
 /**
- * Create a per-document registry of reference-counted layer stacks.
+ * Per-document registry kept for the adapters' shared-stack contract.
  *
- * Adapters use one registry per module, so independent components on the same
- * document share one stack (and one listener pair) while still releasing it
- * when the last consumer unmounts.
+ * The engine already keeps one page-wide stack; this registry only shares the
+ * wrapper object so a React and a Vue overlay acquire the same `LayerStack`.
  */
 export function createLayerStackRegistry(): LayerStackRegistry {
   const stacks = new WeakMap<Document, { stack: LayerStack; references: number }>();
@@ -302,9 +241,8 @@ const sharedLayerStackRegistry = getGlobalState("shared-layer-stack", createLaye
 /**
  * Shared per-document layer stack used by all adapters by default.
  *
- * Keeping this registry in Core means overlays from different adapters (for
- * example a React overlay and a Vue overlay on the same page) still share one
- * listener pair and one ordering stack.
+ * Every adapter's wrapper talks to the same engine stack, so a React overlay
+ * and a Vue overlay on one page share ordering, Escape, and outside presses.
  */
 export function acquireSharedLayerStack(documentRef: Document): LayerStackLease {
   return sharedLayerStackRegistry.acquire(documentRef);

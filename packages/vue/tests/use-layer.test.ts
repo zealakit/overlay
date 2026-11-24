@@ -68,7 +68,7 @@ test("registers a layer and removes it on unmount", async () => {
   await waitFor(() => {
     assert.equal(stack.size, 1);
   });
-  assert.match(wrapper.get("#state").text(), /^layer-\d+:true$/);
+  assert.match(wrapper.get("#state").text(), /^zealakit-layer-\d+:true$/);
 
   wrapper.unmount();
   assert.equal(stack.size, 0);

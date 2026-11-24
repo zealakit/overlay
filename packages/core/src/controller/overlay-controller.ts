@@ -8,8 +8,6 @@ import {
 } from "../focus/focus.js";
 import { acquireSharedLayerStack } from "../layer/create-layer-stack.js";
 import type { LayerStack, LayerStackHandle, LayerStackLease } from "../types/layer.js";
-import { isEscapeKey } from "../events/keyboard.js";
-import { isPointerOutside } from "../events/pointer.js";
 import {
   applyArrowStyles,
   createPositioner,
@@ -270,9 +268,6 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
   };
 
   const ensureStack = (): LayerStack | null => {
-    if (initial.kind === "tooltip" || options.kind === "tooltip") {
-      return null;
-    }
     if (stack) {
       return stack;
     }
@@ -297,14 +292,9 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
       parent: options.parentLayer ?? null,
       dismissOnEscape: options.dismissOnEscape ?? true,
       dismissOnOutsidePress: options.dismissOnOutsidePress ?? true,
+      modal: options.kind === "dialog" ? (options.modal ?? true) : false,
       onDismiss: (reason: DismissReason) => {
-        requestClose(
-          reason === "escape-key"
-            ? "escape-key"
-            : reason === "outside-press"
-              ? "outside-press"
-              : "reference-press",
-        );
+        requestClose(reason);
       },
     });
   };
@@ -342,38 +332,9 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
     if (docCleanups.length > 0) {
       return;
     }
-    if (options.kind === "tooltip") {
-      docCleanups.push(
-        listen<KeyboardEvent>(
-          doc,
-          "keydown",
-          (event) => {
-            if (event.defaultPrevented || !isEscapeKey(event)) {
-              return;
-            }
-            event.preventDefault();
-            requestClose("escape-key");
-          },
-          true,
-        ),
-        listen<PointerEvent>(
-          doc,
-          "pointerdown",
-          (event) => {
-            if (
-              options.content.contains(event.target as Node) ||
-              options.trigger.contains(event.target as Node) ||
-              !isPointerOutside(event, [options.content, options.trigger])
-            ) {
-              return;
-            }
-            requestClose("outside-press");
-          },
-          true,
-        ),
-      );
-      return;
-    }
+    // Escape and outside presses are owned by the engine's layer stack (§3
+    // rule 5). Only context-menu specific page behaviour stays here: opening a
+    // new context menu elsewhere closes the current one (E5).
     if (options.kind === "context-menu") {
       docCleanups.push(
         listen<MouseEvent>(doc, "contextmenu", (event) => {

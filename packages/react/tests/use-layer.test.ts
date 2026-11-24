@@ -134,7 +134,10 @@ test("registers a layer, tracks topmost state, and removes it on unmount", async
   });
   assert.ok(stack.getTopmost());
   await waitFor(() => {
-    assert.match(document.getElementById("a-state")?.textContent ?? "", /^layer-\d+:true$/);
+    assert.match(
+      document.getElementById("a-state")?.textContent ?? "",
+      /^zealakit-layer-\d+:true$/,
+    );
   });
 
   view.unmount();

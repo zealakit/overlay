@@ -32,7 +32,9 @@ test("registers layers in order and resolves the topmost layer", () => {
   const second = stack.register({ element: element() });
 
   assert.equal(stack.size, 2);
-  assert.deepEqual([first.id, second.id], ["layer-1", "layer-2"]);
+  assert.match(first.id, /^zealakit-layer-\d+$/);
+  assert.match(second.id, /^zealakit-layer-\d+$/);
+  assert.notEqual(first.id, second.id);
   assert.equal(stack.getTopmost()?.id, second.id);
   assert.equal(second.isTopmost, true);
   assert.equal(first.isTopmost, false);
@@ -46,7 +48,7 @@ test("registers layers in order and resolves the topmost layer", () => {
   stack.dispose();
 });
 
-test("supports parent-child layers and removes descendants", () => {
+test("releasing a parent layer re-parents surviving descendants", () => {
   const stack = createLayerStack({ document });
   const parent = stack.register({ element: element() });
   const child = stack.register({ element: element(), parent });
@@ -57,10 +59,17 @@ test("supports parent-child layers and removes descendants", () => {
 
   parent.dispose();
 
+  // D4: descendants that ignore "parent-dismissed" stay and are re-parented.
+  assert.equal(stack.size, 2);
+  assert.equal(child.isRegistered, true);
+  assert.equal(grandchild.isRegistered, true);
+  assert.equal(stack.getTopmost()?.id, grandchild.id);
+  assert.equal(stack.getTopmost()?.parentId, child.id);
+
+  child.dispose();
+  assert.equal(stack.size, 1);
+  grandchild.dispose();
   assert.equal(stack.size, 0);
-  assert.equal(child.isRegistered, false);
-  assert.equal(grandchild.isRegistered, false);
-  assert.equal(stack.getTopmost(), null);
 
   stack.dispose();
 });
@@ -77,11 +86,13 @@ test("rejects parent handles from another stack", () => {
 
   const foreign = firstStack.register({ element: element() });
   const local = secondStack.register({ element: element() });
-  assert.equal(foreign.id, local.id);
+  assert.notEqual(foreign.id, local.id);
 
+  // Page-global ids are unique, so a foreign handle is "unknown" here rather
+  // than colliding on "layer-1"; either way the stack refuses the parent.
   assert.throws(
     () => secondStack.register({ element: element(), parent: foreign }),
-    /different stack/,
+    /Unknown parent layer|different stack/,
   );
 
   firstStack.dispose();

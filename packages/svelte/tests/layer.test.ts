@@ -40,7 +40,7 @@ test("createLayer registers, updates options, and disposes", () => {
   const unsubscribe = controller.subscribe((state) => states.push(state));
 
   assert.equal(stack.size, 1);
-  assert.match(get(controller).id ?? "", /^layer-\d+$/);
+  assert.match(get(controller).id ?? "", /^zealakit-layer-\d+$/);
   assert.equal(get(controller).isTopmost, true);
 
   controller.setOptions({ disabled: true });

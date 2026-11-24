@@ -175,23 +175,24 @@ test("focus containment suspend/resume yields without stealing focus", () => {
   assert.equal(document.activeElement, trigger);
 });
 
-test("focus containment can yield to a nested container", () => {
+test("a trapping containment keeps focus inside even for a sibling container", () => {
   const parent = document.createElement("div");
   parent.innerHTML = `<button id="parent-button" type="button">parent</button>`;
   const child = document.createElement("div");
   child.innerHTML = `<button id="child-button" type="button">child</button>`;
   document.body.append(parent, child);
 
+  const parentButton = parent.querySelector<HTMLElement>("#parent-button");
   const childButton = child.querySelector<HTMLElement>("#child-button");
+  assert.ok(parentButton);
   assert.ok(childButton);
 
-  const containment = createFocusContainment({
-    container: parent,
-    shouldContain: (event) => !(event.target instanceof Node && child.contains(event.target)),
-  });
+  const containment = createFocusContainment({ container: parent });
 
+  // The engine owns the trap (spec §5.4): focus cannot leave the container.
+  // A nested layer yields by creating its own focus scope, not via a predicate.
   childButton.focus();
-  assert.equal(document.activeElement, childButton);
+  assert.equal(document.activeElement, parentButton);
 
   containment.dispose();
 });

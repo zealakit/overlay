@@ -1,3 +1,5 @@
+import { createFocusScope } from "@zealakit/ui-engine";
+import type { FocusScopeOptions } from "@zealakit/ui-engine";
 import type { Cleanup } from "../types/lifecycle.js";
 import { isEscapeKey } from "../events/keyboard.js";
 import { listen } from "../lifecycle/events.js";
@@ -185,21 +187,21 @@ function resolveTarget(
  * nested child layer needs its own containment.
  */
 export function createFocusContainment(options: FocusContainmentOptions): FocusContainment {
+  const scope = createFocusScope({
+    // Overlay works in `Element`; the engine's sources are `HTMLElement`.
+    container: options.container as FocusScopeOptions["container"],
+    trap: true,
+    initialFocus: "none",
+    returnFocus: false,
+  });
+
   let enabled = false;
   let disposed = false;
   let captured: Element | null = null;
-  let redirecting = false;
-  let cleanups: Cleanup[] = [];
+  let removeEscape: Cleanup | null = null;
 
   const resolveContainer = (): Element | null =>
     typeof options.container === "function" ? options.container() : options.container;
-
-  const detach = (): void => {
-    for (const cleanup of cleanups) {
-      cleanup();
-    }
-    cleanups = [];
-  };
 
   const restore = (): boolean => {
     if (!options.restoreFocus || !captured) {
@@ -208,85 +210,6 @@ export function createFocusContainment(options: FocusContainmentOptions): FocusC
     const target = captured;
     captured = null;
     return restoreFocus(target);
-  };
-
-  const handleKeyDown = (event: KeyboardEvent): void => {
-    if (!enabled || disposed || event.defaultPrevented) {
-      return;
-    }
-
-    const container = resolveContainer();
-    if (!container?.isConnected) {
-      return;
-    }
-    if (options.shouldContain && !options.shouldContain(event)) {
-      return;
-    }
-
-    if (isEscapeKey(event)) {
-      options.onEscape?.(event);
-      return;
-    }
-
-    if (event.key !== "Tab" || event.altKey || event.ctrlKey || event.metaKey) {
-      return;
-    }
-
-    const focusables = getFocusableElements(container);
-    const active = getActiveElement(container.ownerDocument);
-    const first = focusables[0] ?? null;
-    const last = focusables[focusables.length - 1] ?? null;
-
-    if (!first || !last) {
-      event.preventDefault();
-      focusElement(container);
-      return;
-    }
-
-    const index = active ? focusables.indexOf(active as HTMLElement) : -1;
-    if (index === -1) {
-      event.preventDefault();
-      focusElement(event.shiftKey ? last : first);
-      return;
-    }
-
-    if (event.shiftKey && index === 0) {
-      event.preventDefault();
-      focusElement(last);
-    } else if (!event.shiftKey && index === focusables.length - 1) {
-      event.preventDefault();
-      focusElement(first);
-    }
-  };
-
-  const handleFocusIn = (event: FocusEvent): void => {
-    if (!enabled || disposed || redirecting) {
-      return;
-    }
-
-    const container = resolveContainer();
-    if (!container?.isConnected) {
-      return;
-    }
-    if (options.shouldContain && !options.shouldContain(event)) {
-      return;
-    }
-
-    const path = event.composedPath();
-    if (path.includes(container)) {
-      return;
-    }
-
-    const target = event.target as Node | null;
-    if (target && typeof target.nodeType === "number" && container.contains(target)) {
-      return;
-    }
-
-    redirecting = true;
-    if (!focusFirst(container)) {
-      focusElement(container);
-    }
-    redirecting = false;
   };
 
   const focusInitial = (container: Element): void => {
@@ -305,24 +228,21 @@ export function createFocusContainment(options: FocusContainmentOptions): FocusC
     focusElement(resolveTarget(target));
   };
 
-  const attach = (capture: boolean, initial: boolean): boolean => {
-    const container = resolveContainer();
-    if (!container?.isConnected) {
-      return false;
+  const attachEscape = (documentRef: Document): void => {
+    if (options.onEscape === undefined || removeEscape !== null) {
+      return;
     }
+    removeEscape = listen<KeyboardEvent>(documentRef, "keydown", (event) => {
+      if (!enabled || disposed || event.defaultPrevented || !isEscapeKey(event)) {
+        return;
+      }
+      options.onEscape?.(event);
+    });
+  };
 
-    const documentRef = container.ownerDocument;
-    if (capture) {
-      captured = options.restoreFocus ? getActiveElement(documentRef) : null;
-    }
-
-    cleanups.push(listen<KeyboardEvent>(documentRef, "keydown", handleKeyDown));
-    cleanups.push(listen<FocusEvent>(documentRef, "focusin", handleFocusIn, true));
-
-    if (initial) {
-      focusInitial(container);
-    }
-    return true;
+  const detachEscape = (): void => {
+    removeEscape?.();
+    removeEscape = null;
   };
 
   const setEnabled = (next: boolean): void => {
@@ -330,15 +250,23 @@ export function createFocusContainment(options: FocusContainmentOptions): FocusC
       return;
     }
 
-    enabled = next;
     if (next) {
-      if (!attach(true, true)) {
-        enabled = false;
+      const container = resolveContainer();
+      if (!container?.isConnected) {
+        return;
       }
+      captured = options.restoreFocus ? getActiveElement(container.ownerDocument) : null;
+      enabled = true;
+      scope.activate();
+      attachEscape(container.ownerDocument);
+      focusInitial(container);
       return;
     }
 
-    detach();
+    enabled = false;
+    detachEscape();
+    // The wrapper owns capture/restore, so the engine must not move focus.
+    scope.deactivate({ returnFocus: false });
     restore();
   };
 
@@ -347,16 +275,21 @@ export function createFocusContainment(options: FocusContainmentOptions): FocusC
       return;
     }
     enabled = false;
-    detach();
+    detachEscape();
+    scope.deactivate({ returnFocus: false });
   };
 
   const resume = (): void => {
     if (disposed || enabled) {
       return;
     }
-    if (attach(false, false)) {
-      enabled = true;
+    const container = resolveContainer();
+    if (!container?.isConnected) {
+      return;
     }
+    enabled = true;
+    scope.activate();
+    attachEscape(container.ownerDocument);
   };
 
   const controller: FocusContainment = {
@@ -385,7 +318,7 @@ export function createFocusContainment(options: FocusContainmentOptions): FocusC
         restore();
       }
       disposed = true;
-      detach();
+      detachEscape();
     },
   };
 
