@@ -32,6 +32,7 @@ Overlay 仅处理定位、分层、关闭、焦点和无障碍属性，不提供
 ## Installation
 
 ```bash
+npm i @zealakit/ui-engine
 npm i @zealakit/overlay-vanilla
 npm i @zealakit/overlay-react
 npm i @zealakit/overlay-vue
@@ -39,6 +40,10 @@ npm i @zealakit/overlay-svelte
 
 # or yarn, pnpm, ...
 ```
+
+每个 adapter 都把 `@zealakit/ui-engine` 作为 **peer** 依赖：每个 app 只安装一次，所有 Zealakit
+包共享同一个 layer stack、focus stack 和 live region。overlay 本身没有运行时依赖，也不会打包
+engine。
 
 ## Examples
 

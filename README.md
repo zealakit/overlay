@@ -32,6 +32,7 @@ Install one adapter for your framework. Your app already provides the framework 
 ## Installation
 
 ```bash
+npm i @zealakit/ui-engine
 npm i @zealakit/overlay-vanilla
 npm i @zealakit/overlay-react
 npm i @zealakit/overlay-vue
@@ -39,6 +40,10 @@ npm i @zealakit/overlay-svelte
 
 # or yarn, pnpm, ...
 ```
+
+Every adapter requires `@zealakit/ui-engine` as a **peer**: install it once per app so every
+Zealakit package shares one layer stack, one focus stack, and one live region. Overlay itself has
+zero runtime dependencies and never bundles the engine.
 
 ## Examples
 

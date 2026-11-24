@@ -257,6 +257,7 @@
     "**/*.tsbuildinfo",
     ".changeset/**",
     "packages/react/etc/**",
-    "benchmark-results/**"
+    "benchmark-results/**",
+    "**/e2e/fixtures/bundle.js"
   ]
 }

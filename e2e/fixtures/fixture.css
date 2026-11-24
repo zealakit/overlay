@@ -1,0 +1,11 @@
+body {
+  margin: 0;
+  padding: 24px;
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+}
+button {
+  display: inline-block;
+  margin: 4px;
+}

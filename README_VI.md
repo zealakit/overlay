@@ -32,6 +32,7 @@ Chỉ cần cài một adapter cho framework của bạn. Ứng dụng đã có 
 ## Installation
 
 ```bash
+npm i @zealakit/ui-engine
 npm i @zealakit/overlay-vanilla
 npm i @zealakit/overlay-react
 npm i @zealakit/overlay-vue
@@ -39,6 +40,10 @@ npm i @zealakit/overlay-svelte
 
 # or yarn, pnpm, ...
 ```
+
+Mọi adapter cần `@zealakit/ui-engine` như một **peer**: cài một lần cho toàn app để mọi gói
+Zealakit dùng chung một layer stack, một focus stack và một live region. Bản thân overlay không có
+runtime dependency và không bundle engine.
 
 ## Examples
 

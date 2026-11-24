@@ -62,10 +62,14 @@
     "check:engine": "node scripts/check-engine-not-bundled.mjs",
     "check:local-engine": "node scripts/check-no-local-engine.mjs",
     "check:engine-usage": "node scripts/check-engine-usage.mjs",
-    "check:dom-private": "node scripts/check-dom-private.mjs"
+    "check:dom-private": "node scripts/check-dom-private.mjs",
+    "build:e2e": "node scripts/build-e2e.mjs",
+    "e2e": "pnpm build:e2e && playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@types/node": "^24.19.0",
+    "esbuild": "^0.28.2",
     "oxfmt": "0.79.0",
     "oxlint": "1.94.0",
     "typescript": "^6.0.3"

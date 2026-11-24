@@ -1,0 +1,45 @@
+# Changelog
+
+Overlay versions are chosen by the maintainer at release time (D18). This file records what
+changed while the branch runs on the local `@zealakit/ui-engine` `1.0.0-beta.1`; no version is set
+and nothing here is published by an agent (D23).
+
+## Unreleased (engine)
+
+### Breaking
+
+- **`@zealakit/ui-engine` is a new required peer.** Install it once per app next to any overlay
+  adapter: `npm i @zealakit/ui-engine @zealakit/overlay-react`. Overlay still has zero runtime
+  dependencies and the engine is never bundled into an adapter.
+
+### Changed
+
+- Generated ids are engine ids: `zealakit-overlay-N` instead of `overlay-N`. Every `aria-controls` /
+  `aria-labelledby` relation still points at the right element; only the visible string changed.
+- Scroll lock now targets `documentElement` instead of `body` (§6 of the engine spec).
+- An outside press walks the layer chain, so pressing empty page closes a nested chain top-first
+  rather than only the topmost layer; a press inside a layer stops the walk.
+- Releasing a parent layer notifies descendants with `parent-dismissed`; a child that ignores it is
+  re-parented instead of silently removed (engine D4).
+- Tooltips are non-modal engine layers: Escape and outside-press dismissal come from the shared
+  listeners, and an input inside a tooltip that calls `preventDefault()` on Escape keeps it open
+  (engine E3). The React adapter no longer adds capture-phase document listeners.
+- Escape follows the engine rules: `dismissOnEscape: false` swallows the key (E1). A "pass Escape
+  down to the layer below" option (`escapeKey: "ignore"`) is **not exposed yet**; it is a recorded
+  follow-up for when a consumer needs it.
+- Context menus open on touch long press and with `Shift+F10` / the ContextMenu key through the
+  engine's `onContextMenu`; the follow-up synthetic `contextmenu` is suppressed once.
+- Menu typeahead is the engine's: 500 ms buffer, accent folding (Vietnamese `đ`), repeated-character
+  cycling, and "start after the active item".
+- `Placement` and `Side` are the engine's types. Overlay keeps the legacy `-center` spellings as
+  deprecated aliases until its next major; new code should import `Placement` from
+  `@zealakit/ui-engine/position`.
+
+### Removed
+
+- `createLayerManager`, `createTypeaheadBuffer`, `focusMenuTypeahead` and the `TypeaheadBuffer` type
+  are gone from `@zealakit/overlay-core`. Use the engine (`createLayer`, `createTypeahead`) or the
+  remaining menu helpers (`getMenuItems`, `moveMenuFocus`, `focusMenuItem`).
+- The page-global `overlay-id` and `shared-layer-stack` keys. The only page-global state left is
+  overlay's ref-counted modal background (X6), which moves into the engine when a second package
+  needs a modal.

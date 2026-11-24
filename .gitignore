@@ -30,3 +30,6 @@ monitor/reports/*
 !monitor/reports/.gitkeep
 
 artifacts/
+
+# e2e bundle (built by scripts/build-e2e.mjs)
+e2e/fixtures/bundle.js
