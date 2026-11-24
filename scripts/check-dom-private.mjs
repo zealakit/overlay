@@ -53,7 +53,9 @@ for (const name of PACKAGES) {
     );
     for (const entry of entries) {
       const source = readFileSync(path.join(srcDir, entry), "utf8");
-      if (/from\s+["'][^"']*overlay-core\/dom/.test(source)) {
+      // Internal imports of the private entry are the documented pattern; only a
+      // public re-export would freeze it into an adapter's API.
+      if (/export\s+(?:\*|\{[^}]*\})\s+from\s+["'][^"']*core\/dom/.test(source)) {
         fail("NQ6", `${name}/src/${entry}: re-exports a core private dom subpath`);
       }
     }
