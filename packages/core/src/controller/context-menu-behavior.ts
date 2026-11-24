@@ -1,12 +1,14 @@
+import { createTypeahead } from "@zealakit/ui-engine/keyboard";
+import { onContextMenu as onContextMenuRequest } from "@zealakit/ui-engine/pointer";
 import {
-  createTypeaheadBuffer,
   focusFirstMenuItem,
   focusLastMenuItem,
-  focusMenuTypeahead,
+  focusMenuItem,
   getMenuItems,
   moveMenuFocus,
 } from "../menu/navigation.js";
 import { getActiveElement } from "../focus/focus.js";
+import type { Cleanup } from "../types/lifecycle.js";
 import type { ControllerHost } from "./host.js";
 
 export type ContextMenuPoint = { x: number; y: number };
@@ -22,45 +24,46 @@ export type ContextMenuBehavior = {
 
 /** Pointer/keyboard invocation, item navigation, and selection for menus. */
 export function createContextMenuBehavior(host: ControllerHost): ContextMenuBehavior {
-  const typeahead = createTypeaheadBuffer();
-  let keyboardInvokedAt = 0;
+  let detachContextMenu: Cleanup | null = null;
+  let disabledGuard: ((event: Event) => void) | null = null;
 
   const isMenu = (): boolean => host.getOptions().kind === "context-menu";
+
+  const typeahead = createTypeahead({
+    items: () => getMenuItems(host.getOptions().content),
+    getActiveIndex: () => {
+      const items = getMenuItems(host.getOptions().content);
+      const active = getActiveElement(host.doc);
+      return active === null ? -1 : items.indexOf(active as HTMLElement);
+    },
+    onMatch: (item) => {
+      focusMenuItem(item);
+    },
+  });
 
   const behavior: ContextMenuBehavior = {
     point: null,
     attach() {},
     detach() {},
     reset() {
-      typeahead.clear();
+      typeahead.reset();
     },
   };
 
-  const onContextMenu = (event: MouseEvent): void => {
+  // The engine normalizes mouse, keyboard (Shift+F10 / ContextMenu) and touch
+  // long press, including Android's duplicate `contextmenu` suppression (E5-style).
+  const handleContextMenu = (request: {
+    clientX: number;
+    clientY: number;
+    pointerType: string;
+    originalEvent: Event;
+  }): void => {
     if (host.isDisabled() || !isMenu()) {
       return;
     }
-    if (event.button === 0 && keyboardInvokedAt > 0 && Date.now() - keyboardInvokedAt < 500) {
-      keyboardInvokedAt = 0;
-      event.preventDefault();
-      return;
-    }
-    event.preventDefault();
-    behavior.point = { x: event.clientX, y: event.clientY };
-    host.requestOpen("trigger");
-  };
-
-  const onTriggerKeyDown = (event: KeyboardEvent): void => {
-    if (
-      !isMenu() ||
-      host.isDisabled() ||
-      (event.key !== "ContextMenu" && !(event.shiftKey && event.key === "F10"))
-    ) {
-      return;
-    }
-    event.preventDefault();
-    keyboardInvokedAt = Date.now();
-    behavior.point = null;
+    request.originalEvent.preventDefault();
+    behavior.point =
+      request.pointerType === "keyboard" ? null : { x: request.clientX, y: request.clientY };
     host.requestOpen("trigger");
   };
 
@@ -75,6 +78,9 @@ export function createContextMenuBehavior(host: ControllerHost): ContextMenuBeha
     }
     const active = getActiveElement(host.doc);
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      // Kept local instead of createRovingFocus: a menu must not enter a
+      // submenu with a vertical arrow, and this walker also owns the trigger's
+      // submenu hand-off (01-1 Step 6 decision, recorded in the commit body).
       event.preventDefault();
       moveMenuFocus(content, event.key === "ArrowDown" ? 1 : -1);
       return;
@@ -97,8 +103,11 @@ export function createContextMenuBehavior(host: ControllerHost): ContextMenuBeha
       return;
     }
     if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
-      event.preventDefault();
-      focusMenuTypeahead(content, typeahead.push(event.key), active);
+      // Engine typeahead: 500 ms buffer, accent folding (Vietnamese `đ`),
+      // repeated-character cycling, and "start after the active item".
+      if (typeahead.handleKeyDown(event)) {
+        event.preventDefault();
+      }
     }
   };
 
@@ -129,8 +138,15 @@ export function createContextMenuBehavior(host: ControllerHost): ContextMenuBeha
   behavior.attach = () => {
     const { trigger, content } = host.getOptions();
     bound = { trigger, content };
-    trigger.addEventListener("contextmenu", onContextMenu);
-    trigger.addEventListener("keydown", onTriggerKeyDown);
+    // A disabled trigger keeps the browser's own context menu: the engine
+    // helper always suppresses it, so stop the event before the helper sees it.
+    disabledGuard = (event: Event): void => {
+      if (host.isDisabled()) {
+        event.stopImmediatePropagation();
+      }
+    };
+    trigger.addEventListener("contextmenu", disabledGuard);
+    detachContextMenu = onContextMenuRequest(trigger, handleContextMenu);
     content.addEventListener("keydown", onMenuKeyDown);
     content.addEventListener("click", onMenuClick);
   };
@@ -140,8 +156,12 @@ export function createContextMenuBehavior(host: ControllerHost): ContextMenuBeha
     }
     const { trigger, content } = bound;
     bound = null;
-    trigger.removeEventListener("contextmenu", onContextMenu);
-    trigger.removeEventListener("keydown", onTriggerKeyDown);
+    if (disabledGuard !== null) {
+      trigger.removeEventListener("contextmenu", disabledGuard);
+      disabledGuard = null;
+    }
+    detachContextMenu?.();
+    detachContextMenu = null;
     content.removeEventListener("keydown", onMenuKeyDown);
     content.removeEventListener("click", onMenuClick);
   };

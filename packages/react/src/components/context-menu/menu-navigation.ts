@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { createTypeahead } from "@zealakit/ui-engine/keyboard";
 import {
-  createTypeaheadBuffer,
   focusFirstMenuItem,
   focusLastMenuItem,
-  focusMenuTypeahead,
+  focusMenuItem,
   getActiveElement,
+  getMenuItems,
   moveMenuFocus,
 } from "@zealakit/overlay-core";
 
@@ -23,9 +24,25 @@ export function useMenuNavigation(
   container: HTMLElement | null,
   enabled: boolean,
 ): (event: ReactKeyboardEvent<HTMLElement>) => void {
-  const typeahead = useMemo(() => createTypeaheadBuffer(), []);
+  const typeahead = useMemo(
+    () =>
+      createTypeahead({
+        items: () => (container === null ? [] : getMenuItems(container)),
+        getActiveIndex: () => {
+          if (container === null) {
+            return -1;
+          }
+          const active = getActiveElement(container.ownerDocument);
+          return active === null ? -1 : getMenuItems(container).indexOf(active as HTMLElement);
+        },
+        onMatch: (item) => {
+          focusMenuItem(item);
+        },
+      }),
+    [container],
+  );
 
-  useEffect(() => typeahead.clear, [typeahead]);
+  useEffect(() => () => typeahead.destroy(), [typeahead]);
 
   return useCallback(
     (event: ReactKeyboardEvent<HTMLElement>) => {
@@ -51,12 +68,11 @@ export function useMenuNavigation(
         return;
       }
       if (event.key.length === 1 && event.key !== " ") {
-        event.preventDefault();
-        focusMenuTypeahead(
-          container,
-          typeahead.push(event.key),
-          getActiveElement(container.ownerDocument),
-        );
+        // Engine typeahead: accent folding, repeated-character cycling, and the
+        // "start after the active item" rule are shared with every package.
+        if (typeahead.handleKeyDown(event.nativeEvent)) {
+          event.preventDefault();
+        }
       }
     },
     [container, enabled, typeahead],

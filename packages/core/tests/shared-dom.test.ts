@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { createTypeahead } from "@zealakit/ui-engine/keyboard";
 import {
   acquireModalBackground,
-  createTypeaheadBuffer,
-  focusMenuTypeahead,
+  focusMenuItem,
   getMenuItems,
   isSamePositionerResult,
   moveMenuFocus,
@@ -50,22 +50,33 @@ test("moveMenuFocus wraps and typeahead cycles through matches", () => {
   moveMenuFocus(root, 1);
   assert.equal(document.activeElement?.id, "a");
 
-  focusMenuTypeahead(root, "a", document.activeElement);
-  assert.equal(document.activeElement?.id, "c");
-  focusMenuTypeahead(root, "b", document.activeElement);
-  assert.equal(document.activeElement?.id, "b");
-  root.parentElement?.remove();
-});
+  // Typeahead is the engine's now; the assertion is that the menu still cycles
+  // through matches from the active item, which is what the old buffer did.
+  const typeahead = createTypeahead({
+    items: () => getMenuItems(root),
+    getActiveIndex: () => {
+      const items = getMenuItems(root);
+      return items.indexOf(document.activeElement as HTMLElement);
+    },
+    onMatch: (item) => {
+      focusMenuItem(item);
+    },
+  });
 
-test("typeahead buffer accumulates and clears", async () => {
-  const buffer = createTypeaheadBuffer(10);
-  assert.equal(buffer.push("a"), "a");
-  assert.equal(buffer.push("b"), "ab");
-  await new Promise((resolve) => setTimeout(resolve, 30));
-  assert.equal(buffer.push("c"), "c");
-  buffer.clear();
-  assert.equal(buffer.push("d"), "d");
-  buffer.clear();
+  const press = (key: string): void => {
+    typeahead.handleKeyDown(
+      new window.KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+    );
+  };
+
+  press("a");
+  assert.equal(document.activeElement?.id, "c", "next item starting with a, after the active one");
+  typeahead.reset(); // a new query, not a continuation of "a"
+  press("b");
+  assert.equal(document.activeElement?.id, "b");
+
+  typeahead.destroy();
+  root.parentElement?.remove();
 });
 
 test("portal helpers move an element and restore its position", () => {
