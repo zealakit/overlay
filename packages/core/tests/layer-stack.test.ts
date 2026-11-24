@@ -261,3 +261,18 @@ test("secondary, composed, and prevented events do not dismiss", () => {
 
   stack.dispose();
 });
+
+test("[§4.1] unknown parents and duplicate ids are rejected", () => {
+  const stack = createLayerStack({ document });
+
+  assert.throws(() => {
+    const foreign = createLayerStack({ document }).register({ id: "foreign" });
+    stack.register({ id: "child", parent: foreign });
+  }, /Unknown parent layer/);
+
+  const first = stack.register({ id: "same" });
+  assert.throws(() => stack.register({ id: "same" }), /Duplicate layer id/);
+
+  first.dispose();
+  stack.dispose();
+});
