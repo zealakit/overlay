@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { isEscapeKey } from "@zealakit/overlay-core";
+import { acquireSharedLayerStack } from "@zealakit/overlay-core";
 import { Popover } from "../popover/popover.js";
 import {
   TooltipContext,
@@ -297,33 +297,23 @@ export function Tooltip({
       return;
     }
 
-    const handleKeyDown = (event: KeyboardEvent): void => {
-      if (event.defaultPrevented || !isEscapeKey(event)) {
-        return;
-      }
-      event.preventDefault();
-      closeNow("escape");
-    };
-
-    const handlePointerDown = (event: PointerEvent): void => {
-      if (event.defaultPrevented) {
-        return;
-      }
-      const target = event.target as Node | null;
-      if (!target) {
-        return;
-      }
-      if (triggerElement?.contains(target) || contentElement?.contains(target)) {
-        return;
-      }
-      closeNow("outside-press");
-    };
-
-    documentRef.addEventListener("keydown", handleKeyDown, true);
-    documentRef.addEventListener("pointerdown", handlePointerDown, true);
+    // The engine owns Escape and outside-press dismissal (NP2, NS7): the
+    // tooltip is a non-modal layer, so the shared listeners decide and call
+    // back with the reason. An input that preventDefaults Escape keeps it open
+    // because the engine skips defaultPrevented keys (E3).
+    const lease = acquireSharedLayerStack(documentRef);
+    const layer = lease.stack.register({
+      element: contentElement,
+      reference: triggerElement,
+      dismissOnEscape: true,
+      dismissOnOutsidePress: true,
+      onDismiss: (reason) => {
+        closeNow(reason === "escape-key" ? "escape" : "outside-press");
+      },
+    });
     return () => {
-      documentRef.removeEventListener("keydown", handleKeyDown, true);
-      documentRef.removeEventListener("pointerdown", handlePointerDown, true);
+      layer.dispose();
+      lease.release();
     };
   }, [closeNow, contentElement, effectiveOpen, triggerElement]);
 

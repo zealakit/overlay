@@ -131,6 +131,65 @@ test("Escape closes the tooltip and does not move focus", async () => {
   assert.equal(document.activeElement, trigger);
 });
 
+test("[E3] an input inside the tooltip that prevents Escape keeps it open", async () => {
+  render(
+    h(
+      Tooltip,
+      { defaultOpen: true },
+      h(TooltipTrigger, null, "Edit"),
+      h(TooltipContent, null, h("input", { id: "tooltip-input", type: "text" })),
+    ),
+  );
+  await waitFor(() => assert.ok(getTooltip()));
+
+  const input = document.getElementById("tooltip-input") as HTMLInputElement;
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+    }
+  });
+  input.focus();
+
+  await act(async () => {
+    input.dispatchEvent(
+      new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }),
+    );
+    await Promise.resolve();
+  });
+
+  assert.ok(getTooltip(), "the engine skips a defaultPrevented Escape (E3)");
+});
+
+test("[NP2] an open tooltip adds no document pointerdown listener", async () => {
+  render(
+    h(
+      Tooltip,
+      { defaultOpen: true },
+      h(TooltipTrigger, null, "Layers"),
+      h(TooltipContent, null, "Layered"),
+    ),
+  );
+  await waitFor(() => assert.ok(getTooltip()));
+
+  // The engine owns one capture listener for the page; the tooltip itself must
+  // not add another (NP2, NS7).
+  const added: string[] = [];
+  const original = document.addEventListener.bind(document);
+  document.addEventListener = ((type: string, ...rest: unknown[]) => {
+    added.push(type);
+    return (original as unknown as (...args: unknown[]) => void)(type, ...rest);
+  }) as typeof document.addEventListener;
+  try {
+    await act(async () => {
+      dispatchPointer(document.body);
+      await Promise.resolve();
+    });
+  } finally {
+    document.addEventListener = original as typeof document.addEventListener;
+  }
+  assert.deepEqual(added, []);
+});
+
 test("content does not become a focus destination", async () => {
   render(
     h(
