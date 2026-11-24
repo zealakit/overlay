@@ -27,7 +27,7 @@ import { getMenuItems } from "../menu/navigation.js";
 import { acquireModalBackground } from "../modal/background.js";
 import { moveToPortal, restorePortal, type PortalState } from "../portal/portal.js";
 import type { Cleanup } from "../types/lifecycle.js";
-import { getGlobalState } from "../utils/global-state.js";
+import { createId } from "@zealakit/ui-engine";
 import { createOverlayAnimator } from "./animator.js";
 import { createContextMenuBehavior } from "./context-menu-behavior.js";
 import type { ControllerHost } from "./host.js";
@@ -49,8 +49,6 @@ export type {
   OverlayControllerState,
   OverlayFocusTarget,
 } from "./types.js";
-
-const idCounter = getGlobalState("overlay-id", () => ({ value: 0 }));
 
 function focusTarget(content: HTMLElement, target: OverlayFocusTarget | boolean): void {
   if (target === null || target === false) {
@@ -85,7 +83,8 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
   let controlledOpen = initial.open ?? internalOpen;
   let isControlled = initial.open !== undefined;
   let disabled = initial.disabled ?? false;
-  const contentId = initial.content.id || `overlay-${++idCounter.value}-content`;
+  // X11: ids come from the engine so two bundled copies never collide.
+  const contentId = initial.content.id || `${createId("overlay")}-content`;
   const doc = initial.content.ownerDocument;
   initial.content.id = contentId;
   if (initial.dir === "rtl") {

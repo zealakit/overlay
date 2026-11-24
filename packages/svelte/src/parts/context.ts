@@ -1,4 +1,5 @@
 import { getContext, setContext } from "svelte";
+import { createId } from "@zealakit/ui-engine";
 import type { OverlayChangeReason, OverlayControllerKind } from "@zealakit/overlay-core";
 
 /** State shared by every part of one overlay root. */
@@ -34,10 +35,8 @@ export function getOverlayContext(part: string): OverlayPartsContext {
   return context;
 }
 
-let counter = 0;
-
 /** Client-only id; parts assign it after mount so SSR output stays stable. */
 export function nextId(prefix: string): string {
-  counter += 1;
-  return `${prefix}-${counter}`;
+  // X11: one page-wide counter from the engine, shared with every other package.
+  return createId(prefix);
 }

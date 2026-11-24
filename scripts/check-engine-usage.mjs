@@ -56,11 +56,6 @@ const ALLOW_LIST = [
       "05-findings: `onEscape` on a focus scope has no engine API and no controller passes it",
   },
   {
-    file: "packages/core/src/controller/overlay-controller.ts",
-    rule: "get-global-state",
-    reason: "01-1 Step 2 removes the id counter; entry removed in the same commit",
-  },
-  {
     file: "packages/core/src/layer/create-layer-stack.ts",
     rule: "get-global-state",
     reason: "01-1 Step 3 replaces the shared registry with a module-local WeakMap (X7)",

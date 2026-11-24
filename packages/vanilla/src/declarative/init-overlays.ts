@@ -7,6 +7,7 @@ import {
   createOverlayController,
   isBrowser,
 } from "@zealakit/overlay-core";
+import { createId } from "@zealakit/ui-engine";
 
 export type OverlayInstances = {
   /** Number of overlays created by this call. */
@@ -70,12 +71,10 @@ function initialFocus(value: string | undefined): "container" | "first" | null |
   return value === "container" || value === "first" ? value : undefined;
 }
 
-let counter = 0;
-
 function ensureId(element: Element, prefix: string): string {
   if (!element.id) {
-    counter += 1;
-    element.id = `${prefix}-${counter}`;
+    // X11: engine ids, so a stampede of overlay copies cannot collide.
+    element.id = createId(prefix);
   }
   return element.id;
 }
