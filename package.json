@@ -40,7 +40,7 @@
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "check": "pnpm build && pnpm typecheck && pnpm test && pnpm lint && pnpm format:check && pnpm check:engine",
+    "check": "pnpm build && pnpm typecheck && pnpm test && pnpm lint && pnpm format:check && pnpm check:engine-usage && pnpm check:engine && pnpm check:dom-private",
     "clean": "pnpm -r exec rm -rf dist .next .astro && rm -rf artifacts",
     "dev:vanilla": "pnpm --filter @zealakit/overlay-vanilla-example run dev",
     "dev:react": "pnpm --filter @zealakit/overlay-react-example run dev",
@@ -60,7 +60,9 @@
     "npm:publish:svelte": "pnpm check:local-engine && node --strip-types scripts/npm-publish.ts svelte",
     "npm:publish:all": "pnpm check:local-engine && node --strip-types scripts/npm-publish.ts all",
     "check:engine": "node scripts/check-engine-not-bundled.mjs",
-    "check:local-engine": "node scripts/check-no-local-engine.mjs"
+    "check:local-engine": "node scripts/check-no-local-engine.mjs",
+    "check:engine-usage": "node scripts/check-engine-usage.mjs",
+    "check:dom-private": "node scripts/check-dom-private.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.19.0",

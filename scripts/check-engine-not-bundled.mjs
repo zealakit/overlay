@@ -13,6 +13,8 @@ import { fileURLToPath } from "node:url";
 const rootDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PACKAGES = ["core", "vanilla", "react", "vue", "svelte"];
 const MARKERS = ["@zealakit/ui-engine/v1/", "@zealakit/ui-engine/state-meta"];
+const ENGINE_IMPORT =
+  /from\s*["']@zealakit\/ui-engine(?:\/(?:pointer|keyboard|position|internal))?["']/;
 
 const failures = [];
 
@@ -30,6 +32,7 @@ for (const name of PACKAGES) {
     process.exit(1);
   }
 
+  let externalImportFound = false;
   for (const file of walk(dist)) {
     if (!file.endsWith(".js") && !file.endsWith(".d.ts")) {
       continue;
@@ -40,6 +43,21 @@ for (const name of PACKAGES) {
         failures.push(`${path.relative(rootDir, file)}: contains "${marker}"`);
       }
     }
+    // 00-2 G2: when a package uses the engine, the built output must keep it as
+    // a bare external import, never inline it.
+    if (file.endsWith(".js") && ENGINE_IMPORT.test(source)) {
+      externalImportFound = true;
+    }
+  }
+  const sourceUsesEngine = walk(path.join(rootDir, "packages", name, "src")).some(
+    (file) =>
+      /\.(ts|tsx|js|svelte|vue)$/.test(file) &&
+      readFileSync(file, "utf8").includes("@zealakit/ui-engine"),
+  );
+  if (sourceUsesEngine && !externalImportFound) {
+    failures.push(
+      `packages/${name}/dist: imports the engine in src but the build has no bare "@zealakit/ui-engine" import (it was bundled)`,
+    );
   }
 }
 
