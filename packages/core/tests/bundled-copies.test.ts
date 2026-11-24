@@ -3,6 +3,7 @@ import { cpSync, mkdtempSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { getTopLayer, subscribeLayers } from "@zealakit/ui-engine";
 import * as primary from "../dist/index.js";
 
 /**
@@ -24,12 +25,27 @@ test("the second copy is a separate module instance", () => {
   assert.notEqual(primary.lockBodyScroll, secondary.lockBodyScroll);
 });
 
-test("copies share one layer stack per document", () => {
+test("copies share ordering and dismissal through the engine", () => {
   const first = primary.acquireSharedLayerStack(document);
   const second = secondary.acquireSharedLayerStack(document);
+  const snapshots: string[][] = [];
+  const stop = subscribeLayers((layers) => snapshots.push(layers.map((layer) => layer.id)));
   try {
-    assert.equal(first.stack, second.stack);
+    // X7: each bundled copy owns its wrapper object (module-local registry), so
+    // identity is no longer shared. Ordering and dismissal still are, because
+    // both wrappers register into the engine's one page-wide stack.
+    assert.notEqual(first.stack, second.stack);
+
+    const lower = first.stack.register();
+    const upper = second.stack.register();
+    const latest = snapshots.at(-1) ?? [];
+    assert.equal(latest.length, 2, "both copies' layers live in one engine stack");
+    assert.equal(latest.at(-1), getTopLayer()?.id, "the last registration is topmost");
+
+    lower.dispose();
+    upper.dispose();
   } finally {
+    stop();
     first.release();
     second.release();
   }

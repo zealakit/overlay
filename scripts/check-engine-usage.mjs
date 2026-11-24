@@ -55,11 +55,6 @@ const ALLOW_LIST = [
     reason:
       "05-findings: `onEscape` on a focus scope has no engine API and no controller passes it",
   },
-  {
-    file: "packages/core/src/layer/create-layer-stack.ts",
-    rule: "get-global-state",
-    reason: "01-1 Step 3 replaces the shared registry with a module-local WeakMap (X7)",
-  },
 ];
 
 const failures = [];

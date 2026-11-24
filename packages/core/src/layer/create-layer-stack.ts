@@ -15,7 +15,6 @@ import type {
   LayerStackRegistration,
   LayerStackRegistry,
 } from "../types/layer.js";
-import { getGlobalState } from "../utils/global-state.js";
 import { resolveElement } from "../utils/element.js";
 
 type StackRecord = {
@@ -236,7 +235,10 @@ export function createLayerStackRegistry(): LayerStackRegistry {
   };
 }
 
-const sharedLayerStackRegistry = getGlobalState("shared-layer-stack", createLayerStackRegistry);
+// X7: a module-local registry. Two bundled Core copies therefore get two
+// wrapper objects, which is fine: ordering and dismissal live in the engine's
+// page-wide stack, so every wrapper still sees the same layers in the same order.
+const sharedLayerStackRegistry = createLayerStackRegistry();
 
 /**
  * Shared per-document layer stack used by all adapters by default.
