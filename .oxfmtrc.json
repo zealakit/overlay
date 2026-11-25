@@ -13,6 +13,7 @@
   "svelte": true,
   "sortPackageJson": false,
   "ignorePatterns": [
+    "**/test-results/**",
     "**/node_modules/**",
     "**/dist/**",
     "**/coverage/**",
