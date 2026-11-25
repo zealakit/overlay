@@ -68,9 +68,9 @@ for (const name of readdirSync(packagesDir)) {
 
 if (WRITE) {
   const previous = existsSync(baselinePath)
-    ? JSON.parse(readFileSync(baselinePath, "utf8"))
-    : { packages: {} };
-  const packages = { ...(previous.packages ?? {}), ...measured };
+    ? (JSON.parse(readFileSync(baselinePath, "utf8")).packages ?? {})
+    : {};
+  const packages = { ...previous, ...measured };
   writeFileSync(
     baselinePath,
     `${JSON.stringify({ note: "gzip bytes of each published entry (X31). Regenerate with --write.", packages }, null, 2)}\n`,

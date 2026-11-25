@@ -12,7 +12,15 @@ type DocumentState = {
   hidden: Map<HTMLElement, SavedAttributes>;
 };
 
-const states = getGlobalState("modal-background", () => new WeakMap<Document, DocumentState>());
+/**
+ * Created on first use, not at import: importing a package must not create
+ * page-global state (NQ11, the engine's own rule).
+ */
+let cachedStates: WeakMap<Document, DocumentState> | undefined;
+function states(): WeakMap<Document, DocumentState> {
+  cachedStates ??= getGlobalState("modal-background", () => new WeakMap<Document, DocumentState>());
+  return cachedStates;
+}
 
 function topLevelBodyChild(root: Element, body: HTMLElement): HTMLElement | null {
   let node: Element | null = root;
@@ -100,10 +108,10 @@ function apply(state: DocumentState, documentRef: Document): void {
  * each element's original `inert`/`aria-hidden` attributes.
  */
 export function acquireModalBackground(documentRef: Document, roots: readonly Element[]): Cleanup {
-  let state = states.get(documentRef);
+  let state = states().get(documentRef);
   if (!state) {
     state = { entries: [], hidden: new Map() };
-    states.set(documentRef, state);
+    states().set(documentRef, state);
   }
   const entry = [...roots];
   state.entries.push(entry);
@@ -115,7 +123,7 @@ export function acquireModalBackground(documentRef: Document, roots: readonly El
       return;
     }
     released = true;
-    const current = states.get(documentRef);
+    const current = states().get(documentRef);
     if (!current) {
       return;
     }
@@ -128,7 +136,7 @@ export function acquireModalBackground(documentRef: Document, roots: readonly El
         restore(element, saved);
       }
       current.hidden.clear();
-      states.delete(documentRef);
+      states().delete(documentRef);
       return;
     }
     apply(current, documentRef);

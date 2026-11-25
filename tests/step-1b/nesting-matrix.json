@@ -1,0 +1,29 @@
+{
+  "note": "NQ14 nesting rows. Each row names the composition and the Escape/focus rule it must hold.",
+  "rows": [
+    {
+      "composition": "Dialog > Popover",
+      "rule": "Tab stays in the popover, then the dialog",
+      "status": "todo",
+      "owner": "01-2"
+    },
+    {
+      "composition": "Dialog > Dialog",
+      "rule": "Escape closes only the inner dialog (E3)",
+      "status": "todo",
+      "owner": "01-2"
+    },
+    {
+      "composition": "Popover > Dialog",
+      "rule": "The dialog's Escape does not close the popover",
+      "status": "todo",
+      "owner": "01-2"
+    },
+    {
+      "composition": "Dialog > Toast region",
+      "rule": "The toast region is inert; announcements still read (X21/X22)",
+      "status": "covered",
+      "owner": "05-2"
+    }
+  ]
+}
