@@ -53,10 +53,18 @@ function resolveOptions(patch: Partial<PositionerOptions>): ResolvedOptions {
   };
 }
 
-/** Drop `undefined` entries so a partial update cannot reset unrelated options. */
-function definedOptions(patch: Partial<PositionerOptions>): Partial<PositionerOptions> {
-  const entries = Object.entries(patch).filter(([, value]) => value !== undefined);
-  return Object.fromEntries(entries) as Partial<PositionerOptions>;
+/** Merge a patch into resolved options, dropping undefined values (eOPT). */
+function mergeDefined(
+  base: ResolvedOptions,
+  patch: Partial<PositionerOptions>,
+): Partial<PositionerOptions> {
+  const merged: Record<string, unknown> = { ...base };
+  for (const [key, value] of Object.entries(patch)) {
+    if (value !== undefined) {
+      merged[key] = value;
+    }
+  }
+  return merged as Partial<PositionerOptions>;
 }
 
 function referenceRect(reference: ReferenceElement): Rect {
@@ -302,10 +310,7 @@ export function createPositioner(initial: CreatePositionerOptions = {}): Positio
       if (disposed) {
         return;
       }
-      options = resolveOptions({
-        ...options,
-        ...definedOptions(patch),
-      });
+      options = resolveOptions(mergeDefined(options, patch));
       refresh();
     },
     update,

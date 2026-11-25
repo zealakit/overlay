@@ -23,8 +23,8 @@ export function computePosition(
       width: floatingRect.width,
       height: floatingRect.height,
     },
-    placement: options.placement,
-    offset: options.offset,
-    alignOffset: options.alignOffset,
+    ...(options.placement === undefined ? {} : { placement: options.placement }),
+    ...(options.offset === undefined ? {} : { offset: options.offset }),
+    ...(options.alignOffset === undefined ? {} : { alignOffset: options.alignOffset }),
   });
 }

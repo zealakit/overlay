@@ -17,7 +17,7 @@ import {
   snapshotArrowStyles,
   type ArrowSnapshot,
 } from "../positioning/index.js";
-import type { Positioner, PositionerResult } from "../types/positioner.js";
+import type { Positioner, PositionerOptions, PositionerResult } from "../types/positioner.js";
 import { parsePlacement } from "../positioning/placement.js";
 import { lockBodyScroll } from "../scroll-lock/scroll-lock.js";
 import type { DismissReason, ReferenceElement } from "../types/index.js";
@@ -198,8 +198,8 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
           flip: initial.flip ?? true,
           shift: initial.shift ?? true,
           padding: initial.padding ?? 0,
-          boundary: initial.boundary,
-          strategy: initial.strategy,
+          ...(initial.boundary === undefined ? {} : { boundary: initial.boundary }),
+          ...(initial.strategy === undefined ? {} : { strategy: initial.strategy }),
           autoUpdate: initial.autoUpdate ?? true,
           arrow: arrowPositionerOption(),
         });
@@ -224,7 +224,7 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
         getArrowStyles({
           placement: result.placement,
           arrow: result.arrow,
-          size: options.arrow?.size,
+          ...(options.arrow?.size === undefined ? {} : { size: options.arrow.size }),
         }),
       );
     }
@@ -287,7 +287,7 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
     layerHandle = activeStack.register({
       element: options.content,
       reference: options.trigger,
-      boundaries: options.boundaries,
+      ...(options.boundaries === undefined ? {} : { boundaries: options.boundaries }),
       parent: options.parentLayer ?? null,
       dismissOnEscape: options.dismissOnEscape ?? true,
       dismissOnOutsidePress: options.dismissOnOutsidePress ?? true,
@@ -647,17 +647,28 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
       if (next.dir === "rtl" && options.content.isConnected) {
         options.content.dir = "rtl";
       }
-      positioner.setOptions({
+      // Only the keys that have a value are patched; `exactOptionalPropertyTypes`
+      // wants an absent key, not a key holding undefined.
+      const patch: Partial<PositionerOptions> = {
         placement: next.placement ?? options.placement ?? "bottom",
-        offset: next.offset ?? options.offset,
-        alignOffset: next.alignOffset ?? options.alignOffset,
-        flip: next.flip ?? options.flip,
-        shift: next.shift ?? options.shift,
-        padding: next.padding ?? options.padding,
-        boundary: next.boundary ?? options.boundary,
-        strategy: next.strategy ?? options.strategy,
-        autoUpdate: next.autoUpdate ?? options.autoUpdate,
-      });
+      };
+      const offset = next.offset ?? options.offset;
+      if (offset !== undefined) patch.offset = offset;
+      const alignOffset = next.alignOffset ?? options.alignOffset;
+      if (alignOffset !== undefined) patch.alignOffset = alignOffset;
+      const flip = next.flip ?? options.flip;
+      if (flip !== undefined) patch.flip = flip;
+      const shift = next.shift ?? options.shift;
+      if (shift !== undefined) patch.shift = shift;
+      const padding = next.padding ?? options.padding;
+      if (padding !== undefined) patch.padding = padding;
+      const boundary = next.boundary ?? options.boundary;
+      if (boundary !== undefined) patch.boundary = boundary;
+      const strategy = next.strategy ?? options.strategy;
+      if (strategy !== undefined) patch.strategy = strategy;
+      const autoUpdate = next.autoUpdate ?? options.autoUpdate;
+      if (autoUpdate !== undefined) patch.autoUpdate = autoUpdate;
+      positioner.setOptions(patch);
     }
     emitState();
   };

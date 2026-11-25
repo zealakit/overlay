@@ -72,7 +72,7 @@ export function createOverlayAnimator(
         runOverlayAnimation(content, {
           phase: "enter",
           config,
-          placement,
+          ...(placement === undefined ? {} : { placement }),
           reducedMotion,
         }),
       ];
@@ -113,7 +113,7 @@ export function createOverlayAnimator(
         runOverlayAnimation(content, {
           phase: "exit",
           config,
-          placement,
+          ...(placement === undefined ? {} : { placement }),
           reducedMotion,
         }),
       ];

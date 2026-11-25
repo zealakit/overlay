@@ -191,7 +191,7 @@ export function runOverlayAnimation(
     setOrigin(autoOrigin);
   } else if (config.type === "expand") {
     const plan = resolveExpandPlan({
-      placement,
+      ...(placement === undefined ? {} : { placement }),
       direction: config.direction,
       rtl,
     });
