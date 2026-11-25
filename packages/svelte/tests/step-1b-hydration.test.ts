@@ -48,35 +48,32 @@ function surface(root: ParentNode): string {
     .join("|");
 }
 
-// Known defect: parts render no ids or trigger ARIA on the server (01-2 Step 1b-h2). Remove `todo` with the fix.
-test(
-  "[NQ11] Svelte: server markup hydrates with no warnings and identical ids/aria",
-  { todo: "known server-rendering defect" },
-  async () => {
-    const target = document.createElement("div");
-    target.innerHTML = serverHtml();
-    document.body.append(target);
-    const server = surface(target);
-    assert.match(server, /aria-|id=/);
+test("[NQ11] Svelte: server markup hydrates with no warnings and identical ids/aria", async () => {
+  const target = document.createElement("div");
+  target.innerHTML = serverHtml();
+  document.body.append(target);
+  const server = surface(target);
+  assert.match(server, /aria-expanded=false/);
+  assert.match(server, /aria-haspopup=dialog/);
+  assert.match(server, /aria-haspopup=menu/);
 
-    const messages: string[] = [];
-    const { warn, error } = console;
-    console.warn = (...args: unknown[]) => void messages.push(args.map(String).join(" "));
-    console.error = (...args: unknown[]) => void messages.push(args.map(String).join(" "));
-    let app: ReturnType<typeof hydrate> | undefined;
-    try {
-      app = hydrate(Page, { target, props: {} });
-      flushSync();
-      await tick();
-      flushSync();
-    } finally {
-      console.warn = warn;
-      console.error = error;
-    }
+  const messages: string[] = [];
+  const { warn, error } = console;
+  console.warn = (...args: unknown[]) => void messages.push(args.map(String).join(" "));
+  console.error = (...args: unknown[]) => void messages.push(args.map(String).join(" "));
+  let app: ReturnType<typeof hydrate> | undefined;
+  try {
+    app = hydrate(Page, { target, props: {} });
+    flushSync();
+    await tick();
+    flushSync();
+  } finally {
+    console.warn = warn;
+    console.error = error;
+  }
 
-    assert.deepEqual(messages, []);
-    assert.equal(surface(target), server);
-    void unmount(app);
-    target.remove();
-  },
-);
+  assert.deepEqual(messages, []);
+  assert.equal(surface(target), server);
+  void unmount(app);
+  target.remove();
+});

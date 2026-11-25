@@ -25,7 +25,7 @@ Overlay only handles positioning, layering, dismissal, focus, and accessibility 
 | `@zealakit/overlay-vanilla` | Vanilla JS / TS | [README](https://github.com/zealakit/overlay/blob/main/packages/vanilla/README.md) |
 | `@zealakit/overlay-react` | React 18 / 19 | [README](https://github.com/zealakit/overlay/blob/main/packages/react/README.md) |
 | `@zealakit/overlay-vue` | Vue 3.5+ | [README](https://github.com/zealakit/overlay/blob/main/packages/vue/README.md) |
-| `@zealakit/overlay-svelte` | Svelte 5 | [README](https://github.com/zealakit/overlay/blob/main/packages/svelte/README.md) |
+| `@zealakit/overlay-svelte` | Svelte 5.20+ | [README](https://github.com/zealakit/overlay/blob/main/packages/svelte/README.md) |
 
 Install one adapter for your framework. Your app already provides the framework runtime, so you only add the adapter. Each adapter bundles `@zealakit/overlay-core`, which is not published to npm; you never install or configure core directly. No runtime is shared between adapters.
 

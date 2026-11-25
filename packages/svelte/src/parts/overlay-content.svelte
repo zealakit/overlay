@@ -12,6 +12,7 @@
 <svelte:element
   this={as ?? "div"}
   use:register={context.setContent}
+  id={context.contentId}
   hidden
   aria-labelledby={context.titleId ?? undefined}
   aria-describedby={context.descriptionId ?? undefined}

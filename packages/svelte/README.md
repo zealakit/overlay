@@ -4,7 +4,7 @@
 
 ![Zealakit Overlay cover](https://github.com/zealakit/overlay/blob/main/assets/images/overlay-cover.jpg?raw=true)
 
-Headless Popover, Tooltip, Dialog, and ContextMenu components for Svelte 5. Provides compound components, positioning, layered dismissal, focus management, and low-level controllers and actions. You own visual styling.
+Headless Popover, Tooltip, Dialog, and ContextMenu components for Svelte 5.20 or newer. Provides compound components, positioning, layered dismissal, focus management, and low-level controllers and actions. You own visual styling.
 
 Style the parts with `class`, `style`, and the `data-*` hooks below. Content stays in the DOM as `hidden` while closed and the controller owns `hidden`, so never bind it yourself; with `animation` the content stays visible until the exit ends.
 
@@ -21,7 +21,7 @@ npm install @zealakit/overlay-svelte
 # or yarn, pnpm, ...
 ```
 
-Peer dependency: `svelte` `^5.0.0`; a Svelte app already provides it. Svelte 5 only; ESM only. Components, controllers, and actions share one entry, `@zealakit/overlay-svelte`. Components ship as `.svelte` files, so use Vite with `@sveltejs/vite-plugin-svelte` (SvelteKit includes it). The internal `@zealakit/overlay-core` kernel is bundled inside this package and is not published to npm; there is nothing else to install.
+Peer dependency: `svelte` `^5.20.0`; a Svelte app already provides it. Svelte 5 only; ESM only. Components, controllers, and actions share one entry, `@zealakit/overlay-svelte`. Components ship as `.svelte` files, so use Vite with `@sveltejs/vite-plugin-svelte` (SvelteKit includes it). The internal `@zealakit/overlay-core` kernel is bundled inside this package and is not published to npm; there is nothing else to install.
 
 ## Popover
 

@@ -139,7 +139,7 @@ bump gated by the Core positioner tests.
 - Shared page state in Core (layer registry, scroll lock, modal background, id counter) lives on
   `globalThis` via `getGlobalState()`. Add any new page-global state the same way, and bump its
   version when a stored shape changes; `tests/bundled-copies.test.ts` guards this.
-- Peer ranges: React `^18.0.0 || ^19.0.0`, Vue `^3.5.0`, Svelte `^5.0.0`.
+- Peer ranges: React `^18.0.0 || ^19.0.0`, Vue `^3.5.0`, Svelte `^5.20.0`.
 - Preflight: `pnpm install --frozen-lockfile`, `pnpm clean`, `pnpm check`, `pnpm readme:check`,
   build every example, then `pnpm pack:packages` (tarballs in `artifacts/`, no publish).
 - Inspect each adapter tarball: only `package.json`, `README*.md`, `LICENSE`, and `dist/**`

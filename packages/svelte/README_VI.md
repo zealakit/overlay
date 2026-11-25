@@ -4,7 +4,7 @@
 
 ![Zealakit Overlay cover](https://github.com/zealakit/overlay/blob/main/assets/images/overlay-cover.jpg?raw=true)
 
-Component Popover, Tooltip, Dialog và ContextMenu headless cho Svelte 5. Cung cấp compound component, định vị, đóng theo lớp, quản lý focus cùng controller và action cấp thấp. Bạn tự quyết định kiểu dáng.
+Component Popover, Tooltip, Dialog và ContextMenu headless cho Svelte 5.20 trở lên. Cung cấp compound component, định vị, đóng theo lớp, quản lý focus cùng controller và action cấp thấp. Bạn tự quyết định kiểu dáng.
 
 Hãy style các phần bằng `class`, `style` và các hook `data-*` bên dưới. Content vẫn ở trong DOM dạng `hidden` khi đóng và controller giữ `hidden`, nên đừng tự bind nó; khi có `animation`, content vẫn hiển thị đến khi exit kết thúc.
 
@@ -21,7 +21,7 @@ npm install @zealakit/overlay-svelte
 # or yarn, pnpm, ...
 ```
 
-Peer dependency: `svelte` `^5.0.0`; ứng dụng Svelte đã cung cấp sẵn. Chỉ Svelte 5; chỉ ESM. Component, controller và action dùng chung một entry, `@zealakit/overlay-svelte`. Các component phát hành dạng file `.svelte`, nên hãy dùng Vite với `@sveltejs/vite-plugin-svelte` (SvelteKit đã có sẵn). Kernel nội bộ `@zealakit/overlay-core` đã được đóng gói sẵn trong package này và không có trên npm; không cần cài thêm gì.
+Peer dependency: `svelte` `^5.20.0`; ứng dụng Svelte đã cung cấp sẵn. Chỉ Svelte 5; chỉ ESM. Component, controller và action dùng chung một entry, `@zealakit/overlay-svelte`. Các component phát hành dạng file `.svelte`, nên hãy dùng Vite với `@sveltejs/vite-plugin-svelte` (SvelteKit đã có sẵn). Kernel nội bộ `@zealakit/overlay-core` đã được đóng gói sẵn trong package này và không có trên npm; không cần cài thêm gì.
 
 ## Popover
 

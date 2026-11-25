@@ -43,6 +43,9 @@
     children,
   }: OverlayRootProps = $props();
 
+  const uid = $props.id();
+  const contentId = `${uid}-content`;
+
   let triggerEl = $state.raw<HTMLElement | null>(null);
   let contentEl = $state.raw<HTMLElement | null>(null);
   let backdropEl = $state.raw<HTMLElement | null>(null);
@@ -154,6 +157,10 @@
     },
     get isOpen() {
       return isOpen;
+    },
+    contentId,
+    get controlsId() {
+      return contentEl?.id || contentId;
     },
     get titleId() {
       return titleId;

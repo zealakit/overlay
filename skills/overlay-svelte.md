@@ -22,7 +22,7 @@ npm install @zealakit/overlay-svelte
 # or: yarn add @zealakit/overlay-svelte
 ```
 
-Peer dependency: `svelte` `^5.0.0`. The app already provides it. Components ship as `.svelte`
+Peer dependency: `svelte` `^5.20.0`. The app already provides it. Components ship as `.svelte`
 files, so the app needs Vite with `@sveltejs/vite-plugin-svelte` (included in SvelteKit).
 
 ## Import

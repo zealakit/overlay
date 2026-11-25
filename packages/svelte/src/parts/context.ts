@@ -6,6 +6,10 @@ import type { OverlayChangeReason, OverlayControllerKind } from "@zealakit/overl
 export type OverlayPartsContext = {
   readonly kind: OverlayControllerKind;
   readonly isOpen: boolean;
+  /** SSR-stable id for the content element; the controller keeps an id it finds. */
+  readonly contentId: string;
+  /** Id of the content element in use, for `aria-controls`. */
+  readonly controlsId: string;
   readonly titleId: string | null;
   readonly descriptionId: string | null;
   setTrigger(element: HTMLElement | null): void;

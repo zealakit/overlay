@@ -25,7 +25,7 @@ Overlay 仅处理定位、分层、关闭、焦点和无障碍属性，不提供
 | `@zealakit/overlay-vanilla` | Vanilla JS / TS | [README](https://github.com/zealakit/overlay/blob/main/packages/vanilla/README_CN.md) |
 | `@zealakit/overlay-react` | React 18 / 19 | [README](https://github.com/zealakit/overlay/blob/main/packages/react/README_CN.md) |
 | `@zealakit/overlay-vue` | Vue 3.5+ | [README](https://github.com/zealakit/overlay/blob/main/packages/vue/README_CN.md) |
-| `@zealakit/overlay-svelte` | Svelte 5 | [README](https://github.com/zealakit/overlay/blob/main/packages/svelte/README_CN.md) |
+| `@zealakit/overlay-svelte` | Svelte 5.20+ | [README](https://github.com/zealakit/overlay/blob/main/packages/svelte/README_CN.md) |
 
 只需安装对应框架的适配器。应用已经提供框架运行时，因此只需添加适配器。每个适配器都内置 `@zealakit/overlay-core`，它不会发布到 npm；你无需直接安装或配置 core。适配器之间不共享运行时。
 
