@@ -12,6 +12,12 @@ and nothing here is published by an agent (D23).
   adapter: `npm i @zealakit/ui-engine @zealakit/overlay-react`. Overlay still has zero runtime
   dependencies and the engine is never bundled into an adapter.
 
+### Fixed
+
+- Svelte: `createPositioner().setOptions` now resets an option passed as `undefined`.
+- Vue: the trigger and content parts render their ids and trigger ARIA on the server, so
+  hydration no longer adds them after mount. Generated ids now come from Vue's `useId()`.
+
 ### Changed
 
 - Generated ids are engine ids: `zealakit-overlay-N` instead of `overlay-N`. Every `aria-controls` /
