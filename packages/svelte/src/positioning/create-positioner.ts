@@ -39,7 +39,7 @@ const OPTION_KEYS = [
   "autoUpdate",
 ] as const;
 
-function sameOptions(first: PositionerOptions, second: PositionerOptions): boolean {
+function sameOptions(first: PositionerOptionsPatch, second: PositionerOptionsPatch): boolean {
   return OPTION_KEYS.every((key) => first[key] === second[key]);
 }
 
@@ -56,7 +56,7 @@ export function createPositioner(options: CreatePositionerOptions = {}): Positio
   let currentReference: ReferenceElement | null = reference;
   let currentFloating: HTMLElement | null = floating;
   let applyStylesEnabled = applyStyles;
-  let currentOptions: PositionerOptions = { ...positioning };
+  let currentOptions: PositionerOptionsPatch = { ...positioning };
   let result: PositionerResult | null = null;
   let disposed = false;
 
@@ -120,11 +120,12 @@ export function createPositioner(options: CreatePositionerOptions = {}): Positio
         return;
       }
 
-      const merged: PositionerOptions = { ...currentOptions };
+      // A key that is present with an explicit undefined resets that option; an
+      // absent key leaves it untouched (the same rule as the Core positioner).
+      const merged: PositionerOptionsPatch = { ...currentOptions };
       for (const key of OPTION_KEYS) {
-        const value = next[key];
-        if (value !== undefined) {
-          merged[key] = value as never;
+        if (key in next) {
+          merged[key] = next[key] as never;
         }
       }
       if (sameOptions(currentOptions, merged)) {

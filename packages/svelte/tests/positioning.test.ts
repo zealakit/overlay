@@ -160,3 +160,25 @@ test("floating action pauses while disabled", async () => {
 
   action.destroy?.();
 });
+
+test("createPositioner resets an option set back to undefined", async () => {
+  const { reference, floatingElement } = createPair();
+  const controller = createPositioner({
+    reference,
+    floating: floatingElement,
+    autoUpdate: false,
+    placement: "right-start",
+    offset: 8,
+    flip: false,
+    shift: false,
+  });
+  assert.equal((await controller.update())?.placement, "right-start");
+
+  controller.setOptions({ placement: undefined, offset: undefined });
+  const next = await controller.update();
+
+  // Core positioner defaults: placement "bottom", offset 0 (top = 20 + 40).
+  assert.equal(next?.placement, "bottom");
+  assert.equal(floatingElement.style.top, "60px");
+  controller.dispose();
+});
