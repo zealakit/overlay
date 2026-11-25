@@ -49,9 +49,15 @@ function animation(data: DOMStringMap): AnimationSetting | undefined {
     return duration === undefined ? true : { duration };
   }
   if (value === "fade" || value === "expand") {
-    return { type: value, duration: number(data.animationDuration) };
+    const duration = number(data.animationDuration);
+    return duration === undefined ? { type: value } : { type: value, duration };
   }
   return true;
+}
+
+/** Build the arrow option without an undefined `size` key (eOPT). */
+function arrowOption(element: HTMLElement, size: number | undefined) {
+  return size === undefined ? { element } : { element, size };
 }
 
 function portal(data: DOMStringMap): Element | null {
@@ -121,6 +127,28 @@ function create(host: HTMLElement): Entry | null {
     }
   }
 
+  // eOPT: a missing `data-*` attribute is undefined, and the option types want
+  // the key absent. Read each number once, then spread it only when defined.
+  const offset = number(data.offset);
+  const alignOffset = number(data.alignOffset);
+  const padding = number(data.padding);
+  const delay = number(data.delay);
+  const closeDelay = number(data.closeDelay);
+  const placement = data.placement as Placement | undefined;
+  const strategy = data.strategy as Strategy | undefined;
+  const flip = flag(data.flip);
+  const shift = flag(data.shift);
+  const autoUpdate = flag(data.autoUpdate);
+  const dismissOnEscape = flag(data.dismissOnEscape);
+  const dismissOnOutsidePress = flag(data.dismissOnOutsidePress);
+  const hoverableContent = flag(data.hoverableContent);
+  const modal = flag(data.modal);
+  const lockScroll = flag(data.lockScroll);
+  const trapFocus = flag(data.trapFocus);
+  const restoreFocus = flag(data.restoreFocus);
+  const animationSetting = animation(data);
+  const initialFocusTarget = initialFocus(data.initialFocus);
+
   const controller = createOverlayController({
     kind,
     trigger,
@@ -128,28 +156,28 @@ function create(host: HTMLElement): Entry | null {
     backdrop,
     defaultOpen: data.defaultOpen !== undefined && data.defaultOpen !== "false",
     disabled: data.disabled !== undefined && data.disabled !== "false",
-    placement: data.placement as Placement | undefined,
-    offset: number(data.offset),
-    alignOffset: number(data.alignOffset),
-    flip: flag(data.flip),
-    shift: flag(data.shift),
-    padding: number(data.padding),
-    strategy: data.strategy as Strategy | undefined,
-    autoUpdate: flag(data.autoUpdate),
-    dir: data.dir === "rtl" || data.dir === "ltr" ? data.dir : undefined,
-    dismissOnEscape: flag(data.dismissOnEscape),
-    dismissOnOutsidePress: flag(data.dismissOnOutsidePress),
+    ...(placement === undefined ? {} : { placement }),
+    ...(offset === undefined ? {} : { offset }),
+    ...(alignOffset === undefined ? {} : { alignOffset }),
+    ...(flip === undefined ? {} : { flip }),
+    ...(shift === undefined ? {} : { shift }),
+    ...(padding === undefined ? {} : { padding }),
+    ...(strategy === undefined ? {} : { strategy }),
+    ...(autoUpdate === undefined ? {} : { autoUpdate }),
+    ...(data.dir === "rtl" || data.dir === "ltr" ? { dir: data.dir } : {}),
+    ...(dismissOnEscape === undefined ? {} : { dismissOnEscape }),
+    ...(dismissOnOutsidePress === undefined ? {} : { dismissOnOutsidePress }),
     portal: portal(data),
-    animation: animation(data),
-    arrow: arrowElement ? { element: arrowElement, size: number(data.arrowSize) } : null,
-    delay: number(data.delay),
-    closeDelay: number(data.closeDelay),
-    hoverableContent: flag(data.hoverableContent),
-    modal: flag(data.modal),
-    lockScroll: flag(data.lockScroll),
-    trapFocus: flag(data.trapFocus),
-    initialFocus: initialFocus(data.initialFocus),
-    restoreFocus: flag(data.restoreFocus),
+    ...(animationSetting === undefined ? {} : { animation: animationSetting }),
+    arrow: arrowElement ? arrowOption(arrowElement, number(data.arrowSize)) : null,
+    ...(delay === undefined ? {} : { delay }),
+    ...(closeDelay === undefined ? {} : { closeDelay }),
+    ...(hoverableContent === undefined ? {} : { hoverableContent }),
+    ...(modal === undefined ? {} : { modal }),
+    ...(lockScroll === undefined ? {} : { lockScroll }),
+    ...(trapFocus === undefined ? {} : { trapFocus }),
+    ...(initialFocusTarget === undefined ? {} : { initialFocus: initialFocusTarget }),
+    ...(restoreFocus === undefined ? {} : { restoreFocus }),
     onOpenChange: (open, reason) => {
       host.dispatchEvent(
         new CustomEvent("overlay-change", {

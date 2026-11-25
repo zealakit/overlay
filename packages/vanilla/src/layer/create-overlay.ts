@@ -84,28 +84,34 @@ export function createOverlay(options: OverlayOptions): Overlay {
   }
 
   const { onOpenChange } = options;
+  // eOPT: every option here mirrors the caller's partial config, so a missing
+  // value must be an absent key rather than an explicit undefined.
+  const spread = <K extends keyof typeof options>(key: K) => {
+    const value = options[key];
+    return value === undefined ? {} : { [key]: value };
+  };
   const controller = createOverlayController({
     kind: "popover",
     trigger: options.reference as HTMLElement,
     content: options.floating,
-    defaultOpen: options.defaultOpen,
+    ...spread("defaultOpen"),
     toggleOnTriggerClick: (options.trigger ?? "click") === "click",
     onOpenChange: (open, reason) =>
       onOpenChange?.(open, open ? undefined : toDismissReason(reason)),
     portal: options.portal ?? null,
-    stack: options.stack,
-    boundaries: options.boundaries,
+    ...spread("stack"),
+    ...spread("boundaries"),
     placement: options.placement ?? "bottom",
-    offset: options.offset,
-    alignOffset: options.alignOffset,
-    flip: options.flip,
-    shift: options.shift,
-    padding: options.padding,
-    boundary: options.boundary,
-    strategy: options.strategy,
-    autoUpdate: options.autoUpdate,
-    dismissOnEscape: options.dismissOnEscape,
-    dismissOnOutsidePress: options.dismissOnOutsidePress,
+    ...spread("offset"),
+    ...spread("alignOffset"),
+    ...spread("flip"),
+    ...spread("shift"),
+    ...spread("padding"),
+    ...spread("boundary"),
+    ...spread("strategy"),
+    ...spread("autoUpdate"),
+    ...spread("dismissOnEscape"),
+    ...spread("dismissOnOutsidePress"),
     restoreFocus: false,
   });
 
