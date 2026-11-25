@@ -229,3 +229,51 @@ test("does not update reactive state for unchanged measurements", async () => {
 
   assert.equal(renders, rendersAfterFirstMeasurement);
 });
+
+test("resets placement and offset to their defaults when set back to undefined", async () => {
+  const reference = ref<HTMLElement | null>(null);
+  const floating = ref<HTMLElement | null>(null);
+  const placement = ref<Placement | undefined>("top-start");
+  const offset = ref<number | undefined>(8);
+  let api: ReturnType<typeof usePositioner> | undefined;
+
+  mount(
+    defineComponent({
+      setup() {
+        api = usePositioner({
+          reference,
+          floating,
+          placement,
+          offset,
+          autoUpdate: false,
+          flip: false,
+          shift: false,
+        });
+        return () =>
+          h("div", null, [
+            h("button", { ref: reference, id: "trigger", type: "button" }),
+            h("div", { ref: floating, id: "panel" }),
+          ]);
+      },
+    }),
+    { attachTo: document.body },
+  );
+
+  await nextTick();
+  assert.ok(reference.value && floating.value && api);
+  setBox(reference.value, { x: 10, y: 200, width: 100, height: 40 });
+  setBox(floating.value, { x: 0, y: 0, width: 200, height: 80 });
+
+  await api.update();
+  assert.equal(api.result.value?.placement, "top-start");
+  assert.equal(api.result.value?.y, 112);
+
+  placement.value = undefined;
+  offset.value = undefined;
+  await nextTick();
+  await api.update();
+
+  // Core positioner defaults: placement "bottom", offset 0.
+  assert.equal(api.result.value?.placement, "bottom");
+  assert.equal(api.result.value?.y, 240);
+});
