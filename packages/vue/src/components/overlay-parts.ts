@@ -29,6 +29,8 @@ type Tag = string | Component;
 /** State shared by every part of one overlay (Popover, Tooltip, Dialog, ContextMenu). */
 export type OverlayPartsContext = {
   kind: OverlayControllerKind;
+  /** SSR-stable id for the content element; the controller keeps an id it finds. */
+  contentId: string;
   isOpen: Ref<boolean>;
   triggerEl: ElementRef;
   contentEl: ElementRef;
@@ -135,6 +137,7 @@ function createRoot(prefix: string, kind: OverlayControllerKind) {
       const contentEl: ElementRef = shallowRef(null);
       const backdropEl: ElementRef = shallowRef(null);
       const arrowEl: ElementRef = shallowRef(null);
+      const contentId = `${useId()}-content`;
       const titleId = shallowRef<string | null>(null);
       const descriptionId = shallowRef<string | null>(null);
 
@@ -213,6 +216,7 @@ function createRoot(prefix: string, kind: OverlayControllerKind) {
 
       provide(key, {
         kind,
+        contentId,
         isOpen: overlay.isOpen,
         triggerEl,
         contentEl,
@@ -244,6 +248,34 @@ function useContext(prefix: string, part: string): OverlayPartsContext {
   return context;
 }
 
+/**
+ * Ids and trigger ARIA rendered by the part itself, so the server markup already
+ * has what the client controller would otherwise add after mount.
+ */
+function semanticAttrs(
+  context: OverlayPartsContext,
+  slot: "triggerEl" | "contentEl" | "backdropEl" | "arrowEl",
+): Record<string, unknown> {
+  if (slot === "contentEl") {
+    return { id: context.contentId };
+  }
+  if (slot !== "triggerEl") {
+    return {};
+  }
+  const open = context.isOpen.value;
+  const controls = open ? context.contentEl.value?.id || context.contentId : undefined;
+  if (context.kind === "tooltip") {
+    return { "aria-controls": controls };
+  }
+  return {
+    id: `${context.contentId}-trigger`,
+    "aria-haspopup":
+      context.kind === "dialog" ? "dialog" : context.kind === "context-menu" ? "menu" : undefined,
+    "aria-expanded": String(open),
+    "aria-controls": controls,
+  };
+}
+
 function createElementPart(
   prefix: string,
   part: string,
@@ -273,7 +305,12 @@ function createElementPart(
       return () =>
         h(
           props.as,
-          { ...options.attrs?.(context), ...attrs, ref: setRef },
+          {
+            ...semanticAttrs(context, options.slot),
+            ...options.attrs?.(context),
+            ...attrs,
+            ref: setRef,
+          },
           slots.default?.({ open: context.isOpen.value }),
         );
     },
