@@ -51,7 +51,7 @@ export type DialogFocusTarget = "container" | "first" | Element | (() => Element
 export type DialogPortalProps = {
   children?: ReactNode;
   /** Defaults to document.body. */
-  container?: Element | null;
+  container?: Element | null | undefined;
   /** Render in place without creating a dialog portal root. */
   disabled?: boolean;
   /** Keep portal DOM mounted while closed for consumer transitions. */
@@ -84,7 +84,7 @@ export type DialogPopupProps = HTMLAttributes<HTMLDivElement> &
     /** Keep the popup mounted while closed for consumer transitions. */
     keepMounted?: boolean;
     /** Fade/custom enter and exit animation. Disabled by default; pass true or a config. */
-    animation?: AnimationSetting;
+    animation?: AnimationSetting | undefined;
   };
 
 export type DialogContentProps = Omit<DialogPopupProps, "children"> & {

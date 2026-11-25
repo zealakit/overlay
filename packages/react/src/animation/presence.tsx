@@ -136,7 +136,7 @@ export function useOverlayElementAnimation({
     const handle = runOverlayAnimation(element, {
       phase,
       config: animation,
-      placement,
+      ...(placement === undefined ? {} : { placement }),
       reducedMotion,
     });
     if (phase === "exit") {

@@ -37,7 +37,7 @@ export type TooltipContentProps = Omit<PopoverPositionerProps, "anchor" | "child
     /** `true`/omitted portals to document.body; `false` renders inline. */
     portal?: boolean | Element | null;
     /** Fade/custom enter and exit animation. Disabled by default; pass true or a config. */
-    animation?: AnimationSetting;
+    animation?: AnimationSetting | undefined;
   };
 
 type TooltipPopupProps = HTMLAttributes<HTMLDivElement> & PopoverDataAttributes;

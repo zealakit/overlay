@@ -101,10 +101,10 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
     const layerHandle = activeStack.register({
       element,
       reference,
-      boundaries,
-      parent,
-      dismissOnEscape,
-      dismissOnOutsidePress,
+      ...(boundaries === undefined ? {} : { boundaries }),
+      ...(parent === undefined ? {} : { parent }),
+      ...(dismissOnEscape === undefined ? {} : { dismissOnEscape }),
+      ...(dismissOnOutsidePress === undefined ? {} : { dismissOnOutsidePress }),
       onDismiss: (reason) => onDismissRef.current?.(reason),
     });
 

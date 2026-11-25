@@ -85,7 +85,7 @@ export const ContextMenuItem = forwardRef<HTMLElement, ContextMenuItemProps>(
     },
     forwardedRef,
   ) {
-    const activate = useItemActivation({ closeOnSelect });
+    const activate = useItemActivation(closeOnSelect === undefined ? {} : { closeOnSelect });
     const refs = useMemo(() => composeRefs(forwardedRef), [forwardedRef]);
 
     const handleClick = (event: ReactMouseEvent<HTMLElement>): void => {

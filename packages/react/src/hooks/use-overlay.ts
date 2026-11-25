@@ -91,10 +91,10 @@ export function useOverlay(options: UseOverlayOptions = {}): UseOverlayReturn {
   useLayer({
     element: positioner.floatingElement,
     reference: positioner.referenceElement,
-    boundaries,
-    dismissOnEscape,
-    dismissOnOutsidePress,
-    stack,
+    ...(boundaries === undefined ? {} : { boundaries }),
+    ...(dismissOnEscape === undefined ? {} : { dismissOnEscape }),
+    ...(dismissOnOutsidePress === undefined ? {} : { dismissOnOutsidePress }),
+    ...(stack === undefined ? {} : { stack }),
     disabled: !isOpen,
     onDismiss: close,
   });

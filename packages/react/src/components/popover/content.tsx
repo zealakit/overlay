@@ -54,47 +54,47 @@ export type PopoverAlign = "start" | "center" | "end";
 
 export type PopoverCollisionAvoidance = {
   /** Flip to the opposite side when there is not enough room. Defaults to true. */
-  flip?: boolean;
+  flip?: boolean | undefined;
   /** Shift along the cross axis to stay inside the boundary. Defaults to true. */
-  shift?: boolean;
+  shift?: boolean | undefined;
 };
 
 export type PopoverPositionerProps = {
-  children?: ReactNode;
+  children?: ReactNode | undefined;
   /** Explicit positioning reference. Defaults to the trigger element. */
-  anchor?: Element | null;
+  anchor?: Element | null | undefined;
   /** Physical side. Defaults to bottom. */
-  side?: PopoverSide;
+  side?: PopoverSide | undefined;
   /** Alignment within the side. Defaults to center. */
-  align?: PopoverAlign;
+  align?: PopoverAlign | undefined;
   /** Main-axis gap. */
-  sideOffset?: number;
+  sideOffset?: number | undefined;
   /** Cross-axis offset. */
-  alignOffset?: number;
+  alignOffset?: number | undefined;
   /** Core collision boundary. */
-  collisionBoundary?: PositionerBoundary;
+  collisionBoundary?: PositionerBoundary | undefined;
   /** Gap from the collision boundary. */
-  collisionPadding?: number;
+  collisionPadding?: number | undefined;
   /** Toggle flip/shift collision avoidance. Both default to true. */
-  collisionAvoidance?: PopoverCollisionAvoidance;
+  collisionAvoidance?: PopoverCollisionAvoidance | undefined;
   /** CSS positioning method. Defaults to automatic: absolute (scrolls with the page), or fixed for fixed/sticky anchors and viewport points. */
-  positionMethod?: Strategy;
+  positionMethod?: Strategy | undefined;
   /** Render a default arrow. Disabled by default. */
-  arrow?: boolean;
+  arrow?: boolean | undefined;
   /** Default arrow edge length in pixels. Defaults to 8. */
-  arrowSize?: number;
+  arrowSize?: number | undefined;
   /** Default arrow padding from popup edges. Defaults to 0. */
-  arrowPadding?: number;
+  arrowPadding?: number | undefined;
   /** Default arrow class name. */
-  arrowClassName?: string;
+  arrowClassName?: string | undefined;
   /** Default arrow inline style; merged over base geometry. */
-  arrowStyle?: CSSProperties;
+  arrowStyle?: CSSProperties | undefined;
 };
 
 export type PopoverPortalProps = {
   children?: ReactNode;
   /** Defaults to document.body. */
-  container?: Element | null;
+  container?: Element | null | undefined;
   /** Render in place instead of portaling. */
   disabled?: boolean;
 };
@@ -112,7 +112,7 @@ export type PopoverPopupProps = HTMLAttributes<HTMLDivElement> &
     /** Restore focus to the trigger when closing from inside. Defaults to true. */
     restoreFocus?: boolean;
     /** Fade/custom enter and exit animation. Disabled by default; pass true or a config. */
-    animation?: AnimationSetting;
+    animation?: AnimationSetting | undefined;
   };
 
 export type PopoverContentProps = Omit<PopoverPositionerProps, "children"> &
@@ -129,8 +129,8 @@ export type PopoverArrowConfig = {
   shorthand: boolean;
   size: number;
   padding: number;
-  className?: string;
-  style?: CSSProperties;
+  className?: string | undefined;
+  style?: CSSProperties | undefined;
 };
 
 export type PopoverPositionerContextValue = {
@@ -230,12 +230,12 @@ export function PopoverPositioner({
   );
 
   const { referenceRef, floatingRef, referenceElement, floatingElement, result } = usePositioner({
-    placement,
-    offset: sideOffset,
-    alignOffset,
-    padding: collisionPadding,
-    boundary: collisionBoundary,
-    strategy: positionMethod,
+    ...(placement === undefined ? {} : { placement }),
+    ...(sideOffset === undefined ? {} : { offset: sideOffset }),
+    ...(alignOffset === undefined ? {} : { alignOffset }),
+    ...(collisionPadding === undefined ? {} : { padding: collisionPadding }),
+    ...(collisionBoundary === undefined ? {} : { boundary: collisionBoundary }),
+    ...(positionMethod === undefined ? {} : { strategy: positionMethod }),
     flip: collisionAvoidance?.flip ?? true,
     shift: collisionAvoidance?.shift ?? true,
     arrow: arrowOptions,

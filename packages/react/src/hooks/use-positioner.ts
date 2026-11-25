@@ -146,16 +146,16 @@ export function usePositioner(options: UsePositionerOptions = {}): UsePositioner
     }
 
     positioner.setOptions({
-      placement,
-      offset,
-      alignOffset,
-      flip,
-      shift,
-      padding,
-      boundary,
-      strategy,
-      autoUpdate,
-      arrow,
+      ...(placement === undefined ? {} : { placement }),
+      ...(offset === undefined ? {} : { offset }),
+      ...(alignOffset === undefined ? {} : { alignOffset }),
+      ...(flip === undefined ? {} : { flip }),
+      ...(shift === undefined ? {} : { shift }),
+      ...(padding === undefined ? {} : { padding }),
+      ...(boundary === undefined ? {} : { boundary }),
+      ...(strategy === undefined ? {} : { strategy }),
+      ...(autoUpdate === undefined ? {} : { autoUpdate }),
+      ...(arrow === undefined ? {} : { arrow }),
     });
   }, [placement, offset, alignOffset, flip, shift, padding, boundary, strategy, autoUpdate, arrow]);
 

@@ -49,8 +49,8 @@ export type MenuSurfaceProps = HTMLAttributes<HTMLDivElement> & {
   offset?: number;
   alignOffset?: number;
   padding?: number;
-  boundary?: PositionerBoundary;
-  strategy?: Strategy;
+  boundary?: PositionerBoundary | undefined;
+  strategy?: Strategy | undefined;
   flip?: boolean;
   shift?: boolean;
   portal?: boolean | Element | null;
@@ -119,14 +119,14 @@ export const MenuSurface = forwardRef<HTMLDivElement, MenuSurfaceProps>(function
 
   const positioner = usePositioner({
     reference,
-    placement,
-    offset,
-    alignOffset,
-    padding,
-    boundary,
-    strategy,
-    flip,
-    shift,
+    ...(placement === undefined ? {} : { placement }),
+    ...(offset === undefined ? {} : { offset }),
+    ...(alignOffset === undefined ? {} : { alignOffset }),
+    ...(padding === undefined ? {} : { padding }),
+    ...(boundary === undefined ? {} : { boundary }),
+    ...(strategy === undefined ? {} : { strategy }),
+    ...(flip === undefined ? {} : { flip }),
+    ...(shift === undefined ? {} : { shift }),
     autoUpdate: true,
   });
 

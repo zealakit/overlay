@@ -7,7 +7,7 @@ import { createPortal } from "react-dom";
 export type PortalProps = {
   children: ReactNode;
   /** Defaults to `document.body`. */
-  container?: Element | null;
+  container?: Element | null | undefined;
   disabled?: boolean;
 };
 
