@@ -1,0 +1,17 @@
+{
+  "note": "gzip bytes of each published entry (X31). Regenerate with --write.",
+  "packages": {
+    "@zealakit/overlay-react": {
+      "gzip": 19267
+    },
+    "@zealakit/overlay-svelte": {
+      "gzip": 4923
+    },
+    "@zealakit/overlay-vanilla": {
+      "gzip": 3465
+    },
+    "@zealakit/overlay-vue": {
+      "gzip": 6464
+    }
+  }
+}
