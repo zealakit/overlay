@@ -19,6 +19,14 @@ export type OverlayArrowOptions = {
   padding?: number;
 };
 
+/**
+ * A live-options patch. `undefined` is a meaningful value here (reset), so it is
+ * written explicitly rather than omitted by `exactOptionalPropertyTypes`.
+ */
+export type OverlayOptionsPatch = {
+  [K in keyof OverlayControllerOptions]?: OverlayControllerOptions[K] | undefined;
+};
+
 export type OverlayControllerOptions = {
   kind: OverlayControllerKind;
   trigger: HTMLElement;
@@ -86,7 +94,14 @@ export type OverlayController = {
   toggle(reason?: OverlayChangeReason): void;
   /** Reflect controlled external visibility without emitting onOpenChange. */
   setOpen(open: boolean): void;
-  setOptions(options: Partial<OverlayControllerOptions>): void;
+  /**
+   * Patch live options.
+   *
+   * Every key is optional and may be explicitly `undefined`, which means
+   * **reset to the default**. An omitted key keeps the current value: the
+   * controller merges `{ ...old, ...next }`, so the two are not interchangeable.
+   */
+  setOptions(options: OverlayOptionsPatch): void;
   update(): Promise<PositionerResult | null>;
   subscribe(listener: (state: OverlayControllerState) => void): Cleanup;
   destroy(): void;

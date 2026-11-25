@@ -17,7 +17,7 @@ import {
   snapshotArrowStyles,
   type ArrowSnapshot,
 } from "../positioning/index.js";
-import type { Positioner, PositionerOptions, PositionerResult } from "../types/positioner.js";
+import type { Positioner, PositionerResult } from "../types/positioner.js";
 import { parsePlacement } from "../positioning/placement.js";
 import { lockBodyScroll } from "../scroll-lock/scroll-lock.js";
 import type { DismissReason, ReferenceElement } from "../types/index.js";
@@ -38,6 +38,7 @@ import type {
   OverlayControllerOptions,
   OverlayControllerState,
   OverlayFocusTarget,
+  OverlayOptionsPatch,
 } from "./types.js";
 
 export type {
@@ -48,6 +49,7 @@ export type {
   OverlayControllerOptions,
   OverlayControllerState,
   OverlayFocusTarget,
+  OverlayOptionsPatch,
 } from "./types.js";
 
 function focusTarget(content: HTMLElement, target: OverlayFocusTarget | boolean): void {
@@ -605,8 +607,11 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
     return positioner.update();
   };
 
-  const setOptions = (next: Partial<OverlayControllerOptions>): void => {
-    options = { ...options, ...next };
+  const setOptions = (next: OverlayOptionsPatch): void => {
+    // An explicit `undefined` in the patch resets that option to its default, so
+    // the merged object can hold undefined where the creation type says it cannot.
+    // Every read below already falls back with `??`.
+    options = { ...options, ...next } as OverlayControllerOptions;
     if (next.animation !== undefined) {
       animator.setConfig(next.animation);
     }
@@ -632,43 +637,35 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
         }
       }
     }
-    if (
-      next.placement !== undefined ||
-      next.offset !== undefined ||
-      next.alignOffset !== undefined ||
-      next.flip !== undefined ||
-      next.shift !== undefined ||
-      next.padding !== undefined ||
-      next.boundary !== undefined ||
-      next.strategy !== undefined ||
-      next.autoUpdate !== undefined ||
-      next.dir !== undefined
-    ) {
-      if (next.dir === "rtl" && options.content.isConnected) {
+    // A key that is *present* with an explicit undefined resets that option to
+    // the positioner default; an absent key leaves it untouched.
+    const POSITIONING_KEYS = [
+      "placement",
+      "offset",
+      "alignOffset",
+      "flip",
+      "shift",
+      "padding",
+      "boundary",
+      "strategy",
+      "autoUpdate",
+      "dir",
+    ] as const;
+    if (POSITIONING_KEYS.some((key) => key in next)) {
+      if (options.dir === "rtl" && options.content.isConnected) {
         options.content.dir = "rtl";
       }
-      // Only the keys that have a value are patched; `exactOptionalPropertyTypes`
-      // wants an absent key, not a key holding undefined.
-      const patch: Partial<PositionerOptions> = {
-        placement: next.placement ?? options.placement ?? "bottom",
-      };
-      const offset = next.offset ?? options.offset;
-      if (offset !== undefined) patch.offset = offset;
-      const alignOffset = next.alignOffset ?? options.alignOffset;
-      if (alignOffset !== undefined) patch.alignOffset = alignOffset;
-      const flip = next.flip ?? options.flip;
-      if (flip !== undefined) patch.flip = flip;
-      const shift = next.shift ?? options.shift;
-      if (shift !== undefined) patch.shift = shift;
-      const padding = next.padding ?? options.padding;
-      if (padding !== undefined) patch.padding = padding;
-      const boundary = next.boundary ?? options.boundary;
-      if (boundary !== undefined) patch.boundary = boundary;
-      const strategy = next.strategy ?? options.strategy;
-      if (strategy !== undefined) patch.strategy = strategy;
-      const autoUpdate = next.autoUpdate ?? options.autoUpdate;
-      if (autoUpdate !== undefined) patch.autoUpdate = autoUpdate;
-      positioner.setOptions(patch);
+      positioner.setOptions({
+        placement: options.placement ?? (options.kind === "tooltip" ? "top" : "bottom-start"),
+        offset: options.offset,
+        alignOffset: options.alignOffset,
+        flip: options.flip,
+        shift: options.shift,
+        padding: options.padding,
+        boundary: options.boundary,
+        strategy: options.strategy,
+        autoUpdate: options.autoUpdate,
+      });
     }
     emitState();
   };

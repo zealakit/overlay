@@ -145,17 +145,19 @@ export function usePositioner(options: UsePositionerOptions = {}): UsePositioner
       return;
     }
 
+    // A patch, not a creation object: `undefined` means "reset to the default",
+    // so every key is passed explicitly. Omitting one would keep the old value.
     positioner.setOptions({
-      ...(placement === undefined ? {} : { placement }),
-      ...(offset === undefined ? {} : { offset }),
-      ...(alignOffset === undefined ? {} : { alignOffset }),
-      ...(flip === undefined ? {} : { flip }),
-      ...(shift === undefined ? {} : { shift }),
-      ...(padding === undefined ? {} : { padding }),
-      ...(boundary === undefined ? {} : { boundary }),
-      ...(strategy === undefined ? {} : { strategy }),
-      ...(autoUpdate === undefined ? {} : { autoUpdate }),
-      ...(arrow === undefined ? {} : { arrow }),
+      placement,
+      offset,
+      alignOffset,
+      flip,
+      shift,
+      padding,
+      boundary,
+      strategy,
+      autoUpdate,
+      arrow,
     });
   }, [placement, offset, alignOffset, flip, shift, padding, boundary, strategy, autoUpdate, arrow]);
 

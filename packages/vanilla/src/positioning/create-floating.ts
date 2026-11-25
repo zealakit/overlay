@@ -2,6 +2,7 @@ import {
   type Cleanup,
   type PositionerListener,
   type PositionerOptions,
+  type PositionerOptionsPatch,
   type PositionerResult,
   type ReferenceElement,
   createPositioner,
@@ -22,7 +23,8 @@ export type Floating = {
   readonly isDisposed: boolean;
   setReference(reference: ReferenceElement | null): void;
   setFloating(floating: HTMLElement | null): void;
-  setOptions(options: Partial<PositionerOptions>): void;
+  /** A patch: `undefined` resets an option to its default. */
+  setOptions(options: PositionerOptionsPatch): void;
   update(): Promise<PositionerResult | null>;
   subscribe(listener: PositionerListener): Cleanup;
   dispose(): void;

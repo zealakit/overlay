@@ -10,6 +10,7 @@ import type { Cleanup } from "../types/lifecycle.js";
 import type {
   ArrowData,
   CreatePositionerOptions,
+  PositionerOptionsPatch,
   Positioner,
   PositionerListener,
   PositionerOptions,
@@ -38,7 +39,7 @@ const DEFAULT_OPTIONS: ResolvedOptions = {
   arrow: null,
 };
 
-function resolveOptions(patch: Partial<PositionerOptions>): ResolvedOptions {
+function resolveOptions(patch: PositionerOptionsPatch): ResolvedOptions {
   return {
     placement: patch.placement ?? DEFAULT_OPTIONS.placement,
     offset: patch.offset ?? DEFAULT_OPTIONS.offset,
@@ -51,20 +52,6 @@ function resolveOptions(patch: Partial<PositionerOptions>): ResolvedOptions {
     autoUpdate: patch.autoUpdate ?? DEFAULT_OPTIONS.autoUpdate,
     arrow: patch.arrow ?? DEFAULT_OPTIONS.arrow,
   };
-}
-
-/** Merge a patch into resolved options, dropping undefined values (eOPT). */
-function mergeDefined(
-  base: ResolvedOptions,
-  patch: Partial<PositionerOptions>,
-): Partial<PositionerOptions> {
-  const merged: Record<string, unknown> = { ...base };
-  for (const [key, value] of Object.entries(patch)) {
-    if (value !== undefined) {
-      merged[key] = value;
-    }
-  }
-  return merged as Partial<PositionerOptions>;
 }
 
 function referenceRect(reference: ReferenceElement): Rect {
@@ -310,7 +297,9 @@ export function createPositioner(initial: CreatePositionerOptions = {}): Positio
       if (disposed) {
         return;
       }
-      options = resolveOptions(mergeDefined(options, patch));
+      // `resolveOptions` falls back with `?? DEFAULT` for every key, so an
+      // explicit undefined in the patch resets it and an omitted key keeps it.
+      options = resolveOptions({ ...options, ...patch });
       refresh();
     },
     update,

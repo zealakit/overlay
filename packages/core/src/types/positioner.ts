@@ -71,11 +71,19 @@ export type PositionerListener = (result: PositionerResult) => void;
  * The instance owns no DOM of its own; it measures the supplied elements and
  * reports results. `dispose()` stops observers and drops subscribers.
  */
+/**
+ * A live-options patch for the positioner. An explicit `undefined` resets that
+ * option to its default; an omitted key keeps the current value.
+ */
+export type PositionerOptionsPatch = {
+  [K in keyof PositionerOptions]?: PositionerOptions[K] | undefined;
+};
+
 export type Positioner = {
   readonly isDisposed: boolean;
   setReference(reference: ReferenceElement | null): void;
   setFloating(floating: FloatingElement | null): void;
-  setOptions(options: Partial<PositionerOptions>): void;
+  setOptions(options: PositionerOptionsPatch): void;
   /** Measure now. Resolves `null` when elements are missing or detached. */
   update(): Promise<PositionerResult | null>;
   subscribe(listener: PositionerListener): Cleanup;

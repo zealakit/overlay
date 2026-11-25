@@ -223,17 +223,20 @@ export function useOverlayComponent(
       toValue(options.dir),
     ],
     () => {
+      // A patch, not a creation object: `undefined` here means "reset to the
+      // default", so every key is written explicitly. Omitting it would keep the
+      // previous value (the controller merges `{ ...old, ...next }`).
       controller.value?.setOptions({
-        ...define("placement", toValue(options.placement)),
-        ...define("offset", toValue(options.offset)),
-        ...define("alignOffset", toValue(options.alignOffset)),
-        ...define("flip", toValue(options.flip)),
-        ...define("shift", toValue(options.shift)),
-        ...define("padding", toValue(options.padding)),
-        ...define("boundary", toValue(options.boundary)),
-        ...define("strategy", toValue(options.strategy)),
-        ...define("autoUpdate", toValue(options.autoUpdate)),
-        ...define("dir", toValue(options.dir)),
+        placement: toValue(options.placement),
+        offset: toValue(options.offset),
+        alignOffset: toValue(options.alignOffset),
+        flip: toValue(options.flip),
+        shift: toValue(options.shift),
+        padding: toValue(options.padding),
+        boundary: toValue(options.boundary),
+        strategy: toValue(options.strategy),
+        autoUpdate: toValue(options.autoUpdate),
+        dir: toValue(options.dir),
       });
     },
     { flush: "post" },

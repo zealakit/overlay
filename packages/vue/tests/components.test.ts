@@ -3,6 +3,7 @@ import { afterEach, test } from "node:test";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { mount } from "@vue/test-utils";
 import { useContextMenu, useDialog, usePopover, useTooltip } from "../dist/index.js";
+import type { Placement } from "@zealakit/overlay-core";
 import { dispatchEscape, dispatchPointer, resetDom } from "./support/dom.ts";
 
 afterEach(() => {
@@ -291,5 +292,68 @@ test("Vue usePopover positions a bound arrow and toggles animation", async () =>
   } finally {
     HTMLElement.prototype.animate = originalAnimate;
   }
+  wrapper.unmount();
+});
+
+test("Vue reactive options reset to their defaults when set back to undefined", async () => {
+  const trigger = ref<HTMLElement | null>(null);
+  const content = ref<HTMLElement | null>(null);
+  const placement = ref<Placement | undefined>("top");
+  const offset = ref<number | undefined>(24);
+  const flip = ref<boolean | undefined>(false);
+  const dir = ref<"ltr" | "rtl" | undefined>("rtl");
+  let popover: ReturnType<typeof usePopover> | undefined;
+
+  const App = defineComponent({
+    setup() {
+      popover = usePopover({ trigger, content, placement, offset, flip, dir });
+      return () =>
+        h("div", [
+          h("button", { ref: (el: unknown) => (trigger.value = el as HTMLElement) }, "Open"),
+          h("div", { ref: (el: unknown) => (content.value = el as HTMLElement) }, "Popover"),
+        ]);
+    },
+  });
+  const wrapper = mount(App, { attachTo: document.body });
+  await nextTick();
+  const triggerEl = trigger.value;
+  const contentEl = content.value;
+  assert.ok(triggerEl && contentEl && popover);
+
+  const open = async () => {
+    click(triggerEl);
+    await nextTick();
+    await nextTick();
+  };
+
+  // Apply the non-default values first.
+  await open();
+  assert.equal(contentEl.dataset.placement, "top");
+  assert.equal(contentEl.dataset.side, "top");
+  assert.equal(contentEl.dataset.align, "center");
+  // `offset` is observable through geometry: at 24 px the content sits 24 px
+  // further along the side axis than it will at the default of 0.
+  const topWithOffset = Number.parseFloat(contentEl.style.top);
+
+  // Reset every one of them. An omitted key means "keep the old value"; only an
+  // explicit undefined means "go back to the default" (the controller merges
+  // `{ ...old, ...next }`).
+  placement.value = undefined;
+  offset.value = undefined;
+  flip.value = undefined;
+  dir.value = undefined;
+  await nextTick();
+  await nextTick();
+
+  assert.equal(
+    contentEl.dataset.placement,
+    "bottom-start",
+    "placement returns to the popover default",
+  );
+  assert.equal(contentEl.dataset.side, "bottom");
+  assert.equal(contentEl.dataset.align, "start");
+  const topAfterReset = Number.parseFloat(contentEl.style.top);
+  assert.equal(Math.round(topAfterReset - topWithOffset), 24, "offset returns to the 0 px default");
+
   wrapper.unmount();
 });
