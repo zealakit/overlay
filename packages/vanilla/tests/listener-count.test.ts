@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
-import { createDialog, createPopover, createTooltip } from "../dist/index.js";
+import { createContextMenu, createDialog, createPopover, createTooltip } from "../dist/index.js";
 
 /**
  * `[NP1]`/`[NP2]` for the vanilla adapter: N overlays must not mean N document
@@ -28,13 +28,33 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
+/**
+ * The prototype that actually owns `addEventListener` for elements.
+ *
+ * happy-dom's nodes do **not** inherit from the global `EventTarget`: their chain
+ * ends in a second, internal `EventTarget` constructor, so patching the global one
+ * counts nothing and every "0 listeners" assertion would be vacuous.
+ *
+ * @returns The prototype object to patch.
+ */
+function listenerOwner(): { addEventListener: unknown; removeEventListener: unknown } {
+  let proto: object | null = Object.getPrototypeOf(document.createElement("div"));
+  while (proto !== null && !Object.prototype.hasOwnProperty.call(proto, "addEventListener")) {
+    proto = Object.getPrototypeOf(proto);
+  }
+  assert.ok(proto !== null, "no prototype owning addEventListener");
+  return proto as { addEventListener: unknown; removeEventListener: unknown };
+}
+
 /** Count listener registrations while `run` executes. */
 function tally(run: () => void): Tally {
   const result: Tally = { documentAdds: 0, documentRemoves: 0, elementAdds: 0, elementRemoves: 0 };
   const add = document.addEventListener.bind(document);
   const remove = document.removeEventListener.bind(document);
-  const elementAdd = EventTarget.prototype.addEventListener;
-  const elementRemove = EventTarget.prototype.removeEventListener;
+  const owner = listenerOwner();
+  const elementAdd = owner.addEventListener as typeof EventTarget.prototype.addEventListener;
+  const elementRemove =
+    owner.removeEventListener as typeof EventTarget.prototype.removeEventListener;
 
   document.addEventListener = ((...args: Parameters<typeof add>) => {
     result.documentAdds += 1;
@@ -44,7 +64,7 @@ function tally(run: () => void): Tally {
     result.documentRemoves += 1;
     return remove(...args);
   }) as typeof document.removeEventListener;
-  EventTarget.prototype.addEventListener = function patchedAdd(
+  owner.addEventListener = function patchedAdd(
     this: EventTarget,
     ...args: Parameters<typeof elementAdd>
   ) {
@@ -53,7 +73,7 @@ function tally(run: () => void): Tally {
     }
     return elementAdd.apply(this, args as never);
   } as typeof elementAdd;
-  EventTarget.prototype.removeEventListener = function patchedRemove(
+  owner.removeEventListener = function patchedRemove(
     this: EventTarget,
     ...args: Parameters<typeof elementRemove>
   ) {
@@ -68,13 +88,13 @@ function tally(run: () => void): Tally {
   } finally {
     document.addEventListener = add;
     document.removeEventListener = remove;
-    EventTarget.prototype.addEventListener = elementAdd;
-    EventTarget.prototype.removeEventListener = elementRemove;
+    owner.addEventListener = elementAdd;
+    owner.removeEventListener = elementRemove;
   }
   return result;
 }
 
-function pair(kind: "popover" | "dialog" | "tooltip"): () => void {
+function pair(kind: "popover" | "dialog" | "tooltip" | "menu"): () => void {
   const trigger = document.createElement("button");
   trigger.type = "button";
   const content = document.createElement("div");
@@ -85,12 +105,14 @@ function pair(kind: "popover" | "dialog" | "tooltip"): () => void {
       ? createDialog({ trigger, content })
       : kind === "tooltip"
         ? createTooltip({ trigger, content })
-        : createPopover({ trigger, content });
+        : kind === "menu"
+          ? createContextMenu({ trigger, content })
+          : createPopover({ trigger, content });
   cleanups.push(() => handle.destroy());
   return () => handle.destroy();
 }
 
-for (const kind of ["popover", "dialog", "tooltip"] as const) {
+for (const kind of ["popover", "dialog", "tooltip", "menu"] as const) {
   test(`[NP1] fifty ${kind}s add no document listener per instance`, () => {
     const first = tally(() => {
       pair(kind);
@@ -105,6 +127,11 @@ for (const kind of ["popover", "dialog", "tooltip"] as const) {
       first.documentAdds,
       "the document listener count does not depend on the number of instances",
     );
+    // Guard against a vacuous count: overlay does add element listeners.
+    assert.ok(
+      fifty.elementAdds > 0,
+      `the element listener count is real (${fifty.elementAdds} adds for 50 ${kind}s)`,
+    );
   });
 }
 
@@ -117,6 +144,10 @@ test("[NP2] the first open installs the engine's shared pair; later opens add no
     cleanups.push(() => popover.destroy());
     return tally(() => popover.open("imperative"));
   })();
+  assert.ok(
+    first.documentAdds > 0,
+    "the first open does install the engine's shared pair (not a vacuous 0)",
+  );
   assert.ok(
     first.documentAdds <= 2,
     "at most the engine's keydown/pointerdown pair, installed once per page",
@@ -135,17 +166,31 @@ test("[NP2] the first open installs the engine's shared pair; later opens add no
   assert.equal(second.documentAdds, 0, "fifty more opens add nothing to the document");
 });
 
-test("[NP4] mounting and unmounting 200 popovers leaves no listener behind", () => {
-  const result = tally(() => {
-    for (let index = 0; index < 200; index += 1) {
-      const destroy = pair("popover");
-      destroy();
-    }
+for (const kind of ["popover", "dialog", "tooltip", "menu"] as const) {
+  test(`[NP4] mounting and unmounting 60 ${kind}s leaves no listener behind`, () => {
+    const result = tally(() => {
+      for (let index = 0; index < 60; index += 1) {
+        const trigger = document.createElement("button");
+        const content = document.createElement("div");
+        document.body.append(trigger, content);
+        const overlay =
+          kind === "dialog"
+            ? createDialog({ trigger, content })
+            : kind === "tooltip"
+              ? createTooltip({ trigger, content })
+              : kind === "menu"
+                ? createContextMenu({ trigger, content })
+                : createPopover({ trigger, content });
+        overlay.open("imperative");
+        overlay.destroy();
+      }
+    });
+    assert.ok(result.elementAdds > 0, "the cycle really registers listeners");
+    assert.equal(
+      result.elementRemoves,
+      result.elementAdds,
+      "every element listener added was removed",
+    );
+    assert.equal(result.documentRemoves, result.documentAdds, "and every document one");
   });
-  assert.equal(
-    result.elementRemoves,
-    result.elementAdds,
-    "every element listener added was removed",
-  );
-  assert.equal(result.documentRemoves, result.documentAdds, "and every document one");
-});
+}
