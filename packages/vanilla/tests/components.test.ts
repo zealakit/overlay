@@ -211,6 +211,25 @@ test("Vanilla ContextMenu opens at pointer, focuses items, and navigates", () =>
   menu.destroy();
 });
 
+test("[APG-menu] Vanilla ContextMenu trigger carries no aria-expanded, closed or open", () => {
+  const trigger = append<HTMLDivElement>('<div id="ce-trigger">Target</div>');
+  const content = append<HTMLDivElement>(
+    '<div id="ce-content"><div role="menuitem">Copy</div></div>',
+  );
+  const menu = createContextMenu({ trigger, content, portal: document.body });
+  const check = (state: string): void => {
+    assert.equal(trigger.hasAttribute("aria-expanded"), false, `no aria-expanded while ${state}`);
+    assert.equal(trigger.getAttribute("aria-haspopup"), "menu");
+    assert.equal(trigger.dataset.state, state);
+  };
+  check("closed");
+  menu.open();
+  check("open");
+  menu.close();
+  check("closed");
+  menu.destroy();
+});
+
 test("Vanilla ContextMenu disabled preserves native context menu", () => {
   const trigger = append<HTMLDivElement>('<div id="cd-trigger">Target</div>');
   const content = append<HTMLDivElement>('<div id="cd-content">Menu</div>');

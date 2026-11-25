@@ -77,7 +77,6 @@ export const ContextMenuTrigger = forwardRef<HTMLElement, ContextMenuTriggerProp
       id: rest.id ?? menu.triggerId,
       tabIndex: tabIndex ?? 0,
       "aria-haspopup": "menu" as const,
-      "aria-expanded": menu.isOpen,
       "aria-controls": menu.isOpen ? menu.contentId : undefined,
       "data-state": menu.isOpen ? "open" : "closed",
       "data-context-menu-trigger": "",

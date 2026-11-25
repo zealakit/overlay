@@ -271,7 +271,8 @@ function semanticAttrs(
     id: `${context.contentId}-trigger`,
     "aria-haspopup":
       context.kind === "dialog" ? "dialog" : context.kind === "context-menu" ? "menu" : undefined,
-    "aria-expanded": String(open),
+    // Not on a context-menu target: ARIA does not allow it on a generic element.
+    "aria-expanded": context.kind === "context-menu" ? undefined : String(open),
     "aria-controls": controls,
   };
 }

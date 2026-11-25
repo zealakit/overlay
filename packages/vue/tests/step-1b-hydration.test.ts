@@ -95,5 +95,8 @@ for (const [name, parts, props, expected] of cases) {
     const { server, client } = await hydrate(parts, props);
     assert.match(server, expected);
     assert.equal(client, server);
+    if (name === "context menu") {
+      assert.doesNotMatch(server, /aria-expanded/);
+    }
   });
 }

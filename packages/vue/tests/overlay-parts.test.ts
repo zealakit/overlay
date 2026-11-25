@@ -280,3 +280,36 @@ test("parts throw a clear error outside their root", () => {
     console.warn = originalWarn;
   }
 });
+
+test("[APG-menu] the ContextMenuTrigger carries no aria-expanded, closed or open", async () => {
+  const wrapper = mount(
+    defineComponent({
+      setup() {
+        return () =>
+          h(
+            ContextMenu,
+            null,
+            slot(
+              h(ContextMenuTrigger, { id: "area" }, slot("Area")),
+              h(ContextMenuContent, null, slot(h(ContextMenuItem, null, slot("Copy")))),
+            ),
+          );
+      },
+    }),
+    { attachTo: document.body },
+  );
+  await nextTick();
+  const trigger = document.getElementById("area");
+  assert.ok(trigger, "#area should exist");
+  assert.equal(trigger.hasAttribute("aria-expanded"), false, "closed");
+  assert.equal(trigger.getAttribute("aria-haspopup"), "menu");
+
+  trigger.dispatchEvent(
+    new window.MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2 }),
+  );
+  await nextTick();
+  await nextTick();
+  assert.equal(trigger.getAttribute("data-state"), "open");
+  assert.equal(trigger.hasAttribute("aria-expanded"), false, "open");
+  wrapper.unmount();
+});

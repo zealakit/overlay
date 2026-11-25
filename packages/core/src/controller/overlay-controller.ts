@@ -238,7 +238,9 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
   const setTriggerOpenState = (open: boolean): void => {
     const trigger = options.trigger;
     trigger.dataset.state = open ? "open" : "closed";
-    if (options.kind !== "tooltip") {
+    // A tooltip trigger does not expand anything, and a context-menu target is a
+    // generic element, where ARIA does not allow `aria-expanded`.
+    if (options.kind !== "tooltip" && options.kind !== "context-menu") {
       trigger.setAttribute("aria-expanded", String(open));
     }
     if (open) {

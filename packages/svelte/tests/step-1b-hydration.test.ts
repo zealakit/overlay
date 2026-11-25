@@ -56,6 +56,7 @@ test("[NQ11] Svelte: server markup hydrates with no warnings and identical ids/a
   assert.match(server, /aria-expanded=false/);
   assert.match(server, /aria-haspopup=dialog/);
   assert.match(server, /aria-haspopup=menu/);
+  assert.equal(target.querySelector('[aria-haspopup="menu"][aria-expanded]'), null);
 
   const messages: string[] = [];
   const { warn, error } = console;

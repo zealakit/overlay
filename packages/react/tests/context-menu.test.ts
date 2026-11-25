@@ -108,7 +108,7 @@ test("opens at the pointer, focuses the first item, and selects an item", async 
   await waitFor(() => assert.ok(getMenu()));
   const menu = getMenu();
   assert.ok(menu);
-  assert.equal(trigger.getAttribute("aria-expanded"), "true");
+  assert.equal(trigger.getAttribute("data-state"), "open");
   await waitFor(() => assert.equal(document.activeElement, getItems()[0]));
   const copy = getItems()[0];
   assert.ok(copy);
@@ -134,7 +134,7 @@ test("disabled ContextMenu does not suppress or open the native menu", async () 
     await Promise.resolve();
   });
   assert.equal(getMenu(), null);
-  assert.equal(trigger.getAttribute("aria-expanded"), "false");
+  assert.equal(trigger.getAttribute("data-state"), "closed");
 });
 
 test("keyboard invocation anchors to the trigger and Escape restores focus", async () => {
@@ -914,4 +914,18 @@ test("[APG-menu] arrow keys wrap from the first item to the last and back", asyn
   assert.equal(document.activeElement?.textContent, "Cut");
   await press("ArrowDown");
   assert.equal(document.activeElement?.textContent, "Copy");
+});
+
+test("[APG-menu] the context menu trigger carries no aria-expanded, closed or open", async () => {
+  render(basicMenu().element);
+  const trigger = getTrigger();
+  assert.equal(trigger.hasAttribute("aria-expanded"), false, "closed");
+  assert.equal(trigger.getAttribute("aria-haspopup"), "menu");
+
+  await act(async () => {
+    rightClick(trigger);
+  });
+  assert.ok(getMenu(), "the menu opened");
+  assert.equal(trigger.hasAttribute("aria-expanded"), false, "open");
+  assert.equal(trigger.getAttribute("data-state"), "open");
 });

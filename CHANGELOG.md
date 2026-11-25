@@ -23,6 +23,10 @@ and nothing here is published by an agent (D23).
 
 ### Changed
 
+- **Context-menu triggers no longer set `aria-expanded`** (all four adapters). The trigger is a
+  generic element, where ARIA does not allow the attribute (axe `aria-allowed-attr`, critical).
+  `aria-haspopup="menu"`, `aria-controls` while open and `data-state` are unchanged; style open
+  triggers with `[data-state="open"]`. Submenu triggers keep `aria-expanded`.
 - Generated ids are engine ids: `zealakit-overlay-N` instead of `overlay-N`. Every `aria-controls` /
   `aria-labelledby` relation still points at the right element; only the visible string changed.
 - Scroll lock now targets `documentElement` instead of `body` (§6 of the engine spec).
