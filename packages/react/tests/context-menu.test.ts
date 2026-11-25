@@ -886,3 +886,32 @@ test("selecting a nested item closes the whole menu hierarchy", async () => {
   await waitFor(() => assert.equal(document.querySelectorAll("[role='menu']").length, 0));
   assert.equal(selected, true);
 });
+
+test("[APG-menu] arrow keys wrap from the first item to the last and back", async () => {
+  render(
+    h(
+      ContextMenu,
+      null,
+      h(ContextMenuTrigger, null, "Area"),
+      h(
+        ContextMenuContent,
+        null,
+        h(ContextMenuItem, null, "Copy"),
+        h(ContextMenuItem, null, "Cut"),
+      ),
+    ),
+  );
+  fireEvent.contextMenu(getTrigger());
+  await waitFor(() => assert.equal(document.activeElement?.textContent, "Copy"));
+  const press = async (key: string) => {
+    await act(async () => {
+      dispatchKey(document.activeElement ?? document, { key });
+      await Promise.resolve();
+    });
+  };
+
+  await press("ArrowUp");
+  assert.equal(document.activeElement?.textContent, "Cut");
+  await press("ArrowDown");
+  assert.equal(document.activeElement?.textContent, "Copy");
+});

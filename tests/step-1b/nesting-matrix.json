@@ -5,19 +5,21 @@
       "composition": "Dialog > Popover",
       "rule": "Tab stays in the popover, then the dialog",
       "status": "todo",
-      "owner": "01-2"
+      "owner": "16-1"
     },
     {
       "composition": "Dialog > Dialog",
       "rule": "Escape closes only the inner dialog (E3)",
-      "status": "todo",
-      "owner": "01-2"
+      "status": "covered",
+      "owner": "01-2",
+      "test": "packages/react/tests/dialog.test.ts :: nested Dialogs give Escape priority to the child and restore focus/scroll correctly"
     },
     {
       "composition": "Popover > Dialog",
       "rule": "The dialog's Escape does not close the popover",
-      "status": "todo",
-      "owner": "01-2"
+      "status": "covered",
+      "owner": "01-2",
+      "test": "packages/react/tests/nesting.test.ts :: [NQ14] a dialog inside a popover takes the first Escape and leaves the popover open"
     },
     {
       "composition": "Dialog > Toast region",

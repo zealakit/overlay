@@ -1,19 +1,21 @@
 {
-  "note": "APG rows (00-foundation-3 \u00a74). status: covered | todo; owner is the plan that fills a todo row.",
+  "note": "APG rows (00-foundation-3 §4). status: covered | todo; owner is the plan that fills a todo row.",
   "rows": [
     {
       "component": "dialog",
       "behaviour": "Escape closes the top-most dialog and returns focus to the trigger",
       "keys": "Escape",
-      "status": "todo",
-      "owner": "01-2"
+      "status": "covered",
+      "owner": "01-2",
+      "test": "packages/react/tests/dialog.test.ts :: nested Dialogs give Escape priority to the child and restore focus/scroll correctly"
     },
     {
       "component": "dialog",
       "behaviour": "Tab and Shift+Tab cycle inside the dialog",
       "keys": "Tab",
-      "status": "todo",
-      "owner": "01-2"
+      "status": "covered",
+      "owner": "01-2",
+      "test": "packages/react/tests/dialog.test.ts :: Tab and Shift+Tab wrap within a modal Dialog"
     },
     {
       "component": "popover",
@@ -33,29 +35,33 @@
       "component": "tooltip",
       "behaviour": "Escape dismisses a hover tooltip without moving focus",
       "keys": "Escape",
-      "status": "todo",
-      "owner": "01-2"
+      "status": "covered",
+      "owner": "01-2",
+      "test": "packages/react/tests/tooltip.test.ts :: Escape closes the tooltip and does not move focus"
     },
     {
       "component": "context-menu",
       "behaviour": "Shift+F10 and the context-menu key open the menu at the pointer",
       "keys": "Shift+F10",
-      "status": "todo",
-      "owner": "01-2"
+      "status": "covered",
+      "owner": "01-2",
+      "test": "packages/react/tests/context-menu.test.ts :: keyboard invocation anchors to the trigger and Escape restores focus"
     },
     {
       "component": "context-menu",
       "behaviour": "Arrow keys traverse items and wrap",
       "keys": "ArrowDown",
-      "status": "todo",
-      "owner": "01-2"
+      "status": "covered",
+      "owner": "01-2",
+      "test": "packages/react/tests/context-menu.test.ts :: [APG-menu] arrow keys wrap from the first item to the last and back"
     },
     {
       "component": "menu",
       "behaviour": "Enter activates, Escape closes and restores focus",
       "keys": "Enter",
-      "status": "todo",
-      "owner": "01-2"
+      "status": "covered",
+      "owner": "01-2",
+      "test": "packages/react/tests/context-menu.test.ts :: supports arrow, Home/End, Enter/Space, and typeahead keyboard navigation"
     }
   ]
 }
