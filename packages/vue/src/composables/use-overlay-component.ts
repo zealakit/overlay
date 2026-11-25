@@ -88,6 +88,11 @@ export type UseOverlayComponentReturn = {
   dispose(): void;
 };
 
+/** Include `key` only when it has a value, for `exactOptionalPropertyTypes`. */
+function define<K extends string, V>(key: K, value: V | undefined): Partial<Record<K, V>> {
+  return value === undefined ? {} : ({ [key]: value } as Record<K, V>);
+}
+
 export function useOverlayComponent(
   kind: OverlayControllerKind,
   options: UseOverlayComponentOptions,
@@ -112,10 +117,12 @@ export function useOverlayComponent(
     if (!arrow || !element) {
       return null;
     }
+    const size = toValue(arrow.size);
+    const padding = toValue(arrow.padding);
     return {
       element,
-      size: toValue(arrow.size),
-      padding: toValue(arrow.padding),
+      ...(size === undefined ? {} : { size }),
+      ...(padding === undefined ? {} : { padding }),
     };
   };
 
@@ -131,24 +138,42 @@ export function useOverlayComponent(
     destroyController();
     const initialOpen = toValue(options.open);
     const next = createOverlayController({
-      ...options,
+      ...define("disabled", toValue(options.disabled)),
+      ...define("dismissOnEscape", toValue(options.dismissOnEscape)),
+      ...define("dismissOnOutsidePress", toValue(options.dismissOnOutsidePress)),
+      ...define("modal", toValue(options.modal)),
+      ...define("lockScroll", toValue(options.lockScroll)),
+      ...define("trapFocus", toValue(options.trapFocus)),
+      ...define("restoreFocus", toValue(options.restoreFocus)),
+      ...define("defaultOpen", toValue(options.defaultOpen)),
+      ...define("portal", toValue(options.portal)),
+      ...define("boundaries", toValue(options.boundaries)),
+      ...define("stack", toValue(options.stack)),
+      ...define("parentLayer", toValue(options.parentLayer)),
+      ...define("toggleOnTriggerClick", options.toggleOnTriggerClick),
+      ...define("initialFocus", options.initialFocus),
+      ...define("finalFocus", options.finalFocus),
+      ...define("delay", options.delay),
+      ...define("closeDelay", options.closeDelay),
+      ...define("hoverableContent", options.hoverableContent),
+      ...(options.onSelect === undefined ? {} : { onSelect: options.onSelect }),
       kind,
       trigger,
       content,
       backdrop: toValue(options.backdrop) ?? null,
-      open: initialOpen,
-      placement: toValue(options.placement),
-      offset: toValue(options.offset),
-      alignOffset: toValue(options.alignOffset),
-      flip: toValue(options.flip),
-      shift: toValue(options.shift),
-      padding: toValue(options.padding),
-      boundary: toValue(options.boundary),
-      strategy: toValue(options.strategy),
-      autoUpdate: toValue(options.autoUpdate),
-      dir: toValue(options.dir),
+      ...(initialOpen === undefined ? {} : { open: initialOpen }),
+      ...define("placement", toValue(options.placement)),
+      ...define("offset", toValue(options.offset)),
+      ...define("alignOffset", toValue(options.alignOffset)),
+      ...define("flip", toValue(options.flip)),
+      ...define("shift", toValue(options.shift)),
+      ...define("padding", toValue(options.padding)),
+      ...define("boundary", toValue(options.boundary)),
+      ...define("strategy", toValue(options.strategy)),
+      ...define("autoUpdate", toValue(options.autoUpdate)),
+      ...define("dir", toValue(options.dir)),
       arrow: resolveArrow(),
-      animation: toValue(options.animation),
+      ...define("animation", toValue(options.animation)),
       onOpenChange(open, reason) {
         isOpen.value = open;
         options.onOpenChange?.(open, reason);
@@ -199,16 +224,16 @@ export function useOverlayComponent(
     ],
     () => {
       controller.value?.setOptions({
-        placement: toValue(options.placement),
-        offset: toValue(options.offset),
-        alignOffset: toValue(options.alignOffset),
-        flip: toValue(options.flip),
-        shift: toValue(options.shift),
-        padding: toValue(options.padding),
-        boundary: toValue(options.boundary),
-        strategy: toValue(options.strategy),
-        autoUpdate: toValue(options.autoUpdate),
-        dir: toValue(options.dir),
+        ...define("placement", toValue(options.placement)),
+        ...define("offset", toValue(options.offset)),
+        ...define("alignOffset", toValue(options.alignOffset)),
+        ...define("flip", toValue(options.flip)),
+        ...define("shift", toValue(options.shift)),
+        ...define("padding", toValue(options.padding)),
+        ...define("boundary", toValue(options.boundary)),
+        ...define("strategy", toValue(options.strategy)),
+        ...define("autoUpdate", toValue(options.autoUpdate)),
+        ...define("dir", toValue(options.dir)),
       });
     },
     { flush: "post" },

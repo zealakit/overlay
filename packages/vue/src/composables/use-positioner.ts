@@ -1,3 +1,8 @@
+/** Include `key` only when it has a value, for `exactOptionalPropertyTypes`. */
+function define<K extends string, V>(key: K, value: V | undefined): Partial<Record<K, V>> {
+  return value === undefined ? {} : ({ [key]: value } as Record<K, V>);
+}
+
 import {
   computed,
   getCurrentInstance,
@@ -53,16 +58,16 @@ export type UsePositionerReturn = {
 export function usePositioner(options: UsePositionerOptions = {}): UsePositionerReturn {
   const referenceElement = computed(() => toValue(options.reference) ?? null);
   const floatingElement = computed(() => toValue(options.floating) ?? null);
-  const resolvedOptions = computed<PositionerOptions>(() => ({
-    placement: toValue(options.placement),
-    offset: toValue(options.offset),
-    alignOffset: toValue(options.alignOffset),
-    flip: toValue(options.flip),
-    shift: toValue(options.shift),
-    padding: toValue(options.padding),
-    boundary: toValue(options.boundary),
-    strategy: toValue(options.strategy),
-    autoUpdate: toValue(options.autoUpdate),
+  const resolvedOptions = computed<Partial<PositionerOptions>>(() => ({
+    ...define("placement", toValue(options.placement)),
+    ...define("offset", toValue(options.offset)),
+    ...define("alignOffset", toValue(options.alignOffset)),
+    ...define("flip", toValue(options.flip)),
+    ...define("shift", toValue(options.shift)),
+    ...define("padding", toValue(options.padding)),
+    ...define("boundary", toValue(options.boundary)),
+    ...define("strategy", toValue(options.strategy)),
+    ...define("autoUpdate", toValue(options.autoUpdate)),
   }));
 
   const positioner = shallowRef<Positioner | null>(null);
