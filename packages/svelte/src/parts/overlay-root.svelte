@@ -1,6 +1,11 @@
 <script lang="ts">
   import { untrack } from "svelte";
-  import { createOverlayController, type OverlayController } from "@zealakit/overlay-core";
+  import {
+    createOverlayController,
+    type OverlayController,
+    type OverlayControllerOptions,
+  } from "@zealakit/overlay-core";
+  import { withoutUndefined } from "../without-undefined.js";
   import { setOverlayContext } from "./context.js";
   import type { OverlayRootProps } from "./types.js";
 
@@ -58,45 +63,47 @@
       return;
     }
     const next = untrack(() =>
-      createOverlayController({
-        kind,
-        trigger,
-        content,
-        backdrop,
-        open,
-        defaultOpen,
-        disabled,
-        placement,
-        offset,
-        alignOffset,
-        flip,
-        shift,
-        padding,
-        boundary,
-        strategy,
-        autoUpdate,
-        dir,
-        dismissOnEscape,
-        dismissOnOutsidePress,
-        portal: portal === false ? null : portal === true ? document.body : portal,
-        animation,
-        arrow: arrowOptions(),
-        delay,
-        closeDelay,
-        hoverableContent,
-        modal,
-        lockScroll,
-        trapFocus,
-        initialFocus,
-        restoreFocus,
-        onOpenChange: (value, reason) => {
-          isOpen = value;
-          if (open !== undefined) {
-            open = value;
-          }
-          onOpenChange?.(value, reason);
-        },
-      }),
+      createOverlayController(
+        withoutUndefined<OverlayControllerOptions>({
+          kind,
+          trigger,
+          content,
+          backdrop,
+          open,
+          defaultOpen,
+          disabled,
+          placement,
+          offset,
+          alignOffset,
+          flip,
+          shift,
+          padding,
+          boundary,
+          strategy,
+          autoUpdate,
+          dir,
+          dismissOnEscape,
+          dismissOnOutsidePress,
+          portal: portal === false ? null : portal === true ? document.body : portal,
+          animation,
+          arrow: arrowOptions(),
+          delay,
+          closeDelay,
+          hoverableContent,
+          modal,
+          lockScroll,
+          trapFocus,
+          initialFocus,
+          restoreFocus,
+          onOpenChange: (value, reason) => {
+            isOpen = value;
+            if (open !== undefined) {
+              open = value;
+            }
+            onOpenChange?.(value, reason);
+          },
+        }),
+      ),
     );
     controller = next;
     isOpen = next.isOpen;

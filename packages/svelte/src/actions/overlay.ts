@@ -5,11 +5,13 @@ import type {
   Placement,
   PositionerBoundary,
   PositionerOptions,
+  PositionerOptionsPatch,
   PositionerResult,
   Strategy,
 } from "@zealakit/overlay-core";
 import { createLayer } from "../layer/create-layer.js";
 import { createPositioner } from "../positioning/create-positioner.js";
+import { withoutUndefined } from "../without-undefined.js";
 
 export type OverlayActionParams = {
   /** Anchor element; the action is attached to the floating element. */
@@ -42,7 +44,7 @@ export type OverlayActionParams = {
 export const overlay: Action<HTMLElement, OverlayActionParams | undefined> = (node, params) => {
   let current = params;
 
-  const positioningOptions = (next: OverlayActionParams | undefined): PositionerOptions => ({
+  const positioningOptions = (next: OverlayActionParams | undefined): PositionerOptionsPatch => ({
     placement: next?.placement,
     offset: next?.offset,
     alignOffset: next?.alignOffset,
@@ -55,7 +57,7 @@ export const overlay: Action<HTMLElement, OverlayActionParams | undefined> = (no
   });
 
   const positioner = createPositioner({
-    ...positioningOptions(params),
+    ...withoutUndefined<PositionerOptions>(positioningOptions(params)),
     reference: null,
     floating: null,
   });

@@ -11,8 +11,11 @@ import type {
 
 export type OverlayRootProps = {
   kind: OverlayControllerKind;
-  /** Controlled visibility. Use `bind:open` to keep it in sync. */
-  open?: boolean;
+  /**
+   * Controlled visibility. Use `bind:open` to keep it in sync.
+   * `undefined` means uncontrolled.
+   */
+  open?: boolean | undefined;
   defaultOpen?: boolean;
   disabled?: boolean;
   onOpenChange?: (open: boolean, reason: OverlayChangeReason) => void;

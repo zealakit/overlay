@@ -1,13 +1,14 @@
 import type { Action } from "svelte/action";
 import type { LayerStackHandle } from "@zealakit/overlay-core";
 import { type LayerOptions, createLayer } from "../layer/create-layer.js";
+import { type OptionsPatch, withoutUndefined } from "../without-undefined.js";
 
 export type LayerActionParams = Omit<LayerOptions, "element"> & {
   onRegistered?: (handle: LayerStackHandle | null) => void;
   onTopmostChange?: (isTopmost: boolean) => void;
 };
 
-function toLayerOptions(params: LayerActionParams | undefined): LayerOptions {
+function toLayerOptions(params: LayerActionParams | undefined): OptionsPatch<LayerOptions> {
   return {
     reference: params?.reference,
     boundaries: params?.boundaries,
@@ -28,7 +29,10 @@ function toLayerOptions(params: LayerActionParams | undefined): LayerOptions {
  */
 export const layer: Action<HTMLElement, LayerActionParams | undefined> = (node, params) => {
   let current = params;
-  const controller = createLayer({ ...toLayerOptions(params), element: node });
+  const controller = createLayer({
+    ...withoutUndefined<LayerOptions>(toLayerOptions(params)),
+    element: node,
+  });
 
   const unsubscribe = controller.subscribe((state) => {
     current?.onRegistered?.(state.handle);

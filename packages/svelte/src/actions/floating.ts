@@ -1,6 +1,12 @@
 import type { Action } from "svelte/action";
-import type { PositionerOptions, PositionerResult, ReferenceElement } from "@zealakit/overlay-core";
+import type {
+  PositionerOptions,
+  PositionerOptionsPatch,
+  PositionerResult,
+  ReferenceElement,
+} from "@zealakit/overlay-core";
 import { createPositioner } from "../positioning/create-positioner.js";
+import { withoutUndefined } from "../without-undefined.js";
 
 export type FloatingActionParams = PositionerOptions & {
   /** Anchor element. The action is attached to the floating element. */
@@ -21,7 +27,7 @@ export type FloatingActionParams = PositionerOptions & {
 export const floating: Action<HTMLElement, FloatingActionParams | undefined> = (node, params) => {
   let current = params;
 
-  const positioningOptions = (next: FloatingActionParams | undefined): PositionerOptions => ({
+  const positioningOptions = (next: FloatingActionParams | undefined): PositionerOptionsPatch => ({
     placement: next?.placement,
     offset: next?.offset,
     alignOffset: next?.alignOffset,
@@ -34,7 +40,7 @@ export const floating: Action<HTMLElement, FloatingActionParams | undefined> = (
   });
 
   const controller = createPositioner({
-    ...positioningOptions(params),
+    ...withoutUndefined<PositionerOptions>(positioningOptions(params)),
     reference: params?.reference ?? null,
     floating: params?.enabled === false ? null : node,
     applyStyles: params?.applyStyles ?? true,

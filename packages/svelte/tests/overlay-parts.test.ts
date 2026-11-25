@@ -35,6 +35,7 @@ async function render(
     <script>
       import {
         ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger,
+        ContextMenuGroup, ContextMenuShortcut,
         Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription,
         DialogTitle, DialogTrigger,
         Popover, PopoverClose, PopoverContent, PopoverTrigger,
@@ -277,4 +278,30 @@ test("root entry exports every Svelte component part", () => {
       `${name} is not exported from @zealakit/overlay-svelte`,
     );
   }
+});
+
+test("context menu group and shortcut forward their attributes and children", async () => {
+  await render(`
+    <ContextMenu>
+      <ContextMenuGroup class="group" data-probe="g" aria-label="Edit">
+        <span id="child">Cut</span>
+        <ContextMenuShortcut class="keys" data-probe="s">Ctrl+X</ContextMenuShortcut>
+      </ContextMenuGroup>
+    </ContextMenu>
+  `);
+
+  const group = document.querySelector('[data-probe="g"]');
+  assert.ok(group);
+  assert.equal(group.tagName, "DIV");
+  assert.equal(group.getAttribute("role"), "group");
+  assert.equal(group.getAttribute("class"), "group");
+  assert.equal(group.getAttribute("aria-label"), "Edit");
+  assert.ok(group.querySelector("#child"));
+
+  const shortcut = group.querySelector('[data-probe="s"]');
+  assert.ok(shortcut);
+  assert.equal(shortcut.tagName, "SPAN");
+  assert.equal(shortcut.getAttribute("aria-hidden"), "true");
+  assert.equal(shortcut.getAttribute("class"), "keys");
+  assert.equal(shortcut.textContent?.trim(), "Ctrl+X");
 });

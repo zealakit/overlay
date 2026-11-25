@@ -2,6 +2,7 @@ import type { Readable } from "svelte/store";
 import {
   type Positioner,
   type PositionerOptions,
+  type PositionerOptionsPatch,
   type PositionerResult,
   type ReferenceElement,
   createPositioner as createCorePositioner,
@@ -19,7 +20,7 @@ export type PositionerController = {
   /** Svelte-readable store of the latest result. */
   subscribe: Readable<PositionerResult | null>["subscribe"];
   update(): Promise<PositionerResult | null>;
-  setOptions(options: Partial<PositionerOptions>): void;
+  setOptions(options: PositionerOptionsPatch): void;
   setReference(reference: ReferenceElement | null): void;
   setFloating(floating: HTMLElement | null): void;
   setApplyStyles(applyStyles: boolean): void;

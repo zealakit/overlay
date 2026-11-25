@@ -2,7 +2,7 @@
   import type { PartProps } from "./types.js";
   import OverlayBlock from "./overlay-block.svelte";
 
-  let { children, ...rest }: PartProps = $props();
+  let props: PartProps = $props();
 </script>
 
-<OverlayBlock role="group" {...rest} {children} />
+<OverlayBlock role="group" {...props} />

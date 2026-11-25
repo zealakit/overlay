@@ -6,6 +6,7 @@ import {
   type LayerStackLease,
   acquireSharedLayerStack,
 } from "@zealakit/overlay-core";
+import type { OptionsPatch } from "../without-undefined.js";
 
 export type LayerOptions = {
   element?: Element | null;
@@ -28,7 +29,8 @@ export type LayerState = {
 
 export type LayerController = {
   subscribe: Readable<LayerState>["subscribe"];
-  setOptions(options: Partial<LayerOptions>): void;
+  /** An explicit `undefined` resets that option; a missing key keeps it. */
+  setOptions(options: OptionsPatch<LayerOptions>): void;
   dispose(): void;
 };
 
@@ -82,7 +84,7 @@ function sameSnapshot(first: Snapshot, second: Snapshot): boolean {
  * layer receives Escape/outside interactions, and cleanup is idempotent.
  */
 export function createLayer(options: LayerOptions = {}): LayerController {
-  let current: LayerOptions = { ...options };
+  let current: OptionsPatch<LayerOptions> = { ...options };
   let state: LayerState = { id: null, isTopmost: false, handle: null };
   let lease: LayerStackLease | null = null;
   let layerHandle: LayerStackHandle | null = null;
@@ -172,7 +174,7 @@ export function createLayer(options: LayerOptions = {}): LayerController {
       layerHandle = activeStack.register({
         element,
         reference,
-        boundaries: boundaries ?? undefined,
+        ...(boundaries === null ? {} : { boundaries }),
         parent,
         dismissOnEscape,
         dismissOnOutsidePress,
