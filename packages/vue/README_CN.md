@@ -17,6 +17,7 @@
 
 ```bash
 npm install @zealakit/overlay-vue
+npm install @zealakit/ui-engine   # peer
 
 # or yarn, pnpm, ...
 ```

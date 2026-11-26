@@ -17,6 +17,7 @@ Hãy style các phần qua `className`, `style` và các hook `data-*` bên dư�
 
 ```bash
 npm install @zealakit/overlay-react
+npm install @zealakit/ui-engine   # peer
 
 # or yarn, pnpm, ...
 ```

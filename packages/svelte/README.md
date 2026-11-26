@@ -17,6 +17,7 @@ Style the parts with `class`, `style`, and the `data-*` hooks below. Content sta
 
 ```bash
 npm install @zealakit/overlay-svelte
+npm install @zealakit/ui-engine   # peer
 
 # or yarn, pnpm, ...
 ```

@@ -17,6 +17,7 @@ Style the trigger and content with your own CSS and the `data-*` hooks below. Th
 
 ```bash
 npm install @zealakit/overlay-vanilla
+npm install @zealakit/ui-engine   # peer
 
 # or yarn, pnpm, ...
 ```

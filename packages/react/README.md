@@ -17,6 +17,7 @@ Style the parts through `className`, `style`, and the `data-*` hooks below. Clos
 
 ```bash
 npm install @zealakit/overlay-react
+npm install @zealakit/ui-engine   # peer
 
 # or yarn, pnpm, ...
 ```

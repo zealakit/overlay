@@ -34,9 +34,13 @@ Chỉ cần cài một adapter cho framework của bạn. Ứng dụng đã có 
 ```bash
 npm i @zealakit/ui-engine
 npm i @zealakit/overlay-vanilla
+npm i @zealakit/ui-engine   # peer
 npm i @zealakit/overlay-react
+npm i @zealakit/ui-engine   # peer
 npm i @zealakit/overlay-vue
+npm i @zealakit/ui-engine   # peer
 npm i @zealakit/overlay-svelte
+npm i @zealakit/ui-engine   # peer
 
 # or yarn, pnpm, ...
 ```

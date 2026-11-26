@@ -17,6 +17,7 @@ Hãy style trigger và content bằng CSS của bạn và các hook `data-*` bê
 
 ```bash
 npm install @zealakit/overlay-vanilla
+npm install @zealakit/ui-engine   # peer
 
 # or yarn, pnpm, ...
 ```

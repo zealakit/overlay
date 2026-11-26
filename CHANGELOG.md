@@ -14,6 +14,10 @@ and nothing here is published by an agent (D23).
   adapter: `npm i @zealakit/ui-engine @zealakit/overlay-react`. Overlay still has zero runtime
   dependencies and the engine is never bundled into an adapter.
 
+### Changed
+
+- **The animation timing types now come from `@zealakit/ui-engine/presence`** (E37). The public names and members (`AnimationConfig`, `ResolvedAnimationConfig`, `AnimationEasing`, `AnimationTimingFunction`) are unchanged, and overlay still owns its defaults (160 ms, 0, `ease-in-out`, off unless requested). No code change for users.
+
 ### Fixed
 
 - Vue, Svelte and Vanilla (`initOverlays`): a popover or tooltip inside a modal dialog is now
