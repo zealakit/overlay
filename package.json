@@ -72,11 +72,13 @@
     "check:size-regression": "node scripts/check-size-regression.mjs",
     "size:baseline": "node scripts/check-size-regression.mjs --write",
     "test:step-1b": "node --test tests/step-1b/*.test.ts",
-    "test:scripts": "node --test scripts/tests/*.test.mjs"
+    "test:scripts": "node --test scripts/tests/*.test.mjs",
+    "check:browser-axe": "node scripts/browser-axe.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/node": "^24.19.0",
+    "axe-core": "^4.14.1",
     "esbuild": "^0.28.2",
     "oxfmt": "0.79.0",
     "oxlint": "1.94.0",

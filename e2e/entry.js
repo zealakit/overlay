@@ -67,12 +67,14 @@ window.__overlay = {
   async openDialogs() {
     const triggerOuter = button("outer-trigger", "Outer");
     const contentOuter = panel("outer-content", "Outer dialog");
+    contentOuter.setAttribute("aria-label", "Outer dialog");
     const innerTrigger = document.createElement("button");
     innerTrigger.type = "button";
     innerTrigger.id = "inner-trigger";
     innerTrigger.textContent = "Inner";
     contentOuter.append(innerTrigger);
     const contentInner = panel("inner-content", "Inner dialog");
+    contentInner.setAttribute("aria-label", "Inner dialog");
 
     const outer = createDialog({ trigger: triggerOuter, content: contentOuter });
     const inner = createDialog({ trigger: innerTrigger, content: contentInner });
