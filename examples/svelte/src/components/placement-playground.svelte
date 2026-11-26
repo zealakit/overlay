@@ -81,7 +81,8 @@
       id="placement-preview"
       class="floating-preview"
       data-placement={rendered}
-      style="position: fixed; left: 0; top: 0; visibility: hidden"
+      style="position: fixed; left: 0; top: 0"
+      style:visibility={result ? "visible" : "hidden"}
       use:floating={{
         reference,
         placement,

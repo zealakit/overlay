@@ -254,6 +254,12 @@ button[data-active="true"] {
   pointer-events: none;
 }
 
+/* `display: flex` above would override the UA's `[hidden]` rule; the playground
+   closes the preview by setting `hidden`. */
+.floating-preview[hidden] {
+  display: none;
+}
+
 .floating-preview span {
   color: #7d8a9e;
   font-size: 9px;
