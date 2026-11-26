@@ -140,3 +140,55 @@ test("initOverlays supports dialogs and context menu items", () => {
   assert.equal(byId("menu").hidden, true);
   overlays.destroy();
 });
+
+// A popover or tooltip inside a modal dialog is portaled into the dialog's content, as in
+// overlay-react: portaled to `body` it sits outside the focus trap, which then takes focus
+// away from everything inside it.
+const nested = (popover = "", dialog = "") => `
+  <div data-overlay="dialog" ${dialog}>
+    <button id="dt" data-trigger>Open dialog</button>
+    <div id="dc" data-content hidden>
+      <div data-overlay="popover" ${popover}>
+        <button id="pt" data-trigger>Open popover</button>
+        <div id="pc" data-content hidden><input id="field" /></div>
+      </div>
+    </div>
+  </div>`;
+const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
+
+test("a popover inside a dialog stays inside it, and its input can take focus", async () => {
+  append(nested());
+  const overlays = initOverlays();
+  click(byId("dt"));
+  await settle();
+  click(byId("pt"));
+  await settle();
+  // Compare booleans, not elements: a failing element assertion prints the whole DOM.
+  assert.equal(byId("dc").contains(byId("pc")), true, "the popover stays inside the dialog");
+  byId("field").focus();
+  await settle();
+  assert.equal(document.activeElement?.id, "field");
+  overlays.destroy();
+});
+
+test("an explicit portal target, and a non-modal dialog, are left alone", async () => {
+  append('<div id="target"></div>');
+  append(nested('data-portal="#target"'));
+  const explicit = initOverlays();
+  click(byId("dt"));
+  await settle();
+  click(byId("pt"));
+  await settle();
+  assert.equal(byId("target").contains(byId("pc")), true);
+  explicit.destroy();
+  resetDom();
+
+  append(nested("", 'data-modal="false"'));
+  const nonModal = initOverlays();
+  click(byId("dt"));
+  await settle();
+  click(byId("pt"));
+  await settle();
+  assert.equal(byId("pc").parentElement === document.body, true);
+  nonModal.destroy();
+});

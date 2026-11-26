@@ -1,11 +1,14 @@
 <script lang="ts">
-  import { getOverlayContext } from "./context.js";
+  import { getOverlayContext, setDialogContent } from "./context.js";
   import { register } from "./register.js";
   import type { PartProps } from "./types.js";
 
   let { as, children, ...rest }: PartProps = $props();
 
   const context = getOverlayContext("Content");
+  if (context.isModalDialog) {
+    setDialogContent(() => context.contentElement);
+  }
 </script>
 
 <!-- `hidden` is only the initial state; the controller owns it afterwards. -->

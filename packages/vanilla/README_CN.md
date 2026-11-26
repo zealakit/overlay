@@ -82,6 +82,8 @@ document.addEventListener("overlay-change", (event) => {
 | `data-default-open` / `data-disabled` | `boolean` | `false` | 初始状态与禁用状态。 |
 | `...` | — | — | 其他属性保留在 host 上。host 会触发带 `{ open, reason }` 的 `overlay-change`，对于 context menu 还会触发带 `{ item, event }` 的 `overlay-select`；二者都会冒泡。 |
 
+> 在模态 Dialog 内部，Popover 或 Tooltip 会挂载到 Dialog 的内容元素中，而不是 `document.body`，这样 Dialog 的焦点限制会包含它。此时 Dialog 的样式和 `overflow` 也会作用于它。显式指定的挂载目标或关闭 portal 的设置仍然有效。
+
 ### Child markers
 
 | Attribute | Where | Purpose |

@@ -305,3 +305,57 @@ test("context menu group and shortcut forward their attributes and children", as
   assert.equal(shortcut.getAttribute("class"), "keys");
   assert.equal(shortcut.textContent?.trim(), "Ctrl+X");
 });
+
+// A popover or tooltip inside a modal Dialog is portaled into the Dialog's content, as in
+// overlay-react: portaled to `body` it sits outside the focus trap, which then takes focus
+// away from everything inside it.
+const nested = (popoverProps = "") => `
+  <Dialog>
+    <DialogTrigger id="dt">Open dialog</DialogTrigger>
+    <DialogContent id="dc">
+      <Popover ${popoverProps}>
+        <PopoverTrigger id="pt">Open popover</PopoverTrigger>
+        <PopoverContent id="pc"><input id="field" /></PopoverContent>
+      </Popover>
+      <Tooltip>
+        <TooltipTrigger id="tt">Hint</TooltipTrigger>
+        <TooltipContent id="tc">Help</TooltipContent>
+      </Tooltip>
+    </DialogContent>
+  </Dialog>`;
+const pressId = async (id: string) => {
+  byId(id).dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true }));
+  flushSync();
+  await tick();
+  await new Promise((resolve) => setTimeout(resolve, 20));
+};
+
+test("an input in a Popover inside a Dialog can take focus", async () => {
+  await render(nested());
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  await pressId("dt");
+  await pressId("pt");
+  // Compare booleans, not elements: a failing element assertion prints the whole DOM.
+  assert.equal(byId("dc").contains(byId("pc")), true, "the popover stays inside the Dialog");
+  byId("field").focus();
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  assert.equal(document.activeElement?.id, "field");
+});
+
+test("a Tooltip inside a Dialog is portaled into the Dialog", async () => {
+  await render(nested());
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  await pressId("dt");
+  byId("tt").dispatchEvent(new window.FocusEvent("focus"));
+  byId("tt").dispatchEvent(new window.FocusEvent("focusin", { bubbles: true }));
+  await new Promise((resolve) => setTimeout(resolve, 700));
+  assert.equal(byId("dc").contains(byId("tc")), true);
+});
+
+test("portal={false} inside a Dialog is still respected", async () => {
+  await render(nested("portal={false}"));
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  await pressId("dt");
+  await pressId("pt");
+  assert.equal(byId("pt").parentElement === byId("pc").parentElement, true, "not moved");
+});

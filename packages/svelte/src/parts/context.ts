@@ -12,6 +12,9 @@ export type OverlayPartsContext = {
   readonly controlsId: string;
   readonly titleId: string | null;
   readonly descriptionId: string | null;
+  /** A Dialog that traps focus and blocks the page behind it. */
+  readonly isModalDialog: boolean;
+  readonly contentElement: HTMLElement | null;
   setTrigger(element: HTMLElement | null): void;
   setContent(element: HTMLElement | null): void;
   setBackdrop(element: HTMLElement | null): void;
@@ -24,6 +27,20 @@ export type OverlayPartsContext = {
 };
 
 const key = Symbol("zealakit-overlay");
+const dialogContentKey = Symbol("zealakit-overlay-dialog-content");
+
+/**
+ * The content element of an enclosing modal Dialog. A nested Popover or Tooltip
+ * portals into it, as in overlay-react: portaled to `body` it would be outside
+ * the Dialog's focus trap, which then takes focus away from it.
+ */
+export function setDialogContent(element: () => HTMLElement | null): void {
+  setContext(dialogContentKey, element);
+}
+
+export function getDialogContent(): (() => HTMLElement | null) | undefined {
+  return getContext(dialogContentKey);
+}
 
 export function setOverlayContext(context: OverlayPartsContext): void {
   setContext(key, context);

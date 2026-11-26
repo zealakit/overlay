@@ -60,14 +60,30 @@ function arrowOption(element: HTMLElement, size: number | undefined) {
   return size === undefined ? { element } : { element, size };
 }
 
-function portal(data: DOMStringMap): Element | null {
+/**
+ * The content element of an enclosing modal dialog. A nested popover or tooltip
+ * portals into it, as in overlay-react: portaled to `body` it would be outside
+ * the dialog's focus trap, which then takes focus away from it.
+ */
+function enclosingDialogContent(host: HTMLElement): HTMLElement | null {
+  for (let node = host.parentElement; node; node = node.parentElement) {
+    if (!node.matches("[data-content]")) continue;
+    const owner = node.closest<HTMLElement>("[data-overlay]");
+    if (owner?.dataset.overlay === "dialog" && flag(owner.dataset.modal) !== false) return node;
+  }
+  return null;
+}
+
+function portal(host: HTMLElement, kind: OverlayControllerKind): Element | null {
+  const data = host.dataset;
   if (data.portal === "inline") {
     return null;
   }
   if (data.portal?.startsWith("#")) {
     return document.querySelector(data.portal) ?? document.body;
   }
-  return document.body;
+  const followsDialog = kind === "popover" || kind === "tooltip";
+  return (followsDialog && enclosingDialogContent(host)) || document.body;
 }
 
 function initialFocus(value: string | undefined): "container" | "first" | null | undefined {
@@ -167,7 +183,7 @@ function create(host: HTMLElement): Entry | null {
     ...(data.dir === "rtl" || data.dir === "ltr" ? { dir: data.dir } : {}),
     ...(dismissOnEscape === undefined ? {} : { dismissOnEscape }),
     ...(dismissOnOutsidePress === undefined ? {} : { dismissOnOutsidePress }),
-    portal: portal(data),
+    portal: portal(host, kind),
     ...(animationSetting === undefined ? {} : { animation: animationSetting }),
     arrow: arrowElement ? arrowOption(arrowElement, number(data.arrowSize)) : null,
     ...(delay === undefined ? {} : { delay }),

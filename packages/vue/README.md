@@ -78,6 +78,8 @@ import {
 | `restoreFocus` | `boolean` | `true` | Return focus to the trigger when closing from inside. |
 | `@update:open` / `@open-change` | `(open, reason) => void` | — | Emitted on every change; `reason` is `trigger`, `escape-key`, `outside-press`, `reference-press`, `select`, or `programmatic`. The default slot receives `{ open }`. |
 
+> Inside a modal Dialog, a Popover or Tooltip portals into the Dialog's content instead of `document.body`, so the Dialog's focus trap includes it. The Dialog's styles and `overflow` then apply to it. An explicit target, or turning the portal off, is respected.
+
 The root renders no element. It owns state and shares it with its parts, so a part used outside its root throws a clear error.
 
 ### `PopoverTrigger` props

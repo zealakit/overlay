@@ -38,10 +38,19 @@ export type OverlayPartsContext = {
   arrowEl: ElementRef;
   titleId: ShallowRef<string | null>;
   descriptionId: ShallowRef<string | null>;
+  /** A Dialog that traps focus and blocks the page behind it. */
+  isModalDialog(): boolean;
   open(reason?: OverlayChangeReason): void;
   close(reason?: OverlayChangeReason): void;
   toggle(reason?: OverlayChangeReason): void;
 };
+
+/**
+ * The content element of an enclosing modal Dialog. A nested Popover or Tooltip
+ * portals into it, as in overlay-react: portaled to `body` it would be outside
+ * the Dialog's focus trap, which then takes focus away from it.
+ */
+const dialogContentKey: InjectionKey<ElementRef> = Symbol("overlay-dialog-content");
 
 const contextKeys = new Map<string, InjectionKey<OverlayPartsContext>>();
 
@@ -140,6 +149,8 @@ function createRoot(prefix: string, kind: OverlayControllerKind) {
       const contentId = `${useId()}-content`;
       const titleId = shallowRef<string | null>(null);
       const descriptionId = shallowRef<string | null>(null);
+      const dialogContent = inject(dialogContentKey, null);
+      const followsDialog = kind === "popover" || kind === "tooltip";
 
       const overlay = useOverlayComponent(kind, {
         trigger: triggerEl,
@@ -182,7 +193,10 @@ function createRoot(prefix: string, kind: OverlayControllerKind) {
           if (typeof document === "undefined" || p.portal === false) {
             return null;
           }
-          return p.portal === true ? document.body : p.portal;
+          if (p.portal !== true) {
+            return p.portal;
+          }
+          return (followsDialog && dialogContent?.value) || document.body;
         },
         get delay() {
           return p.delay;
@@ -224,6 +238,7 @@ function createRoot(prefix: string, kind: OverlayControllerKind) {
         arrowEl,
         titleId,
         descriptionId,
+        isModalDialog: () => kind === "dialog" && p.modal !== false,
         open: overlay.open,
         close: overlay.close,
         toggle: overlay.toggle,
@@ -303,6 +318,9 @@ function createElementPart(
       onBeforeUnmount(() => {
         context[options.slot].value = null;
       });
+      if (options.slot === "contentEl" && context.isModalDialog()) {
+        provide(dialogContentKey, context.contentEl);
+      }
       return () =>
         h(
           props.as,

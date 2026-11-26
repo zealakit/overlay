@@ -6,7 +6,7 @@
     type OverlayControllerOptions,
   } from "@zealakit/overlay-core";
   import { withoutUndefined } from "../without-undefined.js";
-  import { setOverlayContext } from "./context.js";
+  import { getDialogContent, setOverlayContext } from "./context.js";
   import type { OverlayRootProps } from "./types.js";
 
   let {
@@ -54,6 +54,7 @@
   let descriptionId = $state.raw<string | null>(null);
   let controller = $state.raw<OverlayController | null>(null);
   let isOpen = $state(untrack(() => open ?? defaultOpen));
+  const dialogContent = getDialogContent();
 
   const arrowOptions = () =>
     arrow && arrowEl ? { element: arrowEl, size: arrowSize, padding: arrowPadding } : null;
@@ -65,6 +66,8 @@
     if (!trigger || !content) {
       return;
     }
+    const followsDialog = kind === "popover" || kind === "tooltip";
+    const enclosing = followsDialog ? dialogContent?.() : null;
     const next = untrack(() =>
       createOverlayController(
         withoutUndefined<OverlayControllerOptions>({
@@ -87,7 +90,7 @@
           dir,
           dismissOnEscape,
           dismissOnOutsidePress,
-          portal: portal === false ? null : portal === true ? document.body : portal,
+          portal: portal === false ? null : portal === true ? (enclosing ?? document.body) : portal,
           animation,
           arrow: arrowOptions(),
           delay,
@@ -167,6 +170,12 @@
     },
     get descriptionId() {
       return descriptionId;
+    },
+    get isModalDialog() {
+      return kind === "dialog" && modal;
+    },
+    get contentElement() {
+      return contentEl;
     },
     setTrigger: (element) => (triggerEl = element),
     setContent: (element) => (contentEl = element),

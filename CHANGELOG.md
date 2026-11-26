@@ -16,6 +16,12 @@ and nothing here is published by an agent (D23).
 
 ### Fixed
 
+- Vue, Svelte and Vanilla (`initOverlays`): a popover or tooltip inside a modal dialog is now
+  portaled into the dialog's content instead of `document.body`, as React already did. Before, the
+  dialog's focus trap took focus away from everything in the popover, so its inputs could not be
+  used. **DOM change:** such content is now a descendant of the dialog's content, so the dialog's
+  styles, `overflow` and CSS selectors apply to it. An explicit portal target or turning the portal
+  off is respected.
 - Svelte: trigger and content parts render ids and trigger ARIA on the server.
 - Svelte: `createPositioner().setOptions` now resets an option passed as `undefined`.
 - Vue: the trigger and content parts render their ids and trigger ARIA on the server, so

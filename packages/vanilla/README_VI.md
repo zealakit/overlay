@@ -82,6 +82,8 @@ document.addEventListener("overlay-change", (event) => {
 | `data-default-open` / `data-disabled` | `boolean` | `false` | Trạng thái ban đầu và trạng thái vô hiệu. |
 | `...` | — | — | Thuộc tính khác giữ nguyên trên host. Host phát `overlay-change` với `{ open, reason }` và, với context menu, `overlay-select` với `{ item, event }`; cả hai đều bubble. |
 
+> Bên trong một Dialog modal, Popover hoặc Tooltip được portal vào phần nội dung của Dialog thay vì `document.body`, để bẫy focus của Dialog bao gồm nó. Khi đó style và `overflow` của Dialog cũng áp dụng cho nó. Đích portal chỉ định rõ, hoặc tắt portal, vẫn được tôn trọng.
+
 ### Child markers
 
 | Attribute | Where | Purpose |

@@ -78,6 +78,8 @@ import {
 | `restoreFocus` | `boolean` | `true` | Trả focus về trigger khi đóng từ bên trong. |
 | `@update:open` / `@open-change` | `(open, reason) => void` | — | Phát ra mỗi khi đổi; `reason` là `trigger`, `escape-key`, `outside-press`, `reference-press`, `select` hoặc `programmatic`. Slot mặc định nhận `{ open }`. |
 
+> Bên trong một Dialog modal, Popover hoặc Tooltip được portal vào phần nội dung của Dialog thay vì `document.body`, để bẫy focus của Dialog bao gồm nó. Khi đó style và `overflow` của Dialog cũng áp dụng cho nó. Đích portal chỉ định rõ, hoặc tắt portal, vẫn được tôn trọng.
+
 Root không render phần tử nào. Nó giữ state và chia sẻ cho các phần con, nên dùng một phần ngoài root sẽ ném lỗi rõ ràng.
 
 ### `PopoverTrigger` props

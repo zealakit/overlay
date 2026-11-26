@@ -82,6 +82,8 @@ document.addEventListener("overlay-change", (event) => {
 | `data-default-open` / `data-disabled` | `boolean` | `false` | Initial state and disabled state. |
 | `...` | — | — | Other attributes stay on the host. The host dispatches `overlay-change` with `{ open, reason }` and, for context menus, `overlay-select` with `{ item, event }`; both bubble. |
 
+> Inside a modal Dialog, a Popover or Tooltip portals into the Dialog's content instead of `document.body`, so the Dialog's focus trap includes it. The Dialog's styles and `overflow` then apply to it. An explicit target, or turning the portal off, is respected.
+
 ### Child markers
 
 | Attribute | Where | Purpose |

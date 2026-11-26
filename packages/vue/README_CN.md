@@ -78,6 +78,8 @@ import {
 | `restoreFocus` | `boolean` | `true` | 从内部关闭时把焦点还给 trigger。 |
 | `@update:open` / `@open-change` | `(open, reason) => void` | — | 每次变化时触发；`reason` 为 `trigger`、`escape-key`、`outside-press`、`reference-press`、`select` 或 `programmatic`。默认 slot 接收 `{ open }`。 |
 
+> 在模态 Dialog 内部，Popover 或 Tooltip 会挂载到 Dialog 的内容元素中，而不是 `document.body`，这样 Dialog 的焦点限制会包含它。此时 Dialog 的样式和 `overflow` 也会作用于它。显式指定的挂载目标或关闭 portal 的设置仍然有效。
+
 根组件不渲染元素。它持有状态并与其各部分共享，因此在根组件之外使用某个部分会抛出清晰的错误。
 
 ### `PopoverTrigger` props
