@@ -8,10 +8,10 @@
       "gzip": 4923
     },
     "@zealakit/overlay-vanilla": {
-      "gzip": 3465
+      "gzip": 3884
     },
     "@zealakit/overlay-vue": {
-      "gzip": 6464
+      "gzip": 7455
     },
     "@zealakit/overlay-core": {
       "gzip": 25290
