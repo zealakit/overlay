@@ -16,7 +16,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const plansRoot = path.resolve(here, "../../../_plans");
 
 const MATRICES = ["apg-matrix.json", "nesting-matrix.json", "hydration-matrix.json"];
-const STATUSES = new Set(["covered", "todo"]);
+const STATUSES = new Set(["covered", "todo", "not-applicable"]);
 
 function load(name) {
   return JSON.parse(readFileSync(path.join(here, name), "utf8"));
@@ -34,7 +34,16 @@ for (const name of MATRICES) {
         (row.behaviour ?? row.rule ?? "").length > 10,
         `${name}: "${label}" needs a behaviour, not a placeholder`,
       );
-      assert.ok(STATUSES.has(row.status), `${name}: "${label}" status must be covered or todo`);
+      assert.ok(
+        STATUSES.has(row.status),
+        `${name}: "${label}" status must be covered, todo or not-applicable`,
+      );
+      if (row.status === "not-applicable") {
+        assert.ok(
+          typeof row.reason === "string" && row.reason.length > 20,
+          `${name}: a not-applicable row must give its reason`,
+        );
+      }
     }
   });
 

@@ -1,5 +1,5 @@
 {
-  "note": "APG rows (00-foundation-3 §4). status: covered | todo; owner is the plan that fills a todo row.",
+  "note": "APG rows (00-foundation-3 \u00a74). status: covered | todo; owner is the plan that fills a todo row.",
   "rows": [
     {
       "component": "dialog",
@@ -28,8 +28,9 @@
       "component": "popover",
       "behaviour": "Arrow keys move focus between items",
       "keys": "ArrowDown",
-      "status": "todo",
-      "owner": "01-2"
+      "status": "not-applicable",
+      "owner": "01-2",
+      "reason": "A plain popover is not a composite widget: APG defines arrow roving for menu/listbox/combobox, not for Popover. Overlay implements no arrow roving (Q1)."
     },
     {
       "component": "tooltip",
