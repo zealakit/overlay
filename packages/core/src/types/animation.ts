@@ -1,4 +1,11 @@
+import type {
+  AnimationEasing,
+  AnimationTiming,
+  ResolvedAnimationTiming,
+} from "@zealakit/ui-engine/presence";
 import type { Align, Side } from "./geometry.js";
+
+export type { AnimationEasing, AnimationTimingFunction } from "@zealakit/ui-engine/presence";
 
 /**
  * Direction of built-in movement. For `fade` it is the direction the popup
@@ -8,17 +15,6 @@ export type AnimationDirection = "up" | "down" | "left" | "right";
 
 /** Auto resolves from the final placement; explicit values take precedence. */
 export type AnimationDirectionSetting = AnimationDirection | "auto";
-
-/** Built-in timing presets. */
-export type AnimationTimingFunction = "ease-in-out" | "linear";
-
-/** Presets plus any valid CSS timing function (for example `cubic-bezier(...)`). */
-export type AnimationEasing =
-  | AnimationTimingFunction
-  | "ease"
-  | "ease-in"
-  | "ease-out"
-  | (string & {});
 
 /** Built-in presets plus consumer-defined animation. */
 export type AnimationType = "fade" | "expand" | "custom";
@@ -58,19 +54,17 @@ export function isCustomClasses(custom: CustomAnimation): custom is CustomAnimat
   return typeof custom.enter === "string";
 }
 
-export type AnimationConfig = {
-  /** Defaults to true when a config object is passed. */
-  enabled?: boolean;
+/**
+ * Overlay's animation option: the engine timing fields (E37) plus overlay's own.
+ *
+ * Defaults: duration 160 ms, delay 0, easing `ease-in-out`; enabled when a
+ * config object is passed.
+ */
+export type AnimationConfig = AnimationTiming & {
   /** `fade` (default), `expand` (grow from the anchor edge), or `custom`. */
   type?: AnimationType;
   /** Explicit direction; defaults to "auto" based on resolved placement. */
   direction?: AnimationDirectionSetting;
-  /** Milliseconds. Defaults to 160. */
-  duration?: number;
-  /** Milliseconds. Defaults to 0. */
-  delay?: number;
-  /** CSS timing function. Defaults to "ease-in-out". */
-  easing?: AnimationEasing;
   /** Required when type is "custom": CSS classes or Web Animations keyframes. */
   custom?: CustomAnimation;
 };
@@ -78,13 +72,9 @@ export type AnimationConfig = {
 /** Animation is disabled unless `true` or a config object is passed. */
 export type AnimationSetting = boolean | AnimationConfig;
 
-export type ResolvedAnimationConfig = {
-  enabled: boolean;
+export type ResolvedAnimationConfig = ResolvedAnimationTiming & {
   type: AnimationType;
   direction: AnimationDirectionSetting;
-  duration: number;
-  delay: number;
-  easing: AnimationEasing;
   custom: CustomAnimation | null;
 };
 
