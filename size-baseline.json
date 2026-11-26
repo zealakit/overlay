@@ -12,6 +12,9 @@
     },
     "@zealakit/overlay-vue": {
       "gzip": 6464
+    },
+    "@zealakit/overlay-core": {
+      "gzip": 25290
     }
   }
 }
