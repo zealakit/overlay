@@ -20,6 +20,7 @@ and nothing here is published by an agent (D23).
 
 ### Fixed
 
+- React: after Escape (or any close), focus returns to the Dialog's trigger. The focus trap stayed active during the exit and pulled focus back from the trigger before the unmount dropped it to `body`.
 - Vue, Svelte and Vanilla (`initOverlays`): a popover or tooltip inside a modal dialog is now
   portaled into the dialog's content instead of `document.body`, as React already did. Before, the
   dialog's focus trap took focus away from everything in the popover, so its inputs could not be
