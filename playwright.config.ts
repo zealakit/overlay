@@ -15,12 +15,23 @@ export default defineConfig({
     viewport: { width: 900, height: 640 },
     screenshot: "only-on-failure",
   },
-  webServer: {
-    command: "node e2e/build-bundle.mjs && node e2e/server.mjs",
-    port: 4180,
-    reuseExistingServer: !process.env.CI,
-    timeout: 30_000,
-  },
+  webServer: [
+    {
+      command: "node e2e/build-bundle.mjs && node e2e/server.mjs",
+      port: 4180,
+      reuseExistingServer: !process.env.CI,
+      timeout: 30_000,
+    },
+    {
+      // The React adapter's own close path: the example page is the regression
+      // surface for focus returning to the trigger after Escape.
+      cwd: "./examples/react",
+      command: "pnpm run build && pnpm exec vite preview --host 127.0.0.1 --port 4181 --strictPort",
+      port: 4181,
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+  ],
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     {

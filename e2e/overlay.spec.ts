@@ -104,3 +104,21 @@ test.skip("[NQ14] mixed adapters share one stack", () => {
 test.skip("[NP4] 1,000 open/close cycles retain no detached nodes", () => {
   // Needs a Chromium heap snapshot and a CDP session; tracked for 16-1.
 });
+
+test("[focus] the React Dialog returns focus to its trigger after Escape", async ({ page }) => {
+  await page.goto("http://127.0.0.1:4181/");
+  await page.getByRole("button", { name: "Open basic dialog", exact: true }).click();
+  await expect
+    .poll(() => page.evaluate(() => document.activeElement?.closest('[role="dialog"]') !== null))
+    .toBe(true);
+
+  await page.keyboard.press("Escape");
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const active = document.activeElement;
+        return active?.tagName === "BUTTON" && active.textContent?.trim() === "Open basic dialog";
+      }),
+    )
+    .toBe(true);
+});

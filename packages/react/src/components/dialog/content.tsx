@@ -223,6 +223,9 @@ export const DialogPopup = forwardRef<HTMLDivElement, DialogPopupProps>(function
   const focusInsideRef = useRef(false);
   const initialFocusAppliedRef = useRef(false);
   const capturedFocusRef = useRef<Element | null>(null);
+  // Disposed by the close cleanup before focus is restored, so the trap cannot
+  // pull focus back into a dialog that is leaving (and then drop it to body).
+  const containmentRef = useRef<{ dispose(): void } | null>(null);
   const triggerElementRef = useRef(dialog.triggerElement);
   const finalFocusRef = useRef(finalFocus);
   const restoreOnCloseRef = useRef(restoreOnClose);
@@ -289,6 +292,8 @@ export const DialogPopup = forwardRef<HTMLDivElement, DialogPopupProps>(function
     capturedFocusRef.current =
       triggerElementRef.current ?? getActiveElement(popupElement.ownerDocument);
     return () => {
+      containmentRef.current?.dispose();
+      containmentRef.current = null;
       const documentRef = popupElement.ownerDocument;
       const active = getActiveElement(documentRef);
       const focusWasInside =
@@ -352,8 +357,12 @@ export const DialogPopup = forwardRef<HTMLDivElement, DialogPopupProps>(function
       enabled: true,
       restoreFocus: false,
     });
+    containmentRef.current = containment;
     return () => {
       containment.dispose();
+      if (containmentRef.current === containment) {
+        containmentRef.current = null;
+      }
     };
   }, [dialog.modal, layer.isTopmost, popupElement]);
 
