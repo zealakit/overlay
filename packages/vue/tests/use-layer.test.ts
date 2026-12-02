@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { defineComponent, effectScope, h, nextTick, ref } from "vue";
 import type { MaybeRefOrGetter } from "vue";
-import type { DismissReason, LayerStack, LayerStackHandle } from "@zealakit/overlay-core";
-import { createLayerStack } from "@zealakit/overlay-core";
+import type { DismissReason, LayerStack, LayerStackHandle } from "@zealakit/overlay";
+import { createLayerStack } from "@zealakit/overlay";
 import { enableAutoUnmount, mount } from "@vue/test-utils";
 import { useLayer } from "../dist/index.js";
 import {

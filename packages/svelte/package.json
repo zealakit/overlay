@@ -47,19 +47,19 @@
     },
     "./package.json": "./package.json"
   },
-  "dependencies": {
-    "@zealakit/overlay-core": "workspace:^"
-  },
+  "dependencies": {},
   "peerDependencies": {
     "svelte": "^5.20.0",
+    "@zealakit/overlay": "workspace:^",
     "@zealakit/ui-engine": "^1.0.0-beta.1"
   },
   "devDependencies": {
     "@sveltejs/package": "^3.0.2",
+    "@zealakit/overlay": "workspace:^",
+    "@zealakit/ui-engine": "^1.0.0-beta.1",
     "happy-dom": "^21.0.4",
     "svelte": "^5.57.3",
-    "svelte-check": "^4.7.8",
-    "@zealakit/ui-engine": "^1.0.0-beta.1"
+    "svelte-check": "^4.7.8"
   },
   "scripts": {
     "build": "rm -rf dist && svelte-package -i src -o dist",

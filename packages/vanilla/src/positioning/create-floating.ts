@@ -6,7 +6,7 @@ import {
   type PositionerResult,
   type ReferenceElement,
   createPositioner,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 
 export type FloatingOptions = PositionerOptions & {
   reference?: ReferenceElement | null;

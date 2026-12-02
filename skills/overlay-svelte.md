@@ -11,15 +11,14 @@ Use `@zealakit/overlay-svelte` for headless Popover, Tooltip, Dialog, and Contex
 The package owns positioning, layering, dismissal, focus, and ARIA wiring. You own all CSS and
 visual markup.
 
-`@zealakit/overlay-core` is an internal kernel bundled inside the adapter and not published to
-npm. Never install it or import from it in application code.
+`@zealakit/overlay` (headless core) and `@zealakit/ui-engine` are required peer dependencies installed alongside `@zealakit/overlay-svelte`.
 
 ## Install
 
 ```bash
-npm install @zealakit/overlay-svelte
-# or: pnpm add @zealakit/overlay-svelte
-# or: yarn add @zealakit/overlay-svelte
+npm install @zealakit/overlay @zealakit/overlay-svelte @zealakit/ui-engine
+# or: pnpm add @zealakit/overlay @zealakit/overlay-svelte @zealakit/ui-engine
+# or: yarn add @zealakit/overlay @zealakit/overlay-svelte @zealakit/ui-engine
 ```
 
 Peer dependency: `svelte` `^5.20.0`. The app already provides it. Components ship as `.svelte`

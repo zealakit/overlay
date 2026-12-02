@@ -15,7 +15,7 @@ Read `.agents/AGENTS.md` first. Keep this file compact; add separate skills only
 ```text
 vanilla ─┐
 react ───┤
-vue ─────┼──> @zealakit/overlay-core
+vue ─────┼──> @zealakit/overlay
 svelte ──┘
 
 examples/* -> adapters
@@ -143,7 +143,7 @@ bump gated by the Core positioner tests.
 - Preflight: `pnpm install --frozen-lockfile`, `pnpm clean`, `pnpm check`, `pnpm readme:check`,
   build every example, then `pnpm pack:packages` (tarballs in `artifacts/`, no publish).
 - Inspect each adapter tarball: only `package.json`, `README*.md`, `LICENSE`, and `dist/**`
-  (including `dist/vendor/core/**`); no `workspace:` and no `@zealakit/overlay-core` in the
+  (including `dist/vendor/core/**`); no `workspace:` and no `@zealakit/overlay` in the
   manifest or `dist` outside the vendor folder; `main`/`module`/`types`/`exports` point into
   `dist`; no sources, tests, source maps, absolute paths, or credentials; metadata has repository, homepage, bugs,
   license, engines, and framework peers.

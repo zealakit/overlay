@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { acquireSharedLayerStack } from "@zealakit/overlay-core";
+import { acquireSharedLayerStack } from "@zealakit/overlay";
 import { Popover } from "../popover/popover.js";
 import {
   TooltipContext,

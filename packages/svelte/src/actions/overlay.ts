@@ -8,7 +8,7 @@ import type {
   PositionerOptionsPatch,
   PositionerResult,
   Strategy,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 import { createLayer } from "../layer/create-layer.js";
 import { createPositioner } from "../positioning/create-positioner.js";
 import { withoutUndefined } from "../without-undefined.js";

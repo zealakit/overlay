@@ -1,10 +1,10 @@
-# @zealakit/overlay-core
+# @zealakit/overlay
 
 [English](https://github.com/zealakit/overlay/blob/main/packages/core/README.md) | [Tiếng Việt](https://github.com/zealakit/overlay/blob/main/packages/core/README_VI.md) | [中文](https://github.com/zealakit/overlay/blob/main/packages/core/README_CN.md)
 
 ![Zealakit Overlay cover](https://github.com/zealakit/overlay/blob/main/assets/images/overlay-cover.jpg?raw=true)
 
-Kernel nội bộ cho định vị, phân lớp, focus và DOM controller của mọi adapter Zealakit Overlay. Core là package private và không bao giờ được publish lên npm: mỗi adapter đóng gói sẵn một bản core riêng, nên code ứng dụng dùng adapter của framework. Tài liệu này dành cho người đóng góp phát triển các adapter trong monorepo.
+Kernel định vị, phân lớp, focus và DOM controller không phụ thuộc framework cho Zealakit Overlay. Được publish lên npm dưới tên `@zealakit/overlay` để dùng trực tiếp (headless) hoặc làm peer dependency cho các framework adapter.
 
 Core không render gì và không kèm CSS. Controller chỉ ghi `position`, `left`, `top` inline cùng các thuộc tính `data-*`, nên CSS của bạn quyết định mọi hiển thị và animation thoát kết thúc gọn gàng.
 
@@ -16,10 +16,10 @@ Core không render gì và không kèm CSS. Controller chỉ ghi `position`, `le
 ## Install
 
 ```bash
-pnpm --filter @zealakit/overlay-core run build
+pnpm add @zealakit/overlay @zealakit/ui-engine
 ```
 
-Core không có trên npm nên không thể cài. Core được build trong workspace và, khi release, được chép vào tarball của từng adapter tại `dist/vendor/core`. State dùng chung toàn trang (layer stack, scroll lock, modal background, bộ đếm id) nằm trên `globalThis`, nên nhiều adapter trên cùng một trang vẫn dùng chung. Không có peer dependency. Runtime dependency duy nhất là `@floating-ui/dom`, được mỗi adapter khai báo thay cho core; nó nằm sau `createPositioner()` và không bao giờ xuất hiện trong public type.
+`@zealakit/overlay` không có runtime dependency và khai báo `@zealakit/ui-engine` là peer dependency để mọi gói Zealakit trên trang dùng chung một layer stack, một focus stack và một live region.
 
 ## Public API
 
@@ -45,7 +45,7 @@ Core không có trên npm nên không thể cài. Core được build trong work
 ### Quick start
 
 ```ts
-import { createPositioner } from "@zealakit/overlay-core";
+import { createPositioner } from "@zealakit/overlay";
 
 const positioner = createPositioner({
   reference: trigger,

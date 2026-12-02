@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import type { LayerStackHandle } from "@zealakit/overlay-core";
+import type { LayerStackHandle } from "@zealakit/overlay";
 
 export type ContextMenuDirection = "ltr" | "rtl";
 

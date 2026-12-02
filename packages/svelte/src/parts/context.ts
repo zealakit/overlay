@@ -1,6 +1,6 @@
 import { getContext, setContext } from "svelte";
 import { createId } from "@zealakit/ui-engine";
-import type { OverlayChangeReason, OverlayControllerKind } from "@zealakit/overlay-core";
+import type { OverlayChangeReason, OverlayControllerKind } from "@zealakit/overlay";
 
 /** State shared by every part of one overlay root. */
 export type OverlayPartsContext = {

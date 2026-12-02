@@ -10,7 +10,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { LayerStackHandle } from "@zealakit/overlay-core";
+import type { LayerStackHandle } from "@zealakit/overlay";
 import { OverlayLayerContext } from "../overlay-context.js";
 import {
   ContextMenuContext,

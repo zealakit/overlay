@@ -11,15 +11,14 @@ Use `@zealakit/overlay-react` for headless Popover, Tooltip, Dialog, and Context
 primitives. The package owns positioning, layering, dismissal, focus, and ARIA wiring. You own
 all CSS and visual markup.
 
-`@zealakit/overlay-core` is an internal kernel bundled inside the adapter and not published to
-npm. Never install it or import from it in application code.
+`@zealakit/overlay` (headless core) and `@zealakit/ui-engine` are required peer dependencies installed alongside `@zealakit/overlay-react`.
 
 ## Install
 
 ```bash
-npm install @zealakit/overlay-react
-# or: pnpm add @zealakit/overlay-react
-# or: yarn add @zealakit/overlay-react
+npm install @zealakit/overlay @zealakit/overlay-react @zealakit/ui-engine
+# or: pnpm add @zealakit/overlay @zealakit/overlay-react @zealakit/ui-engine
+# or: yarn add @zealakit/overlay @zealakit/overlay-react @zealakit/ui-engine
 ```
 
 Peer dependencies: `react` and `react-dom` `^18.0.0 || ^19.0.0`. The app already provides them.

@@ -20,7 +20,7 @@ import type {
   Placement,
   PositionerBoundary,
   Strategy,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 import { useOverlayComponent } from "../composables/use-overlay-component.js";
 
 type ElementRef = ShallowRef<HTMLElement | null>;

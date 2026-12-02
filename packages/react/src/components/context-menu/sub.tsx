@@ -19,7 +19,7 @@ import type {
   DismissReason,
   PositionerBoundary,
   Strategy,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 import { Slot, composeRefs } from "../slot.js";
 import { OverlayPresenceContext, useOverlayPresence } from "../../animation/presence.js";
 import { MenuSurface } from "./menu-surface.js";

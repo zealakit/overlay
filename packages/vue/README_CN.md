@@ -16,13 +16,12 @@
 ## Install
 
 ```bash
-npm install @zealakit/overlay-vue
-npm install @zealakit/ui-engine   # peer
+pnpm add @zealakit/overlay @zealakit/overlay-vue @zealakit/ui-engine
 
-# or yarn, pnpm, ...
+# or npm, yarn, ...
 ```
 
-Peer 依赖：`vue` `^3.5.0`；Vue 应用已提供该运行时。仅支持 ESM。组件是纯渲染函数，因此无需额外构建步骤。内部内核 `@zealakit/overlay-core` 已内置于本包中，不会发布到 npm；无需额外安装。
+Peer 依赖：`vue` `^3.5.0`（Vue 应用已提供该运行时），以及 `@zealakit/overlay` 和 `@zealakit/ui-engine`。仅支持 ESM。组件是纯渲染函数，因此无需额外构建步骤。
 
 ## Popover
 

@@ -1,10 +1,10 @@
-# @zealakit/overlay-core
+# @zealakit/overlay
 
 [English](https://github.com/zealakit/overlay/blob/main/packages/core/README.md) | [Tiếng Việt](https://github.com/zealakit/overlay/blob/main/packages/core/README_VI.md) | [中文](https://github.com/zealakit/overlay/blob/main/packages/core/README_CN.md)
 
 ![Zealakit Overlay cover](https://github.com/zealakit/overlay/blob/main/assets/images/overlay-cover.jpg?raw=true)
 
-供所有 Zealakit Overlay 适配器使用的内部内核，负责定位、分层、焦点和 DOM 控制器。Core 是私有包，从不发布到 npm：每个适配器都内置一份 core，因此应用代码应使用对应框架的适配器。本文档面向在 monorepo 内开发适配器的贡献者。
+无框架依赖的 Zealakit Overlay 内核，负责定位、分层、焦点和 DOM 控制器。以 `@zealakit/overlay` 发布到 npm，可直接用于 headless 场景或作为框架适配器的 peer 依赖。
 
 Core 不渲染任何内容，也不附带 CSS。控制器只写入内联的 `position`、`left`、`top` 与 `data-*` 属性，因此所有视觉都由你的 CSS 决定，退出动画也能干净收尾。
 
@@ -16,10 +16,10 @@ Core 不渲染任何内容，也不附带 CSS。控制器只写入内联的 `pos
 ## Install
 
 ```bash
-pnpm --filter @zealakit/overlay-core run build
+pnpm add @zealakit/overlay @zealakit/ui-engine
 ```
 
-Core 不在 npm 上，因此无法安装。它在 workspace 内构建，发布时会被复制到每个适配器 tarball 的 `dist/vendor/core` 中。页面级共享状态（layer 栈、滚动锁、模态背景、id 计数器）保存在 `globalThis` 上，因此同一页面上的多个适配器仍然共享它们。无 peer 依赖。唯一的运行时依赖是 `@floating-ui/dom`，由每个适配器代替 core 声明；它隐藏在 `createPositioner()` 之后，不会出现在公开类型中。
+`@zealakit/overlay` 没有运行时依赖，并将 `@zealakit/ui-engine` 声明为 peer 依赖，使同一页面上的所有 Zealakit 包共享同一个 layer stack、focus stack 和 live region。
 
 ## Public API
 
@@ -45,7 +45,7 @@ Core 不在 npm 上，因此无法安装。它在 workspace 内构建，发布�
 ### Quick start
 
 ```ts
-import { createPositioner } from "@zealakit/overlay-core";
+import { createPositioner } from "@zealakit/overlay";
 
 const positioner = createPositioner({
   reference: trigger,

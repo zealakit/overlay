@@ -6,7 +6,7 @@
 
 Headless overlay primitives for building popovers, tooltips, dialogs, and context menus in Vanilla TypeScript, React, Vue, and Svelte.
 
-- **Core** — an internal shared kernel for positioning, layers, focus, and the DOM controller, bundled inside every adapter and never published on its own.
+- **Core (`@zealakit/overlay`)** — framework-agnostic kernel for positioning, layers, focus, and the DOM controller, published to npm and usable directly (headless) or via adapters.
 - **Adapters** — React components, Vue composables, Svelte controllers and actions, and Vanilla controllers.
 - **SSR-safe** — importing a package never touches browser globals.
 
@@ -21,31 +21,30 @@ Overlay only handles positioning, layering, dismissal, focus, and accessibility 
 
 | Package | Framework/Runtime | Documentation |
 | --- | --- | --- |
-| `@zealakit/overlay-core` | Internal kernel (bundled, not on npm) | [README](https://github.com/zealakit/overlay/blob/main/packages/core/README.md) |
+| `@zealakit/overlay` | Headless core (framework-agnostic) | [README](https://github.com/zealakit/overlay/blob/main/packages/core/README.md) |
 | `@zealakit/overlay-vanilla` | Vanilla JS / TS | [README](https://github.com/zealakit/overlay/blob/main/packages/vanilla/README.md) |
 | `@zealakit/overlay-react` | React 18 / 19 | [README](https://github.com/zealakit/overlay/blob/main/packages/react/README.md) |
 | `@zealakit/overlay-vue` | Vue 3.5+ | [README](https://github.com/zealakit/overlay/blob/main/packages/vue/README.md) |
 | `@zealakit/overlay-svelte` | Svelte 5.20+ | [README](https://github.com/zealakit/overlay/blob/main/packages/svelte/README.md) |
 
-Install one adapter for your framework. Your app already provides the framework runtime, so you only add the adapter. Each adapter bundles `@zealakit/overlay-core`, which is not published to npm; you never install or configure core directly. No runtime is shared between adapters.
+Install `@zealakit/overlay`, `@zealakit/ui-engine`, and your framework adapter (or `@zealakit/overlay` + `@zealakit/ui-engine` for headless usage). Your app already provides the framework runtime. No runtime is shared between adapters.
 
 ## Installation
 
 ```bash
-npm i @zealakit/ui-engine
-npm i @zealakit/overlay-vanilla
-npm i @zealakit/ui-engine   # peer
-npm i @zealakit/overlay-react
-npm i @zealakit/ui-engine   # peer
-npm i @zealakit/overlay-vue
-npm i @zealakit/ui-engine   # peer
-npm i @zealakit/overlay-svelte
-npm i @zealakit/ui-engine   # peer
+# Headless core only
+pnpm add @zealakit/overlay @zealakit/ui-engine
 
-# or yarn, pnpm, ...
+# Framework adapters (3-piece install: core + adapter + engine)
+pnpm add @zealakit/overlay @zealakit/overlay-vanilla @zealakit/ui-engine
+pnpm add @zealakit/overlay @zealakit/overlay-react @zealakit/ui-engine
+pnpm add @zealakit/overlay @zealakit/overlay-vue @zealakit/ui-engine
+pnpm add @zealakit/overlay @zealakit/overlay-svelte @zealakit/ui-engine
+
+# or npm, yarn, ...
 ```
 
-Every adapter requires `@zealakit/ui-engine` as a **peer**: install it once per app so every
+Every package declares `@zealakit/ui-engine` (and adapters declare `@zealakit/overlay`) as a **peer**: install them once per app so every
 Zealakit package shares one layer stack, one focus stack, and one live region. Overlay itself has
 zero runtime dependencies and never bundles the engine.
 

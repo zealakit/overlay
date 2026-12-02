@@ -5,7 +5,7 @@ import {
   type LayerStackHandle,
   type LayerStackLease,
   acquireSharedLayerStack,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 import type { OptionsPatch } from "../without-undefined.js";
 
 export type LayerOptions = {

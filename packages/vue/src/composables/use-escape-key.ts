@@ -1,6 +1,6 @@
 import { getCurrentScope, onScopeDispose, toValue, watchEffect } from "vue";
 import type { MaybeRefOrGetter } from "vue";
-import { isEscapeKey, listen } from "@zealakit/overlay-core";
+import { isEscapeKey, listen } from "@zealakit/overlay";
 
 export type UseEscapeKeyOptions = {
   enabled?: MaybeRefOrGetter<boolean | undefined>;

@@ -10,12 +10,7 @@ import {
   type Ref,
   type ShallowRef,
 } from "vue";
-import type {
-  AnimationSetting,
-  Placement,
-  PositionerBoundary,
-  Strategy,
-} from "@zealakit/overlay-core";
+import type { AnimationSetting, Placement, PositionerBoundary, Strategy } from "@zealakit/overlay";
 import {
   createOverlayController,
   type OverlayArrowOptions,
@@ -23,7 +18,7 @@ import {
   type OverlayController,
   type OverlayControllerKind,
   type OverlayControllerOptions,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 
 type ReactivePositioningOptions = {
   placement?: MaybeRefOrGetter<Placement | undefined>;

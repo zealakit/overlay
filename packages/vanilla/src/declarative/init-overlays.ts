@@ -6,7 +6,7 @@ import {
   type Strategy,
   createOverlayController,
   isBrowser,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 import { createId } from "@zealakit/ui-engine";
 
 export type OverlayInstances = {

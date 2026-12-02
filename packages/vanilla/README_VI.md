@@ -16,13 +16,12 @@ Hãy style trigger và content bằng CSS của bạn và các hook `data-*` bê
 ## Install
 
 ```bash
-npm install @zealakit/overlay-vanilla
-npm install @zealakit/ui-engine   # peer
+pnpm add @zealakit/overlay @zealakit/overlay-vanilla @zealakit/ui-engine
 
-# or yarn, pnpm, ...
+# or npm, yarn, ...
 ```
 
-Không có peer dependency. Kernel nội bộ `@zealakit/overlay-core` đã được đóng gói sẵn trong package này và không có trên npm; không cần cài thêm gì. Chỉ ESM.
+Peer dependency: `@zealakit/overlay` và `@zealakit/ui-engine`. Chỉ ESM.
 
 ## Public API
 

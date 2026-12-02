@@ -16,13 +16,12 @@ Hãy style các phần bằng `class`, `style` và các hook `data-*` bên dư�
 ## Install
 
 ```bash
-npm install @zealakit/overlay-svelte
-npm install @zealakit/ui-engine   # peer
+pnpm add @zealakit/overlay @zealakit/overlay-svelte @zealakit/ui-engine
 
-# or yarn, pnpm, ...
+# or npm, yarn, ...
 ```
 
-Peer dependency: `svelte` `^5.20.0`; ứng dụng Svelte đã cung cấp sẵn. Chỉ Svelte 5; chỉ ESM. Component, controller và action dùng chung một entry, `@zealakit/overlay-svelte`. Các component phát hành dạng file `.svelte`, nên hãy dùng Vite với `@sveltejs/vite-plugin-svelte` (SvelteKit đã có sẵn). Kernel nội bộ `@zealakit/overlay-core` đã được đóng gói sẵn trong package này và không có trên npm; không cần cài thêm gì.
+Peer dependency: `svelte` `^5.20.0` (ứng dụng Svelte đã cung cấp sẵn), cùng `@zealakit/overlay` và `@zealakit/ui-engine`. Chỉ Svelte 5; chỉ ESM. Component, controller và action dùng chung một entry, `@zealakit/overlay-svelte`. Các component phát hành dạng file `.svelte`, nên hãy dùng Vite với `@sveltejs/vite-plugin-svelte` (SvelteKit đã có sẵn).
 
 ## Popover
 

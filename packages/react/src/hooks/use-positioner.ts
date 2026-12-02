@@ -10,7 +10,7 @@ import {
   type ReferenceElement,
   createPositioner,
   isSamePositionerResult,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 
 export type UsePositionerOptions = PositionerOptions & {
   /**

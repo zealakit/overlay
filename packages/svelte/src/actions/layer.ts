@@ -1,5 +1,5 @@
 import type { Action } from "svelte/action";
-import type { LayerStackHandle } from "@zealakit/overlay-core";
+import type { LayerStackHandle } from "@zealakit/overlay";
 import { type LayerOptions, createLayer } from "../layer/create-layer.js";
 import { type OptionsPatch, withoutUndefined } from "../without-undefined.js";
 

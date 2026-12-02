@@ -4,7 +4,7 @@ import type {
   PositionerOptionsPatch,
   PositionerResult,
   ReferenceElement,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 import { createPositioner } from "../positioning/create-positioner.js";
 import { withoutUndefined } from "../without-undefined.js";
 

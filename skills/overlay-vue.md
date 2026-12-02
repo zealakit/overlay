@@ -11,15 +11,14 @@ Use `@zealakit/overlay-vue` for headless Popover, Tooltip, Dialog, and ContextMe
 The package owns positioning, layering, dismissal, focus, and ARIA wiring. You own all CSS and
 visual markup.
 
-`@zealakit/overlay-core` is an internal kernel bundled inside the adapter and not published to
-npm. Never install it or import from it in application code.
+`@zealakit/overlay` (headless core) and `@zealakit/ui-engine` are required peer dependencies installed alongside `@zealakit/overlay-vue`.
 
 ## Install
 
 ```bash
-npm install @zealakit/overlay-vue
-# or: pnpm add @zealakit/overlay-vue
-# or: yarn add @zealakit/overlay-vue
+npm install @zealakit/overlay @zealakit/overlay-vue @zealakit/ui-engine
+# or: pnpm add @zealakit/overlay @zealakit/overlay-vue @zealakit/ui-engine
+# or: yarn add @zealakit/overlay @zealakit/overlay-vue @zealakit/ui-engine
 ```
 
 Peer dependency: `vue` `^3.5.0`. The app already provides it.

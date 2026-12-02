@@ -6,7 +6,7 @@
 
 Các primitive overlay headless để xây popover, tooltip, dialog và context menu bằng Vanilla TypeScript, React, Vue và Svelte.
 
-- **Core** — kernel dùng chung nội bộ cho định vị, layer, focus và DOM controller, được đóng gói sẵn trong mọi adapter và không publish riêng.
+- **Core (`@zealakit/overlay`)** — kernel không phụ thuộc framework cho định vị, layer, focus và DOM controller, được publish lên npm để dùng trực tiếp (headless) hoặc qua adapter.
 - **Adapter** — component React, composable Vue, controller và action Svelte, controller Vanilla.
 - **An toàn SSR** — import package không bao giờ chạm vào biến toàn cục của trình duyệt.
 
@@ -21,31 +21,30 @@ Overlay chỉ xử lý định vị, phân lớp, đóng, focus và thuộc tín
 
 | Package | Framework/Runtime | Documentation |
 | --- | --- | --- |
-| `@zealakit/overlay-core` | Kernel nội bộ (đóng gói sẵn, không có trên npm) | [README](https://github.com/zealakit/overlay/blob/main/packages/core/README_VI.md) |
+| `@zealakit/overlay` | Core headless (không phụ thuộc framework) | [README](https://github.com/zealakit/overlay/blob/main/packages/core/README_VI.md) |
 | `@zealakit/overlay-vanilla` | Vanilla JS / TS | [README](https://github.com/zealakit/overlay/blob/main/packages/vanilla/README_VI.md) |
 | `@zealakit/overlay-react` | React 18 / 19 | [README](https://github.com/zealakit/overlay/blob/main/packages/react/README_VI.md) |
 | `@zealakit/overlay-vue` | Vue 3.5+ | [README](https://github.com/zealakit/overlay/blob/main/packages/vue/README_VI.md) |
 | `@zealakit/overlay-svelte` | Svelte 5.20+ | [README](https://github.com/zealakit/overlay/blob/main/packages/svelte/README_VI.md) |
 
-Chỉ cần cài một adapter cho framework của bạn. Ứng dụng đã có sẵn framework runtime, nên bạn chỉ thêm adapter. Mỗi adapter đóng gói sẵn `@zealakit/overlay-core`, vốn không được publish lên npm; bạn không bao giờ cài hoặc cấu hình core trực tiếp. Các adapter không chia sẻ runtime với nhau.
+Cài `@zealakit/overlay`, `@zealakit/ui-engine` và adapter cho framework của bạn (hoặc chỉ `@zealakit/overlay` + `@zealakit/ui-engine` để dùng headless). Ứng dụng đã có sẵn framework runtime. Các adapter không chia sẻ runtime với nhau.
 
 ## Installation
 
 ```bash
-npm i @zealakit/ui-engine
-npm i @zealakit/overlay-vanilla
-npm i @zealakit/ui-engine   # peer
-npm i @zealakit/overlay-react
-npm i @zealakit/ui-engine   # peer
-npm i @zealakit/overlay-vue
-npm i @zealakit/ui-engine   # peer
-npm i @zealakit/overlay-svelte
-npm i @zealakit/ui-engine   # peer
+# Headless core only
+pnpm add @zealakit/overlay @zealakit/ui-engine
 
-# or yarn, pnpm, ...
+# Framework adapters (3-piece install: core + adapter + engine)
+pnpm add @zealakit/overlay @zealakit/overlay-vanilla @zealakit/ui-engine
+pnpm add @zealakit/overlay @zealakit/overlay-react @zealakit/ui-engine
+pnpm add @zealakit/overlay @zealakit/overlay-vue @zealakit/ui-engine
+pnpm add @zealakit/overlay @zealakit/overlay-svelte @zealakit/ui-engine
+
+# or npm, yarn, ...
 ```
 
-Mọi adapter cần `@zealakit/ui-engine` như một **peer**: cài một lần cho toàn app để mọi gói
+Mọi gói đều khai báo `@zealakit/ui-engine` (và các adapter khai báo `@zealakit/overlay`) là **peer**: cài một lần cho toàn app để mọi gói
 Zealakit dùng chung một layer stack, một focus stack và một live region. Bản thân overlay không có
 runtime dependency và không bundle engine.
 

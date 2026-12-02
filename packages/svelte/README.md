@@ -16,13 +16,12 @@ Style the parts with `class`, `style`, and the `data-*` hooks below. Content sta
 ## Install
 
 ```bash
-npm install @zealakit/overlay-svelte
-npm install @zealakit/ui-engine   # peer
+pnpm add @zealakit/overlay @zealakit/overlay-svelte @zealakit/ui-engine
 
-# or yarn, pnpm, ...
+# or npm, yarn, ...
 ```
 
-Peer dependency: `svelte` `^5.20.0`; a Svelte app already provides it. Svelte 5 only; ESM only. Components, controllers, and actions share one entry, `@zealakit/overlay-svelte`. Components ship as `.svelte` files, so use Vite with `@sveltejs/vite-plugin-svelte` (SvelteKit includes it). The internal `@zealakit/overlay-core` kernel is bundled inside this package and is not published to npm; there is nothing else to install.
+Peer dependencies: `svelte` `^5.20.0` (a Svelte app already provides it), plus `@zealakit/overlay` and `@zealakit/ui-engine`. Svelte 5 only; ESM only. Components, controllers, and actions share one entry, `@zealakit/overlay-svelte`. Components ship as `.svelte` files, so use Vite with `@sveltejs/vite-plugin-svelte` (SvelteKit includes it).
 
 ## Popover
 

@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import type { LayerStackHandle } from "@zealakit/overlay-core";
+import type { LayerStackHandle } from "@zealakit/overlay";
 import { compile } from "svelte/compiler";
 import { flushSync, mount, unmount } from "svelte";
 import { resetDom, trackDocumentListeners } from "./support/dom.ts";

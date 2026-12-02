@@ -2,7 +2,7 @@ import {
   createOverlayController,
   type OverlayController,
   type OverlayControllerOptions,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 
 type BaseOptions = Omit<OverlayControllerOptions, "kind" | "trigger" | "content"> & {
   trigger: HTMLElement;

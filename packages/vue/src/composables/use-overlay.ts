@@ -7,7 +7,7 @@ import type {
   PositionerOptions,
   PositionerResult,
   Strategy,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 import { useLayer } from "./use-layer.js";
 import { usePositioner } from "./use-positioner.js";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { isEscapeKey, listen } from "@zealakit/overlay-core";
+import { isEscapeKey, listen } from "@zealakit/overlay";
 
 export type UseEscapeKeyOptions = {
   enabled?: boolean;

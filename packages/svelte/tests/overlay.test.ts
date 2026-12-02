@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
-import type { DismissReason, PositionerResult } from "@zealakit/overlay-core";
-import { createLayerStack } from "@zealakit/overlay-core";
+import type { DismissReason, PositionerResult } from "@zealakit/overlay";
+import { createLayerStack } from "@zealakit/overlay";
 import { overlay, portal } from "../dist/index.js";
 import { dispatchEscape, dispatchPointer, resetDom, setBox, waitFor } from "./support/dom.ts";
 

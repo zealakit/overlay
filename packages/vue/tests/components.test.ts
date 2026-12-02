@@ -3,7 +3,7 @@ import { afterEach, test } from "node:test";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { mount } from "@vue/test-utils";
 import { useContextMenu, useDialog, usePopover, useTooltip } from "../dist/index.js";
-import type { Placement } from "@zealakit/overlay-core";
+import type { Placement } from "@zealakit/overlay";
 import { dispatchEscape, dispatchPointer, resetDom } from "./support/dom.ts";
 
 afterEach(() => {

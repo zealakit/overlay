@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { StrictMode, createElement, useState } from "react";
-import type { DismissReason, LayerStack, LayerStackHandle } from "@zealakit/overlay-core";
-import { createLayerStack } from "@zealakit/overlay-core";
+import type { DismissReason, LayerStack, LayerStackHandle } from "@zealakit/overlay";
+import { createLayerStack } from "@zealakit/overlay";
 import { cleanup, render, waitFor } from "@testing-library/react";
 import { useLayer } from "../dist/index.js";
 import {

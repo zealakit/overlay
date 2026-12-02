@@ -8,7 +8,7 @@ import {
   type CSSProperties,
   type HTMLAttributes,
 } from "react";
-import { getArrowStyles, parsePlacement } from "@zealakit/overlay-core";
+import { getArrowStyles, parsePlacement } from "@zealakit/overlay";
 import { usePopoverPositionerContext } from "./popover/content.js";
 import { composeRefs } from "./slot.js";
 

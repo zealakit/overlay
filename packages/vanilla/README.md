@@ -16,13 +16,12 @@ Style the trigger and content with your own CSS and the `data-*` hooks below. Th
 ## Install
 
 ```bash
-npm install @zealakit/overlay-vanilla
-npm install @zealakit/ui-engine   # peer
+pnpm add @zealakit/overlay @zealakit/overlay-vanilla @zealakit/ui-engine
 
-# or yarn, pnpm, ...
+# or npm, yarn, ...
 ```
 
-No peer dependencies. The internal `@zealakit/overlay-core` kernel is bundled inside this package and is not published to npm; there is nothing else to install. ESM only.
+Peer dependencies: `@zealakit/overlay` and `@zealakit/ui-engine`. ESM only.
 
 ## Public API
 

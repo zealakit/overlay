@@ -1,5 +1,5 @@
 import type { Action } from "svelte/action";
-import { isEscapeKey, listen } from "@zealakit/overlay-core";
+import { isEscapeKey, listen } from "@zealakit/overlay";
 
 export type EscapeKeyActionParams = {
   handler: (event: KeyboardEvent) => void;

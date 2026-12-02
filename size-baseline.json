@@ -2,18 +2,18 @@
   "note": "gzip bytes of each published entry (X31). Regenerate with --write.",
   "packages": {
     "@zealakit/overlay-react": {
-      "gzip": 19267
+      "gzip": 19613
     },
     "@zealakit/overlay-svelte": {
-      "gzip": 4923
+      "gzip": 5325
     },
     "@zealakit/overlay-vanilla": {
-      "gzip": 3884
+      "gzip": 4156
     },
     "@zealakit/overlay-vue": {
-      "gzip": 7455
+      "gzip": 7693
     },
-    "@zealakit/overlay-core": {
+    "@zealakit/overlay": {
       "gzip": 25290
     }
   }

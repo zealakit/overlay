@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { defineComponent, h, nextTick, ref } from "vue";
-import type { Placement } from "@zealakit/overlay-core";
+import type { Placement } from "@zealakit/overlay";
 import { enableAutoUnmount, mount } from "@vue/test-utils";
 import { usePositioner } from "../dist/index.js";
 import { resetDom, setBox, waitFor } from "./support/dom.ts";

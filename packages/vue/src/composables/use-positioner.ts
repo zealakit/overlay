@@ -18,7 +18,7 @@ import {
   type PositionerResult,
   createPositioner,
   isSamePositionerResult,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 
 /** Drop keys whose value is undefined, for creation-time option objects. */
 function withoutUndefined(patch: PositionerOptionsPatch): PositionerOptions {

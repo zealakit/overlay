@@ -1,5 +1,5 @@
 import type { Action } from "svelte/action";
-import { isOutsidePress, isPrimaryPointer, listen } from "@zealakit/overlay-core";
+import { isOutsidePress, isPrimaryPointer, listen } from "@zealakit/overlay";
 
 export type OutsideInteractionActionParams = {
   handler: (event: Event) => void;

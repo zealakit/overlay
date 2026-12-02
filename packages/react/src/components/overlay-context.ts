@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext } from "react";
-import type { LayerStackHandle } from "@zealakit/overlay-core";
+import type { LayerStackHandle } from "@zealakit/overlay";
 
 export type OverlayLayerContextValue = {
   handle: LayerStackHandle | null;

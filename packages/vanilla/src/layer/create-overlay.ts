@@ -7,8 +7,8 @@ import {
   type Strategy,
   createOverlayController,
   isBrowser,
-} from "@zealakit/overlay-core";
-import type { LayerStack } from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
+import type { LayerStack } from "@zealakit/overlay";
 
 /** How the reference element toggles the overlay. */
 export type OverlayTrigger = "click" | "none";

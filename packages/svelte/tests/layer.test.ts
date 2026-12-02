@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 import { get } from "svelte/store";
-import type { DismissReason, LayerStackHandle } from "@zealakit/overlay-core";
-import { createLayerStack } from "@zealakit/overlay-core";
+import type { DismissReason, LayerStackHandle } from "@zealakit/overlay";
+import { createLayerStack } from "@zealakit/overlay";
 import { createLayer, layer } from "../dist/index.js";
 import {
   dispatchEscape,

@@ -6,7 +6,7 @@ import {
   type LayerStack,
   type LayerStackHandle,
   acquireSharedLayerStack,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 
 export type UseLayerOptions = {
   /** Floating element used for outside-interaction detection. */

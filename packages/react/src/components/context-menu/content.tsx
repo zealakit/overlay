@@ -7,7 +7,7 @@ import type {
   PositionerBoundary,
   ReferenceElement,
   Strategy,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 import { OverlayPresenceContext, useOverlayPresence } from "../../animation/presence.js";
 import { MenuSurface } from "./menu-surface.js";
 import { useContextMenuContext } from "./context.js";

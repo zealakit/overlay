@@ -14,7 +14,7 @@ const rootDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PACKAGES = ["core", "vanilla", "react", "vue", "svelte"];
 const MARKERS = ["@zealakit/ui-engine/v1/", "@zealakit/ui-engine/state-meta"];
 const ENGINE_IMPORT =
-  /from\s*["']@zealakit\/ui-engine(?:\/(?:pointer|keyboard|position|internal))?["']/;
+  /from\s*["']@zealakit\/ui-engine(?:\/(?:pointer|keyboard|position|presence|internal))?["']/;
 
 const failures = [];
 

@@ -16,13 +16,12 @@ Style the parts with `class`, `style`, and the `data-*` hooks below. Content sta
 ## Install
 
 ```bash
-npm install @zealakit/overlay-vue
-npm install @zealakit/ui-engine   # peer
+pnpm add @zealakit/overlay @zealakit/overlay-vue @zealakit/ui-engine
 
-# or yarn, pnpm, ...
+# or npm, yarn, ...
 ```
 
-Peer dependency: `vue` `^3.5.0`; a Vue app already provides it. ESM only. The components are plain render functions, so no extra build step is needed. The internal `@zealakit/overlay-core` kernel is bundled inside this package and is not published to npm; there is nothing else to install.
+Peer dependencies: `vue` `^3.5.0` (a Vue app already provides it), plus `@zealakit/overlay` and `@zealakit/ui-engine`. ESM only. The components are plain render functions, so no extra build step is needed.
 
 ## Popover
 

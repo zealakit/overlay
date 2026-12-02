@@ -19,7 +19,7 @@ import {
   restoreFocus,
   type AnimationSetting,
   type DismissReason,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 import { useLayer } from "../../hooks/use-layer.js";
 import { Portal } from "../portal.js";
 import {

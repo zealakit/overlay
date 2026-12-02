@@ -16,13 +16,12 @@ Hãy style các phần qua `className`, `style` và các hook `data-*` bên dư�
 ## Install
 
 ```bash
-npm install @zealakit/overlay-react
-npm install @zealakit/ui-engine   # peer
+pnpm add @zealakit/overlay @zealakit/overlay-react @zealakit/ui-engine
 
-# or yarn, pnpm, ...
+# or npm, yarn, ...
 ```
 
-Peer dependency: `react` và `react-dom` `^18.0.0 || ^19.0.0`; ứng dụng React đã cung cấp sẵn. Chỉ ESM. Các entry có `"use client"` cho Next.js App Router. Kernel nội bộ `@zealakit/overlay-core` đã được đóng gói sẵn trong package này và không có trên npm; không cần cài thêm gì.
+Peer dependency: `react` và `react-dom` `^18.0.0 || ^19.0.0` (ứng dụng React đã cung cấp sẵn), cùng `@zealakit/overlay` và `@zealakit/ui-engine`. Chỉ ESM. Các entry có `"use client"` cho Next.js App Router.
 
 ## Popover
 

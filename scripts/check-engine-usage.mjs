@@ -113,12 +113,12 @@ for (const name of PACKAGES) {
     .filter((file) => file.endsWith(".js"))
     .map((file) => readFileSync(file, "utf8"))
     .join("\n");
-  // An adapter vendors Core into its tarball, so depending on Core means using
-  // the engine the Core imports (spec §2.2, NP5).
+  // An adapter peer-depends on Core (`@zealakit/overlay`), so it passes through
+  // the engine peer that Core imports (Decision 4 Option A, spec §2.2, NP5).
   const importsEngine =
     srcText.includes(ENGINE) ||
     /@zealakit\/ui-engine/.test(distText) ||
-    manifest.dependencies?.["@zealakit/overlay-core"] !== undefined;
+    manifest.peerDependencies?.["@zealakit/overlay"] !== undefined;
 
   // Manifest rules (NS1, spec §2.2).
   if (published && importsEngine) {
@@ -146,7 +146,7 @@ for (const name of PACKAGES) {
   for (const [dependency, range] of Object.entries(manifest.dependencies ?? {})) {
     if (dependency === ENGINE) {
       fail("NS1", `${name}: lists ${ENGINE} in dependencies; it must be a peer`);
-    } else if (dependency.startsWith("@zealakit/") && dependency !== "@zealakit/overlay-core") {
+    } else if (dependency.startsWith("@zealakit/")) {
       fail(
         "NS1",
         `${name}: lists ${dependency} in dependencies; cross-component deps are peers only`,

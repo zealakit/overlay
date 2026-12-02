@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { StrictMode, createElement } from "react";
-import type { Placement, PositionerOptions } from "@zealakit/overlay-core";
+import type { Placement, PositionerOptions } from "@zealakit/overlay";
 import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { usePositioner } from "../dist/index.js";
 import { resetDom, setBox, setViewport } from "./support/dom.ts";

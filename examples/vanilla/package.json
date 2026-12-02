@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@zealakit/overlay-vanilla": "workspace:*"
+    "@zealakit/overlay": "workspace:^",
+    "@zealakit/overlay-vanilla": "workspace:*",
+    "@zealakit/ui-engine": "^1.0.0-beta.1"
   },
   "devDependencies": {
     "typescript": "^5.9.3",

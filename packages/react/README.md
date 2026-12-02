@@ -16,13 +16,12 @@ Style the parts through `className`, `style`, and the `data-*` hooks below. Clos
 ## Install
 
 ```bash
-npm install @zealakit/overlay-react
-npm install @zealakit/ui-engine   # peer
+pnpm add @zealakit/overlay @zealakit/overlay-react @zealakit/ui-engine
 
-# or yarn, pnpm, ...
+# or npm, yarn, ...
 ```
 
-Peer dependencies: `react` and `react-dom` `^18.0.0 || ^19.0.0`; a React app already provides them. ESM only. Entries carry `"use client"` for Next.js App Router. The internal `@zealakit/overlay-core` kernel is bundled inside this package and is not published to npm; there is nothing else to install.
+Peer dependencies: `react` and `react-dom` `^18.0.0 || ^19.0.0` (a React app already provides them), plus `@zealakit/overlay` and `@zealakit/ui-engine`. ESM only. Entries carry `"use client"` for Next.js App Router.
 
 ## Popover
 

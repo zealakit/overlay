@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import { defineComponent, h } from "vue";
-import type { LayerStack } from "@zealakit/overlay-core";
-import { createLayerStack } from "@zealakit/overlay-core";
+import type { LayerStack } from "@zealakit/overlay";
+import { createLayerStack } from "@zealakit/overlay";
 import { enableAutoUnmount, mount } from "@vue/test-utils";
 import { useOverlay } from "../dist/index.js";
 import { dispatchEscape, dispatchPointer, resetDom, setBox, waitFor } from "./support/dom.ts";

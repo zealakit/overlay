@@ -15,7 +15,7 @@ import {
   type LayerStackHandle,
   type LayerStackLease,
   acquireSharedLayerStack,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 
 export type UseLayerOptions = {
   element?: MaybeRefOrGetter<Element | null | undefined>;

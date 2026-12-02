@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { acquireModalBackground } from "@zealakit/overlay-core";
+import { acquireModalBackground } from "@zealakit/overlay";
 
 /**
  * Mark all body-level background siblings inert while a modal dialog is open.

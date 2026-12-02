@@ -1,4 +1,4 @@
-import { moveToPortal, restorePortal, type PortalState } from "@zealakit/overlay-core";
+import { moveToPortal, restorePortal, type PortalState } from "@zealakit/overlay";
 import type { Action } from "svelte/action";
 
 export type PortalActionParams = {

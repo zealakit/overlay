@@ -14,7 +14,7 @@ import {
   runOverlayAnimation,
   type AnimationSetting,
   type ResolvedAnimationConfig,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 
 export type OverlayPresentationPhase = "idle" | "enter" | "exit";
 

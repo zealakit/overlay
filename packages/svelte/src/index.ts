@@ -82,7 +82,7 @@ export {
   type FocusContainment,
   type FocusContainmentOptions,
   type FocusContainmentTarget,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 
 export type {
   AnimationConfig,
@@ -99,4 +99,4 @@ export type {
   PositionerResult,
   ReferenceElement,
   ResolvedAnimationConfig,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";

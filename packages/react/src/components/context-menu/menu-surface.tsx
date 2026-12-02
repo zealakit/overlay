@@ -24,7 +24,7 @@ import {
   type PositionerBoundary,
   type ReferenceElement,
   type Strategy,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 import { useLayer } from "../../hooks/use-layer.js";
 import { usePositioner } from "../../hooks/use-positioner.js";
 import { Portal } from "../portal.js";

@@ -6,7 +6,7 @@
 
 无样式（headless）的 overlay 原语，用于在 Vanilla TypeScript、React、Vue 和 Svelte 中构建 popover、tooltip、dialog 和 context menu。
 
-- **Core** — 内部共享内核，负责定位、layer、焦点和 DOM 控制器，内置于每个适配器中，不会单独发布。
+- **Core (`@zealakit/overlay`)** — 无框架依赖的内核，负责定位、layer、焦点和 DOM 控制器，已发布到 npm，可直接使用（headless）或配合适配器使用。
 - **适配器** — React 组件、Vue composable、Svelte controller 与 action，以及 Vanilla controller。
 - **SSR 安全** — 导入 package 不会访问浏览器全局对象。
 
@@ -21,31 +21,30 @@ Overlay 仅处理定位、分层、关闭、焦点和无障碍属性，不提供
 
 | Package | Framework/Runtime | Documentation |
 | --- | --- | --- |
-| `@zealakit/overlay-core` | 内部内核（已内置，不在 npm 上） | [README](https://github.com/zealakit/overlay/blob/main/packages/core/README_CN.md) |
+| `@zealakit/overlay` | Headless 核心（无框架依赖） | [README](https://github.com/zealakit/overlay/blob/main/packages/core/README_CN.md) |
 | `@zealakit/overlay-vanilla` | Vanilla JS / TS | [README](https://github.com/zealakit/overlay/blob/main/packages/vanilla/README_CN.md) |
 | `@zealakit/overlay-react` | React 18 / 19 | [README](https://github.com/zealakit/overlay/blob/main/packages/react/README_CN.md) |
 | `@zealakit/overlay-vue` | Vue 3.5+ | [README](https://github.com/zealakit/overlay/blob/main/packages/vue/README_CN.md) |
 | `@zealakit/overlay-svelte` | Svelte 5.20+ | [README](https://github.com/zealakit/overlay/blob/main/packages/svelte/README_CN.md) |
 
-只需安装对应框架的适配器。应用已经提供框架运行时，因此只需添加适配器。每个适配器都内置 `@zealakit/overlay-core`，它不会发布到 npm；你无需直接安装或配置 core。适配器之间不共享运行时。
+安装 `@zealakit/overlay`、`@zealakit/ui-engine` 与对应框架的适配器（或仅安装 `@zealakit/overlay` + `@zealakit/ui-engine` 用于 headless 场景）。应用已经提供框架运行时。适配器之间不共享运行时。
 
 ## Installation
 
 ```bash
-npm i @zealakit/ui-engine
-npm i @zealakit/overlay-vanilla
-npm i @zealakit/ui-engine   # peer
-npm i @zealakit/overlay-react
-npm i @zealakit/ui-engine   # peer
-npm i @zealakit/overlay-vue
-npm i @zealakit/ui-engine   # peer
-npm i @zealakit/overlay-svelte
-npm i @zealakit/ui-engine   # peer
+# Headless core only
+pnpm add @zealakit/overlay @zealakit/ui-engine
 
-# or yarn, pnpm, ...
+# Framework adapters (3-piece install: core + adapter + engine)
+pnpm add @zealakit/overlay @zealakit/overlay-vanilla @zealakit/ui-engine
+pnpm add @zealakit/overlay @zealakit/overlay-react @zealakit/ui-engine
+pnpm add @zealakit/overlay @zealakit/overlay-vue @zealakit/ui-engine
+pnpm add @zealakit/overlay @zealakit/overlay-svelte @zealakit/ui-engine
+
+# or npm, yarn, ...
 ```
 
-每个 adapter 都把 `@zealakit/ui-engine` 作为 **peer** 依赖：每个 app 只安装一次，所有 Zealakit
+每个包都将 `@zealakit/ui-engine`（适配器还将 `@zealakit/overlay`）声明为 **peer** 依赖：每个 app 只安装一次，所有 Zealakit
 包共享同一个 layer stack、focus stack 和 live region。overlay 本身没有运行时依赖，也不会打包
 engine。
 

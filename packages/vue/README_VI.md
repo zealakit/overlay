@@ -16,13 +16,12 @@ Hãy style các phần bằng `class`, `style` và các hook `data-*` bên dư�
 ## Install
 
 ```bash
-npm install @zealakit/overlay-vue
-npm install @zealakit/ui-engine   # peer
+pnpm add @zealakit/overlay @zealakit/overlay-vue @zealakit/ui-engine
 
-# or yarn, pnpm, ...
+# or npm, yarn, ...
 ```
 
-Peer dependency: `vue` `^3.5.0`; ứng dụng Vue đã cung cấp sẵn. Chỉ ESM. Các component là render function thuần nên không cần thêm bước build. Kernel nội bộ `@zealakit/overlay-core` đã được đóng gói sẵn trong package này và không có trên npm; không cần cài thêm gì.
+Peer dependency: `vue` `^3.5.0` (ứng dụng Vue đã cung cấp sẵn), cùng `@zealakit/overlay` và `@zealakit/ui-engine`. Chỉ ESM. Các component là render function thuần nên không cần thêm bước build.
 
 ## Popover
 

@@ -4,7 +4,7 @@
     createOverlayController,
     type OverlayController,
     type OverlayControllerOptions,
-  } from "@zealakit/overlay-core";
+  } from "@zealakit/overlay";
   import { withoutUndefined } from "../without-undefined.js";
   import { getDialogContent, setOverlayContext } from "./context.js";
   import type { OverlayRootProps } from "./types.js";

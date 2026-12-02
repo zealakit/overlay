@@ -2,7 +2,7 @@
 
 Zealakit Overlay is a **pnpm monorepo** of headless, framework-agnostic overlay primitives
 (floating / layered UI) for Vanilla TypeScript, React, Vue, and Svelte. There is one shared
-runtime kernel (`@zealakit/overlay-core`); adapters are thin and idiomatic to their framework.
+runtime kernel (`@zealakit/overlay`); adapters are thin and idiomatic to their framework.
 
 This file is the root agent guidance. `.agents/` is the single source of truth for
 repository-specific AI instructions: `AGENTS.md`, `CLAUDE.md`, and `.cursor/` are symlinks
@@ -22,7 +22,7 @@ when adding support for another source tree; keep hard rules here.
 
 | Area | Path | Package |
 | --- | --- | --- |
-| Internal framework-agnostic kernel | `packages/core/` | `@zealakit/overlay-core` |
+| Internal framework-agnostic kernel | `packages/core/` | `@zealakit/overlay` |
 | Imperative DOM adapter | `packages/vanilla/` | `@zealakit/overlay-vanilla` |
 | React adapter | `packages/react/` | `@zealakit/overlay-react` |
 | Vue adapter | `packages/vue/` | `@zealakit/overlay-vue` |
@@ -90,7 +90,7 @@ pnpm monitor      # dependency dashboard at http://127.0.0.1:4177
   components, no fake implementations.
 - **Public packaging:** only the four adapters are published to npm. Core is `"private": true`
   and never published: `scripts/bundle-core.mjs` copies the built Core into each adapter
-  tarball (`dist/vendor/core/`), rewrites `@zealakit/overlay-core` imports to relative paths,
+  tarball (`dist/vendor/core/`), rewrites `@zealakit/overlay` imports to relative paths,
   and replaces the Core dependency with Core's own runtime dependencies. Page-global Core state
   must go through `getGlobalState()` (`globalThis` + versioned `Symbol.for` key), never a bare
   module-level variable, so adapters bundling separate copies still share it. Never document

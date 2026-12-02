@@ -1,10 +1,10 @@
-# @zealakit/overlay-core
+# @zealakit/overlay
 
 [English](https://github.com/zealakit/overlay/blob/main/packages/core/README.md) | [Tiếng Việt](https://github.com/zealakit/overlay/blob/main/packages/core/README_VI.md) | [中文](https://github.com/zealakit/overlay/blob/main/packages/core/README_CN.md)
 
 ![Zealakit Overlay cover](https://github.com/zealakit/overlay/blob/main/assets/images/overlay-cover.jpg?raw=true)
 
-Internal positioning, layering, focus, and DOM-controller kernel for every Zealakit Overlay adapter. Core is private and never published to npm: every adapter bundles its own copy, so application code uses the adapter for its framework. This reference is for contributors working on the adapters inside the monorepo.
+Framework-agnostic positioning, layering, focus, and DOM-controller kernel for Zealakit Overlay. Published to npm as `@zealakit/overlay` for direct headless usage or as a peer dependency of the framework adapters.
 
 Core renders nothing and ships no CSS. Controllers write only inline `position`, `left`, `top` and `data-*` attributes, so your CSS owns every visual and exit animations collapse cleanly.
 
@@ -16,10 +16,10 @@ Core renders nothing and ships no CSS. Controllers write only inline `position`,
 ## Install
 
 ```bash
-pnpm --filter @zealakit/overlay-core run build
+pnpm add @zealakit/overlay @zealakit/ui-engine
 ```
 
-Core is not on npm, so it cannot be installed. It is built inside the workspace and, at release time, copied into each adapter tarball under `dist/vendor/core`. Page-global state (layer stack, scroll lock, modal background, id counter) lives on `globalThis`, so several adapters on one page still share it. No peer dependencies. The only runtime dependency is `@floating-ui/dom`, which every adapter declares in its place and which stays behind `createPositioner()`, never appearing in public types.
+`@zealakit/overlay` has zero runtime dependencies and declares `@zealakit/ui-engine` as a peer dependency so every Zealakit package on the page shares one layer stack, one focus stack, and one live region.
 
 ## Public API
 
@@ -45,7 +45,7 @@ Core is not on npm, so it cannot be installed. It is built inside the workspace 
 ### Quick start
 
 ```ts
-import { createPositioner } from "@zealakit/overlay-core";
+import { createPositioner } from "@zealakit/overlay";
 
 const positioner = createPositioner({
   reference: trigger,

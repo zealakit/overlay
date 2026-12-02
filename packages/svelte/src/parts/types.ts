@@ -7,7 +7,7 @@ import type {
   Placement,
   PositionerBoundary,
   Strategy,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 
 export type OverlayRootProps = {
   kind: OverlayControllerKind;

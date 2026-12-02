@@ -11,15 +11,14 @@ Use `@zealakit/overlay-vanilla` for headless Popover, Tooltip, Dialog, and Conte
 plain TypeScript or JavaScript. The package owns positioning, layering, dismissal, focus, and ARIA
 wiring. You own the markup and all CSS.
 
-`@zealakit/overlay-core` is an internal kernel bundled inside the adapter and not published to
-npm. Never install it or import from it in application code.
+`@zealakit/overlay` (headless core) and `@zealakit/ui-engine` are required peer dependencies installed alongside `@zealakit/overlay-vanilla`.
 
 ## Install
 
 ```bash
-npm install @zealakit/overlay-vanilla
-# or: pnpm add @zealakit/overlay-vanilla
-# or: yarn add @zealakit/overlay-vanilla
+npm install @zealakit/overlay @zealakit/overlay-vanilla @zealakit/ui-engine
+# or: pnpm add @zealakit/overlay @zealakit/overlay-vanilla @zealakit/ui-engine
+# or: yarn add @zealakit/overlay @zealakit/overlay-vanilla @zealakit/ui-engine
 ```
 
 No peer dependencies. ESM only. Import every function you use from the same package entry.

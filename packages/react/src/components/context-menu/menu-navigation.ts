@@ -9,7 +9,7 @@ import {
   getActiveElement,
   getMenuItems,
   moveMenuFocus,
-} from "@zealakit/overlay-core";
+} from "@zealakit/overlay";
 
 export function useMenuAutoFocus(container: HTMLElement | null, enabled: boolean): void {
   useEffect(() => {

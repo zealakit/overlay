@@ -49,9 +49,9 @@ test("[X36] own packages, the engine, docs and lockfiles pass", () => {
     writeFileSync(
       join(root, "package.json"),
       JSON.stringify({
-        name: "@zealakit/overlay",
-        dependencies: {
-          "@zealakit/overlay-core": "workspace:*",
+        name: "@zealakit/overlay-react",
+        peerDependencies: {
+          "@zealakit/overlay": "workspace:^",
           "@zealakit/ui-engine": "^1.0.0-beta.1",
         },
       }),

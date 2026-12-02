@@ -11,7 +11,7 @@ import {
   type ReactNode,
   type RefCallback,
 } from "react";
-import { parsePlacement, type AnimationSetting } from "@zealakit/overlay-core";
+import { parsePlacement, type AnimationSetting } from "@zealakit/overlay";
 import {
   PopoverPortal,
   PopoverPositioner,
