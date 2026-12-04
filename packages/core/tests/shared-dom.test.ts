@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { createModalBackground } from "@zealakit/ui-engine";
 import { createTypeahead } from "@zealakit/ui-engine/keyboard";
 import {
   acquireModalBackground,
@@ -128,6 +129,35 @@ test("modal background stacks per document and restores attributes", () => {
   assert.equal(siblingA.hasAttribute("aria-hidden"), false);
   assert.equal(siblingB.getAttribute("aria-hidden"), "false");
   for (const element of [siblingA, siblingB, modalA, modalB]) {
+    element.remove();
+  }
+});
+
+test("[TEST-OV-04] concurrent overlay modal and ui-engine createModalBackground share state cleanly", () => {
+  const page = document.createElement("div");
+  const overlayModal = document.createElement("div");
+  const engineModal = document.createElement("div");
+  document.body.append(page, overlayModal, engineModal);
+
+  const releaseOverlay = acquireModalBackground(document, [overlayModal]);
+  assert.equal(page.hasAttribute("inert"), true);
+  assert.equal(overlayModal.hasAttribute("inert"), false);
+  assert.equal(engineModal.hasAttribute("inert"), true);
+
+  const releaseEngine = createModalBackground([engineModal]);
+  assert.equal(overlayModal.hasAttribute("inert"), true);
+  assert.equal(engineModal.hasAttribute("inert"), false);
+
+  // Out-of-order close: release overlay modal first while engine modal is still open.
+  releaseOverlay();
+  assert.equal(page.hasAttribute("inert"), true);
+  assert.equal(overlayModal.hasAttribute("inert"), true);
+  assert.equal(engineModal.hasAttribute("inert"), false);
+
+  releaseEngine();
+  for (const element of [page, overlayModal, engineModal]) {
+    assert.equal(element.hasAttribute("inert"), false);
+    assert.equal(element.hasAttribute("aria-hidden"), false);
     element.remove();
   }
 });

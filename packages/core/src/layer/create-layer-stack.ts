@@ -138,7 +138,7 @@ export function createLayerStack(_options: LayerStackOptions = {}): LayerStack {
           return records.has(id) && !disposed;
         },
         get isTopmost() {
-          return order[order.length - 1]?.handle.id === id;
+          return engine.isTopmost();
         },
         dispose() {
           remove(id);
@@ -160,7 +160,8 @@ export function createLayerStack(_options: LayerStackOptions = {}): LayerStack {
     },
 
     isTopmost(id: string) {
-      return order[order.length - 1]?.handle.id === id;
+      const record = records.get(id);
+      return record !== undefined && record.engine.isTopmost();
     },
 
     subscribe(listener: LayerStackListener) {

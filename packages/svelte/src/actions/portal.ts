@@ -17,7 +17,17 @@ export const portal: Action<HTMLElement, PortalActionParams | undefined> = (node
 
   const resolveTarget = (target: PortalActionParams["target"]): Element | null => {
     if (typeof target === "string") {
-      return document.querySelector(target);
+      if (target.startsWith("#")) {
+        const byId = target.length > 1 ? document.getElementById(target.slice(1)) : null;
+        if (byId) {
+          return byId;
+        }
+      }
+      try {
+        return document.querySelector(target);
+      } catch {
+        return null;
+      }
     }
     return target ?? document.body;
   };

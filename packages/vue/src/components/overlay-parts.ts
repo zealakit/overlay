@@ -150,7 +150,7 @@ function createRoot(prefix: string, kind: OverlayControllerKind) {
       const titleId = shallowRef<string | null>(null);
       const descriptionId = shallowRef<string | null>(null);
       const dialogContent = inject(dialogContentKey, null);
-      const followsDialog = kind === "popover" || kind === "tooltip";
+      const followsDialog = kind === "popover" || kind === "tooltip" || kind === "context-menu";
 
       const overlay = useOverlayComponent(kind, {
         trigger: triggerEl,

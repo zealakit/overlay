@@ -237,6 +237,7 @@ export const DialogPopup = forwardRef<HTMLDivElement, DialogPopupProps>(function
     element: popupElement,
     reference: dialog.triggerElement,
     parent: dialog.parentLayer,
+    modal: dialog.modal,
     dismissOnEscape: dialog.dismissOnEscape,
     dismissOnOutsidePress: dialog.dismissOnOutsidePress,
     disabled: !dialog.isOpen,

@@ -16,6 +16,8 @@ export type UseLayerOptions = {
   /** Extra elements that belong to the interaction boundary. */
   boundaries?: readonly (Element | null)[];
   parent?: LayerStackHandle | null;
+  /** Whether this layer is modal (blocks outside clicks on lower layers and scopes F6). */
+  modal?: boolean;
   dismissOnEscape?: boolean;
   dismissOnOutsidePress?: boolean;
   onDismiss?: (reason: DismissReason) => void;
@@ -55,6 +57,7 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
     reference = null,
     boundaries,
     parent = null,
+    modal = false,
     dismissOnEscape = true,
     dismissOnOutsidePress = true,
     onDismiss,
@@ -103,6 +106,7 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
       reference,
       ...(boundaries === undefined ? {} : { boundaries }),
       ...(parent === undefined ? {} : { parent }),
+      modal,
       ...(dismissOnEscape === undefined ? {} : { dismissOnEscape }),
       ...(dismissOnOutsidePress === undefined ? {} : { dismissOnOutsidePress }),
       onDismiss: (reason) => onDismissRef.current?.(reason),
@@ -129,6 +133,7 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
     reference,
     boundaries,
     parent,
+    modal,
     dismissOnEscape,
     dismissOnOutsidePress,
   ]);

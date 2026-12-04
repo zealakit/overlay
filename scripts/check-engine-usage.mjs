@@ -42,16 +42,6 @@ const PUBLIC_SUBPATHS = new Set([
  */
 const ALLOW_LIST = [
   {
-    file: "packages/core/src/utils/global-state.ts",
-    rule: "get-global-state",
-    reason: "X6: overlay's inert state (`modal-background`) stays until D31 (quill/dashboard-grid)",
-  },
-  {
-    file: "packages/core/src/modal/background.ts",
-    rule: "get-global-state",
-    reason: "X6: the ref-counted modal background is overlay's one recorded exception",
-  },
-  {
     file: "packages/core/src/focus/focus.ts",
     rule: "document-keydown",
     reason:
