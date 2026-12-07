@@ -78,12 +78,12 @@
     "check:isolation": "node scripts/check-isolation.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
-    "@types/node": "^24.19.0",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
     "axe-core": "^4.14.1",
     "esbuild": "^0.28.2",
-    "oxfmt": "0.79.0",
-    "oxlint": "1.94.0",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
     "typescript": "^6.0.3"
   }
 }

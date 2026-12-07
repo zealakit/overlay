@@ -1,6 +1,6 @@
 {
   "name": "@zealakit/overlay-vanilla",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "A lightweight foundation for building floating, layered, and interactive headless UI components for vanilla JavaScript and TypeScript.",
   "keywords": [
     "overlay",
@@ -48,11 +48,11 @@
   "dependencies": {},
   "peerDependencies": {
     "@zealakit/overlay": "workspace:^",
-    "@zealakit/ui-engine": "^1.0.0-beta.1"
+    "@zealakit/ui-engine": "^1.0.0-beta.2"
   },
   "devDependencies": {
     "@zealakit/overlay": "workspace:^",
-    "@zealakit/ui-engine": "^1.0.0-beta.1",
+    "@zealakit/ui-engine": "^1.0.0-beta.2",
     "happy-dom": "^21.0.4"
   },
   "scripts": {
