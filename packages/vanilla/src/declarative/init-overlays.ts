@@ -80,9 +80,18 @@ function portal(host: HTMLElement, kind: OverlayControllerKind): Element | null 
     return null;
   }
   if (data.portal?.startsWith("#")) {
-    return document.querySelector(data.portal) ?? document.body;
+    const id = data.portal.slice(1);
+    const byId = id ? document.getElementById(id) : null;
+    if (byId) {
+      return byId;
+    }
+    try {
+      return document.querySelector(data.portal) ?? document.body;
+    } catch {
+      return document.body;
+    }
   }
-  const followsDialog = kind === "popover" || kind === "tooltip";
+  const followsDialog = kind === "popover" || kind === "tooltip" || kind === "context-menu";
   return (followsDialog && enclosingDialogContent(host)) || document.body;
 }
 

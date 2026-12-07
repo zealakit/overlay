@@ -1,10 +1,22 @@
 # Changelog
 
-Overlay versions are chosen by the maintainer at release time (D18). This file records what
-changed while the branch runs on the local `@zealakit/ui-engine` `1.0.0-beta.1`; no version is set
-and nothing here is published by an agent (D23).
+All notable changes to this project are documented here. Every package shares one version;
+`@zealakit/overlay` is the public, framework-independent core shared across all four adapters.
 
-## Unreleased (engine)
+## 1.2.1
+
+### Fixed
+
+- **Modal background & Dialog layer unification:** Delegated modal background management in `packages/core/src/modal/background.ts` to `@zealakit/ui-engine`, removing duplicate global state, and unified Dialog modal layer registration in React (`dialog/content.tsx`, `use-layer.ts`).
+- **Animation exit reliability:** Fixed WAAPI and custom CSS exit animation resolution when `AbortError` rejects without `handle.cancel()` or infinite animations hit timeout (`run-animation.ts`).
+- **Nested portals & selectors:** Fixed nested `ContextMenu` portaling inside modal Dialogs across Vue (`overlay-parts.ts`) and Svelte (`overlay-root.svelte`), and safely resolved HTML5 numeric/colon IDs and invalid selectors in Svelte `use:portal` and Vanilla `init-overlays.ts`.
+
+### Changed
+
+- **Engine peer updated to `@zealakit/ui-engine@^1.0.0-beta.2`** across all 5 packages (`core`, `vanilla`, `react`, `vue`, `svelte`).
+- **DevDependency upgrades:** upgraded `@playwright/test` (`^1.65.2`), `@types/node` (`^26.6.11`), `oxlint` (`1.96.0`), `oxfmt` (`0.81.0`), `@types/react` (`^19.3.3`), `@sveltejs/package` (`^3.0.3`), `svelte` (`^5.60.2`), `svelte-check` (`^4.7.9`), and `vue` (`^3.5.47`), and exposed `customElements` in `packages/svelte/tests/setup.ts` for Svelte `5.60.2`.
+
+## 1.2.0 (engine)
 
 ### Breaking
 

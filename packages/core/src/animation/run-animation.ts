@@ -47,6 +47,15 @@ const IMMEDIATE: OverlayAnimationHandle = {
 };
 
 const ORIGIN_VARIABLE = "--overlay-transform-origin";
+const DEFAULT_EXIT_TIMEOUT_MS = 1000;
+
+function isFiniteAnimation(animation: Animation): boolean {
+  const timing = animation.effect?.getComputedTiming?.();
+  if (!timing || timing.endTime === undefined) {
+    return true;
+  }
+  return Number.isFinite(timing.endTime);
+}
 
 function isRtl(element: HTMLElement): boolean {
   const view = element.ownerDocument?.defaultView;
@@ -74,6 +83,7 @@ export function runOverlayAnimation(
 
   let cancelled = false;
   let frame: number | null = null;
+  let exitTimer: ReturnType<typeof setTimeout> | null = null;
   let webAnimation: Animation | null = null;
   let customClass: string | null = null;
   let originSet = false;
@@ -94,6 +104,10 @@ export function runOverlayAnimation(
       cancelAnimationFrame(frame);
     }
     frame = null;
+    if (exitTimer !== null) {
+      clearTimeout(exitTimer);
+      exitTimer = null;
+    }
     webAnimation?.cancel();
     webAnimation = null;
     if (customClass) {
@@ -128,6 +142,10 @@ export function runOverlayAnimation(
         customClass = className;
         element.classList.add(className);
         const settle = (): void => {
+          if (exitTimer !== null) {
+            clearTimeout(exitTimer);
+            exitTimer = null;
+          }
           if (cancelled) {
             return;
           }
@@ -150,11 +168,13 @@ export function runOverlayAnimation(
             settle();
             return;
           }
-          Promise.all(animations.map((item) => item.finished))
-            .then(settle)
-            .catch(() => {
-              // Cancelled or replaced animations must not complete a newer phase.
-            });
+          const finite = animations.filter(isFiniteAnimation);
+          exitTimer = setTimeout(settle, DEFAULT_EXIT_TIMEOUT_MS);
+          if (finite.length === 0) {
+            // Only infinite animations: rely on the finite safety timeout.
+            return;
+          }
+          Promise.allSettled(finite.map((item) => item.finished)).then(settle);
         };
         if (typeof requestAnimationFrame === "function") {
           frame = requestAnimationFrame(wait);
@@ -221,7 +241,11 @@ export function runOverlayAnimation(
           }
         })
         .catch(() => {
-          // Cancellation from a newer phase is expected.
+          // Resolve on AbortError (e.g. display: none or detached DOM) unless
+          // handle.cancel() was called for a newer phase.
+          if (!cancelled) {
+            resolve();
+          }
         });
     }),
   );

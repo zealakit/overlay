@@ -6,7 +6,7 @@
  *  - lists the engine or another `@zealakit/*` component in `dependencies`
  *    (NS1, spec §2.2), or a package that never imports the engine declares it;
  *  - imports the engine while missing the peer, or with the wrong peer range
- *    (X23: `/internal` importers pin the exact `1.0.0-beta.1`, others use `^1.0.0-beta.1`);
+ *    (X23: `/internal` importers pin the exact `1.0.0-beta.2`, others use `^1.0.0-beta.2`);
  *  - still duplicates engine-owned behaviour: its own `getGlobalState` or
  *    `Symbol.for("@zealakit/` key, an announcement live region it creates, or a
  *    document-level dismissal listener (NQ2);
@@ -41,16 +41,6 @@ const PUBLIC_SUBPATHS = new Set([
  * @type {ReadonlyArray<{ file: string; rule: string; reason: string }>}
  */
 const ALLOW_LIST = [
-  {
-    file: "packages/core/src/utils/global-state.ts",
-    rule: "get-global-state",
-    reason: "X6: overlay's inert state (`modal-background`) stays until D31 (quill/dashboard-grid)",
-  },
-  {
-    file: "packages/core/src/modal/background.ts",
-    rule: "get-global-state",
-    reason: "X6: the ref-counted modal background is overlay's one recorded exception",
-  },
   {
     file: "packages/core/src/focus/focus.ts",
     rule: "document-keydown",

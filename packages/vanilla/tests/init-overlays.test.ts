@@ -192,3 +192,60 @@ test("an explicit portal target, and a non-modal dialog, are left alone", async 
   assert.equal(byId("pc").parentElement === document.body, true);
   nonModal.destroy();
 });
+
+test("[TEST-OV-03] a ContextMenu inside a modal Dialog portals into the Dialog", async () => {
+  append(`
+    <div id="dlg" data-overlay="dialog">
+      <button id="dt" data-trigger>Open dialog</button>
+      <div id="dc" data-content hidden>
+        <div id="cm" data-overlay="context-menu">
+          <div id="cmt" data-trigger>Right click</div>
+          <div id="cmc" data-content hidden>
+            <button id="cmi" type="button">Action</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `);
+  const overlays = initOverlays();
+  click(byId("dt"));
+  await settle();
+  byId("cmt").dispatchEvent(
+    new window.MouseEvent("contextmenu", {
+      bubbles: true,
+      cancelable: true,
+      clientX: 20,
+      clientY: 20,
+    }),
+  );
+  await settle();
+  assert.equal(byId("dc").contains(byId("cmc")), true, "ContextMenu portals inside modal Dialog");
+  overlays.destroy();
+});
+
+test("[TEST-OV-05] data-portal handles HTML5 #123 and #r:1 IDs and invalid selectors safely", async () => {
+  append('<div id="123"></div><div id="r:1"></div>');
+  append(`
+    <div data-overlay="popover" data-portal="#123">
+      <button id="t1" data-trigger>One</button>
+      <div id="c1" data-content hidden>One</div>
+    </div>
+    <div data-overlay="popover" data-portal="#r:1">
+      <button id="t2" data-trigger>Two</button>
+      <div id="c2" data-content hidden>Two</div>
+    </div>
+    <div data-overlay="popover" data-portal="#??[">
+      <button id="t3" data-trigger>Three</button>
+      <div id="c3" data-content hidden>Three</div>
+    </div>
+  `);
+  const overlays = initOverlays();
+  click(byId("t1"));
+  click(byId("t2"));
+  click(byId("t3"));
+  await settle();
+  assert.equal(byId("123").contains(byId("c1")), true);
+  assert.equal(byId("r:1").contains(byId("c2")), true);
+  assert.equal(byId("c3").parentElement === document.body, true);
+  overlays.destroy();
+});

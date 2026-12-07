@@ -4,8 +4,9 @@
     {
       "composition": "Dialog > Popover",
       "rule": "Tab stays in the popover, then the dialog",
-      "status": "todo",
-      "owner": "16-1"
+      "status": "covered",
+      "owner": "16-1",
+      "test": "packages/react/tests/nesting.test.ts :: [NQ14] Dialog > Popover: Tab stays in the popover, then the dialog"
     },
     {
       "composition": "Dialog > Dialog",

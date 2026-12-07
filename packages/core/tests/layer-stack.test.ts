@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { createLayer } from "@zealakit/ui-engine";
 import { createLayerStack, createLayerStackRegistry } from "../dist/index.js";
 import { dispatchKey, dispatchPointer } from "./support/dom.ts";
 
@@ -274,5 +275,26 @@ test("[§4.1] unknown parents and duplicate ids are rejected", () => {
   assert.throws(() => stack.register({ id: "same" }), /Duplicate layer id/);
 
   first.dispose();
+  stack.dispose();
+});
+
+test("[TEST-OV-04] LayerStackHandle.isTopmost respects non-overlay ui-engine layers on top", () => {
+  const stack = createLayerStack({ document });
+  const panel = document.createElement("div");
+  const enginePanel = document.createElement("div");
+  document.body.append(panel, enginePanel);
+
+  const handle = stack.register({ element: panel });
+  assert.equal(handle.isTopmost, true);
+  assert.equal(stack.isTopmost(handle.id), true);
+
+  const engineLayer = createLayer({ element: enginePanel, onDismiss: () => {} });
+  assert.equal(handle.isTopmost, false);
+  assert.equal(stack.isTopmost(handle.id), false);
+
+  engineLayer.release();
+  assert.equal(handle.isTopmost, true);
+  assert.equal(stack.isTopmost(handle.id), true);
+
   stack.dispose();
 });

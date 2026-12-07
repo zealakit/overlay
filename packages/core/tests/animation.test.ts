@@ -288,3 +288,63 @@ test("custom keyframes receive context; exit defaults to reverse enter", () => {
   });
   assert.deepEqual(calls[1]?.keyframes, [{ opacity: 1 }, { opacity: 0.5 }, { opacity: 0 }]);
 });
+
+test("[TEST-OV-02] WAAPI exit resolves when AbortError rejects without handle.cancel()", async () => {
+  const element = document.createElement("div");
+  let rejectFinished!: (err: Error) => void;
+  (element as unknown as { animate: () => unknown }).animate = () => ({
+    finished: new Promise<void>((_, reject) => {
+      rejectFinished = reject;
+    }),
+    cancel() {},
+  });
+
+  const handle = runOverlayAnimation(element, {
+    phase: "exit",
+    config: normalizeAnimationConfig({ duration: 150 }),
+  });
+
+  // Simulate display: none or detached DOM aborting the animation mid-exit.
+  const abortError = new Error("The user aborted a request.");
+  abortError.name = "AbortError";
+  rejectFinished(abortError);
+
+  await handle.finished;
+});
+
+test("[TEST-OV-02] custom CSS exit resolves on AbortError and infinite animation timeout", async () => {
+  const element = document.createElement("div");
+  let rejectFinished!: (err: Error) => void;
+  (element as unknown as { getAnimations: () => unknown[] }).getAnimations = () => [
+    {
+      finished: new Promise<void>((_, reject) => {
+        rejectFinished = reject;
+      }),
+    },
+  ];
+
+  const abortedHandle = runOverlayAnimation(element, {
+    phase: "exit",
+    config: normalizeAnimationConfig({ custom: { enter: "in", exit: "out" } }),
+  });
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  const abortError = new Error("aborted");
+  abortError.name = "AbortError";
+  rejectFinished(abortError);
+  await abortedHandle.finished;
+
+  // Infinite animation must resolve via the finite safety timeout (~1000ms).
+  (element as unknown as { getAnimations: () => unknown[] }).getAnimations = () => [
+    {
+      effect: {
+        getComputedTiming: () => ({ endTime: Infinity }),
+      },
+      finished: new Promise<void>(() => {}),
+    },
+  ];
+  const infiniteHandle = runOverlayAnimation(element, {
+    phase: "exit",
+    config: normalizeAnimationConfig({ custom: { enter: "in", exit: "out" } }),
+  });
+  await infiniteHandle.finished;
+});

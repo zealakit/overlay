@@ -66,7 +66,7 @@
     if (!trigger || !content) {
       return;
     }
-    const followsDialog = kind === "popover" || kind === "tooltip";
+    const followsDialog = kind === "popover" || kind === "tooltip" || kind === "context-menu";
     const enclosing = followsDialog ? dialogContent?.() : null;
     const next = untrack(() =>
       createOverlayController(

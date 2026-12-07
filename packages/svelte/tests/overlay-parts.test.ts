@@ -359,3 +359,53 @@ test("portal={false} inside a Dialog is still respected", async () => {
   await pressId("pt");
   assert.equal(byId("pt").parentElement === byId("pc").parentElement, true, "not moved");
 });
+
+test("[TEST-OV-03] a ContextMenu inside a modal Dialog portals into the Dialog", async () => {
+  await render(`
+    <Dialog>
+      <DialogTrigger id="dt">Open dialog</DialogTrigger>
+      <DialogContent id="dc">
+        <ContextMenu>
+          <ContextMenuTrigger id="cmt">Right click</ContextMenuTrigger>
+          <ContextMenuContent id="cmc">
+            <ContextMenuItem id="cmi">Action</ContextMenuItem>
+          </ContextMenuContent>
+        </ContextMenu>
+      </DialogContent>
+    </Dialog>
+  `);
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  await pressId("dt");
+  byId("cmt").dispatchEvent(
+    new window.MouseEvent("contextmenu", {
+      bubbles: true,
+      cancelable: true,
+      clientX: 20,
+      clientY: 20,
+    }),
+  );
+  flushSync();
+  await tick();
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  assert.equal(byId("dc").contains(byId("cmc")), true, "ContextMenu portals inside modal Dialog");
+});
+
+test("[TEST-OV-05] use:portal safely resolves HTML5 #123 and #r:1 IDs and invalid selectors", () => {
+  const numTarget = document.createElement("div");
+  numTarget.id = "123";
+  const colonTarget = document.createElement("div");
+  colonTarget.id = "r:1";
+  const node = document.createElement("span");
+  document.body.append(numTarget, colonTarget, node);
+
+  const action1 = rootEntry.portal(node, { target: "#123" });
+  assert.equal(numTarget.contains(node), true);
+  action1?.update?.({ target: "#r:1" });
+  assert.equal(colonTarget.contains(node), true);
+  assert.doesNotThrow(() => action1?.update?.({ target: "??[" }));
+  action1?.destroy?.();
+
+  numTarget.remove();
+  colonTarget.remove();
+  node.remove();
+});

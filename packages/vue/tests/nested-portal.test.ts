@@ -3,6 +3,10 @@ import { afterEach, test } from "node:test";
 import { defineComponent, h, nextTick } from "vue";
 import { mount, type VueWrapper } from "@vue/test-utils";
 import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
   Dialog,
   DialogContent,
   DialogTrigger,
@@ -116,4 +120,39 @@ test("outside a Dialog a Popover still portals to body", async () => {
   click("pt");
   await settle();
   assert.equal(el("pc").parentElement === document.body, true);
+});
+
+test("[TEST-OV-03] a ContextMenu inside a modal Dialog portals into the Dialog", async () => {
+  const component = defineComponent({
+    setup: () => () =>
+      h(Dialog, null, {
+        default: () => [
+          h(DialogTrigger, { id: "dt" }, () => "Open dialog"),
+          h(DialogContent, { id: "dc" }, () => [
+            h(ContextMenu, null, {
+              default: () => [
+                h(ContextMenuTrigger, { id: "cmt" }, () => "Right click"),
+                h(ContextMenuContent, { id: "cmc" }, () =>
+                  h(ContextMenuItem, { id: "cmi" }, () => "Action"),
+                ),
+              ],
+            }),
+          ]),
+        ],
+      }),
+  });
+  wrappers.push(mount(component, { attachTo: document.body }));
+  await settle();
+  click("dt");
+  await settle();
+  el("cmt").dispatchEvent(
+    new window.MouseEvent("contextmenu", {
+      bubbles: true,
+      cancelable: true,
+      clientX: 20,
+      clientY: 20,
+    }),
+  );
+  await settle();
+  assert.equal(el("dc").contains(el("cmc")), true, "ContextMenu portals inside modal Dialog");
 });
