@@ -11,3 +11,4 @@ export * from "./positioning/index.js";
 export * from "./scroll-lock/index.js";
 export * from "./types/index.js";
 export * from "./utils/index.js";
+export * from "./contract.js";

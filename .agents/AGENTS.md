@@ -22,7 +22,7 @@ when adding support for another source tree; keep hard rules here.
 
 | Area | Path | Package |
 | --- | --- | --- |
-| Internal framework-agnostic kernel | `packages/core/` | `@zealakit/overlay` |
+| Framework-agnostic kernel | `packages/core/` | `@zealakit/overlay` (public, `private: false`) |
 | Imperative DOM adapter | `packages/vanilla/` | `@zealakit/overlay-vanilla` |
 | React adapter | `packages/react/` | `@zealakit/overlay-react` |
 | Vue adapter | `packages/vue/` | `@zealakit/overlay-vue` |
@@ -49,10 +49,10 @@ pnpm format       # oxfmt (format JS/TS/JSON/CSS/HTML/Vue/Svelte/Astro)
 pnpm format:check # oxfmt --check
 pnpm check        # build + typecheck + test + lint + format check
 pnpm clean        # remove package/example build output and local tarballs
-pnpm pack:packages # pack the four adapter tarballs, Core bundled in, into artifacts/ (no publish)
+pnpm pack:packages # pack all five package tarballs into artifacts/ (no publish)
 pnpm release:check # full checks + package tarballs (no publish)
-pnpm npm:publish:check # build + test all five, pack/bundle/inspect the four adapters (no publish)
-pnpm npm:publish:all   # same preflight, then publish the four adapters (Core is never published)
+pnpm npm:publish:check # build + test all five, pack/inspect all five packages (no publish)
+pnpm npm:publish:all   # same preflight, then publish all five packages
 pnpm readme:check # README structure: EN/VI/CN parity, absolute links, H1 = package name
 
 pnpm dev:vanilla
@@ -88,13 +88,7 @@ pnpm monitor      # dependency dashboard at http://127.0.0.1:4177
   lint, so remove suppressions when a rule stops firing.
 - **Package surface:** do not export speculative or unimplemented APIs. No placeholder
   components, no fake implementations.
-- **Public packaging:** only the four adapters are published to npm. Core is `"private": true`
-  and never published: `scripts/bundle-core.mjs` copies the built Core into each adapter
-  tarball (`dist/vendor/core/`), rewrites `@zealakit/overlay` imports to relative paths,
-  and replaces the Core dependency with Core's own runtime dependencies. Page-global Core state
-  must go through `getGlobalState()` (`globalThis` + versioned `Symbol.for` key), never a bare
-  module-level variable, so adapters bundling separate copies still share it. Never document
-  Core as an install or configuration entry point.
+- **Public packaging:** `@zealakit/overlay` and the four adapters are published to npm (`"private": false`). Adapters declare `@zealakit/overlay` as a peer dependency rather than bundling it. Page-global Core state must go through `getGlobalState()` (`globalThis` + versioned `Symbol.for` key), never a bare module-level variable, so multiple copies still share it.
 - **Scope:** Popover, Tooltip, Dialog, and ContextMenu are implemented as compound components
   in React (own implementation), Vue (render functions) and Svelte (`.svelte` files, exported
   from the root entry `@zealakit/overlay-svelte`), and as declarative `data-*` markup in Vanilla
