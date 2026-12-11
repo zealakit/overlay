@@ -1,6 +1,6 @@
 # @zealakit/overlay-vue
 
-[English](https://github.com/zealakit/overlay/blob/main/packages/vue/README.md) | [Tiếng Việt](https://github.com/zealakit/overlay/blob/main/packages/vue/README_VI.md) | [中文](https://github.com/zealakit/overlay/blob/main/packages/vue/README_CN.md)
+[English](https://github.com/zealakit/overlay/blob/main/docs/packages/vue/overview.en-US.md) | [Tiếng Việt](https://github.com/zealakit/overlay/blob/main/docs/packages/vue/overview.vi-VN.md) | [中文](https://github.com/zealakit/overlay/blob/main/docs/packages/vue/overview.zh-CN.md) | [Русский](https://github.com/zealakit/overlay/blob/main/docs/packages/vue/overview.ru-RU.md) | [Español](https://github.com/zealakit/overlay/blob/main/docs/packages/vue/overview.es-ES.md) | [日本語](https://github.com/zealakit/overlay/blob/main/docs/packages/vue/overview.ja-JP.md) | [ລາວ](https://github.com/zealakit/overlay/blob/main/docs/packages/vue/overview.lo-LA.md) | [Français](https://github.com/zealakit/overlay/blob/main/docs/packages/vue/overview.fr-FR.md) | [Deutsch](https://github.com/zealakit/overlay/blob/main/docs/packages/vue/overview.de-DE.md)
 
 ![Zealakit Overlay cover](https://github.com/zealakit/overlay/blob/main/assets/images/overlay-cover.jpg?raw=true)
 
@@ -226,7 +226,7 @@ const open = ref(false);
 
 ### Animation configuration
 
-`Tooltip` 接受与 Popover 相同的 `animation` 选项：传入 `true` 或类似 `{ duration: 160 }` 的配置。参见 [Popover 选项](https://github.com/zealakit/overlay/blob/main/packages/vue/README_CN.md#popover)。
+`Tooltip` 接受与 Popover 相同的 `animation` 选项：传入 `true` 或类似 `{ duration: 160 }` 的配置。参见 [Popover 选项](https://github.com/zealakit/overlay/blob/main/docs/packages/vue/overview.zh-CN.md#popover)。
 
 ### `as`
 
@@ -321,7 +321,7 @@ const open = ref(false);
 
 ### Animation configuration
 
-`Dialog` 接受与 Popover 相同的 `animation` 选项：传入 `true` 或类似 `{ duration: 160 }` 的配置。参见 [Popover 选项](https://github.com/zealakit/overlay/blob/main/packages/vue/README_CN.md#popover)。
+`Dialog` 接受与 Popover 相同的 `animation` 选项：传入 `true` 或类似 `{ duration: 160 }` 的配置。参见 [Popover 选项](https://github.com/zealakit/overlay/blob/main/docs/packages/vue/overview.zh-CN.md#popover)。
 
 ### `as`
 
@@ -418,7 +418,7 @@ const open = ref(false);
 
 ### Animation configuration
 
-`ContextMenu` 接受与 Popover 相同的 `animation` 选项：传入 `true` 或类似 `{ duration: 160 }` 的配置。参见 [Popover 选项](https://github.com/zealakit/overlay/blob/main/packages/vue/README_CN.md#popover)。
+`ContextMenu` 接受与 Popover 相同的 `animation` 选项：传入 `true` 或类似 `{ duration: 160 }` 的配置。参见 [Popover 选项](https://github.com/zealakit/overlay/blob/main/docs/packages/vue/overview.zh-CN.md#popover)。
 
 ### `as`
 

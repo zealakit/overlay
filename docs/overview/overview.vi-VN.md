@@ -1,6 +1,6 @@
 # Zealakit Overlay
 
-[English](https://github.com/zealakit/overlay/blob/main/README.md) | [Tiếng Việt](https://github.com/zealakit/overlay/blob/main/README_VI.md) | [中文](https://github.com/zealakit/overlay/blob/main/README_CN.md)
+[English](https://github.com/zealakit/overlay/blob/main/docs/overview/overview.en-US.md) | [Tiếng Việt](https://github.com/zealakit/overlay/blob/main/docs/overview/overview.vi-VN.md) | [中文](https://github.com/zealakit/overlay/blob/main/docs/overview/overview.zh-CN.md) | [Русский](https://github.com/zealakit/overlay/blob/main/docs/overview/overview.ru-RU.md) | [Español](https://github.com/zealakit/overlay/blob/main/docs/overview/overview.es-ES.md) | [日本語](https://github.com/zealakit/overlay/blob/main/docs/overview/overview.ja-JP.md) | [ລາວ](https://github.com/zealakit/overlay/blob/main/docs/overview/overview.lo-LA.md) | [Français](https://github.com/zealakit/overlay/blob/main/docs/overview/overview.fr-FR.md) | [Deutsch](https://github.com/zealakit/overlay/blob/main/docs/overview/overview.de-DE.md)
 
 ![Zealakit Overlay cover](https://github.com/zealakit/overlay/blob/main/assets/images/overlay-cover.jpg?raw=true)
 
@@ -21,11 +21,11 @@ Overlay chỉ xử lý định vị, phân lớp, đóng, focus và thuộc tín
 
 | Package | Framework/Runtime | Documentation |
 | --- | --- | --- |
-| `@zealakit/overlay` | Core headless (không phụ thuộc framework) | [README](https://github.com/zealakit/overlay/blob/main/packages/core/README_VI.md) |
-| `@zealakit/overlay-vanilla` | Vanilla JS / TS | [README](https://github.com/zealakit/overlay/blob/main/packages/vanilla/README_VI.md) |
-| `@zealakit/overlay-react` | React 18 / 19 | [README](https://github.com/zealakit/overlay/blob/main/packages/react/README_VI.md) |
-| `@zealakit/overlay-vue` | Vue 3.5+ | [README](https://github.com/zealakit/overlay/blob/main/packages/vue/README_VI.md) |
-| `@zealakit/overlay-svelte` | Svelte 5.20+ | [README](https://github.com/zealakit/overlay/blob/main/packages/svelte/README_VI.md) |
+| `@zealakit/overlay` | Core headless (không phụ thuộc framework) | [Overview](https://github.com/zealakit/overlay/blob/main/docs/packages/core/overview.vi-VN.md) |
+| `@zealakit/overlay-vanilla` | Vanilla JS / TS | [Overview](https://github.com/zealakit/overlay/blob/main/docs/packages/vanilla/overview.vi-VN.md) |
+| `@zealakit/overlay-react` | React 18 / 19 | [Overview](https://github.com/zealakit/overlay/blob/main/docs/packages/react/overview.vi-VN.md) |
+| `@zealakit/overlay-vue` | Vue 3.5+ | [Overview](https://github.com/zealakit/overlay/blob/main/docs/packages/vue/overview.vi-VN.md) |
+| `@zealakit/overlay-svelte` | Svelte 5.20+ | [Overview](https://github.com/zealakit/overlay/blob/main/docs/packages/svelte/overview.vi-VN.md) |
 
 Cài `@zealakit/overlay`, `@zealakit/ui-engine` và adapter cho framework của bạn (hoặc chỉ `@zealakit/overlay` + `@zealakit/ui-engine` để dùng headless). Ứng dụng đã có sẵn framework runtime. Các adapter không chia sẻ runtime với nhau.
 
@@ -44,9 +44,7 @@ pnpm add @zealakit/overlay @zealakit/overlay-svelte @zealakit/ui-engine
 # or npm, yarn, ...
 ```
 
-Mọi gói đều khai báo `@zealakit/ui-engine` (và các adapter khai báo `@zealakit/overlay`) là **peer**: cài một lần cho toàn app để mọi gói
-Zealakit dùng chung một layer stack, một focus stack và một live region. Bản thân overlay không có
-runtime dependency và không bundle engine.
+Mọi gói đều khai báo `@zealakit/ui-engine` (và các adapter khai báo `@zealakit/overlay`) là **peer**: cài một lần cho toàn app để mọi gói Zealakit dùng chung một layer stack, một focus stack và một live region. Bản thân overlay không có runtime dependency và không bundle engine.
 
 ## Examples
 

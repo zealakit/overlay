@@ -21,8 +21,10 @@ alwaysApply: true
   exports. Run `pnpm build` before `pnpm typecheck`.
 - Verify with `pnpm check` (build + typecheck + test + lint) before reporting work as done.
   Run the relevant example/docs builds when those areas change.
-- `examples/` are integration/smoke-test projects only. Product documentation lives only in the
-  root and package READMEs (EN, VI, CN); there is no `docs/` folder and no separate docs app.
+- `examples/` are integration/smoke-test projects only. Product documentation lives in `README.md`
+  (symlinked at root `README.md`), `docs/overview/overview.<locale>.md`, and
+  `docs/packages/<pkg>/overview.<locale>.md` across 9 locales, with concise real
+  `packages/<pkg>/README.md` npm cards.
 - Load the compact `.agents/skills/overlay/SKILL.md` before code, test, docs, or release work,
   and `.agents/skills/readme-system/SKILL.md` before touching any README. Run
   `pnpm readme:check` after README changes.

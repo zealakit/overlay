@@ -1,6 +1,6 @@
 # @zealakit/overlay-react
 
-[English](https://github.com/zealakit/overlay/blob/main/packages/react/README.md) | [Tiếng Việt](https://github.com/zealakit/overlay/blob/main/packages/react/README_VI.md) | [中文](https://github.com/zealakit/overlay/blob/main/packages/react/README_CN.md)
+[English](https://github.com/zealakit/overlay/blob/main/docs/packages/react/overview.en-US.md) | [Tiếng Việt](https://github.com/zealakit/overlay/blob/main/docs/packages/react/overview.vi-VN.md) | [中文](https://github.com/zealakit/overlay/blob/main/docs/packages/react/overview.zh-CN.md) | [Русский](https://github.com/zealakit/overlay/blob/main/docs/packages/react/overview.ru-RU.md) | [Español](https://github.com/zealakit/overlay/blob/main/docs/packages/react/overview.es-ES.md) | [日本語](https://github.com/zealakit/overlay/blob/main/docs/packages/react/overview.ja-JP.md) | [ລາວ](https://github.com/zealakit/overlay/blob/main/docs/packages/react/overview.lo-LA.md) | [Français](https://github.com/zealakit/overlay/blob/main/docs/packages/react/overview.fr-FR.md) | [Deutsch](https://github.com/zealakit/overlay/blob/main/docs/packages/react/overview.de-DE.md)
 
 ![Zealakit Overlay cover](https://github.com/zealakit/overlay/blob/main/assets/images/overlay-cover.jpg?raw=true)
 
@@ -252,7 +252,7 @@ const [open, setOpen] = useState(false);
 </TooltipContent>
 ```
 
-Các option giống [Popover](https://github.com/zealakit/overlay/blob/main/packages/react/README_VI.md#arrow-and-animation-configuration).
+Các option giống [Popover](https://github.com/zealakit/overlay/blob/main/docs/packages/react/overview.vi-VN.md#arrow-and-animation-configuration).
 
 ### Disabled triggers
 
@@ -361,7 +361,7 @@ const [open, setOpen] = useState(false);
 </DialogContent>
 ```
 
-Các option giống [Popover](https://github.com/zealakit/overlay/blob/main/packages/react/README_VI.md#arrow-and-animation-configuration). Dialog phóng từ tâm và backdrop chỉ mờ dần.
+Các option giống [Popover](https://github.com/zealakit/overlay/blob/main/docs/packages/react/overview.vi-VN.md#arrow-and-animation-configuration). Dialog phóng từ tâm và backdrop chỉ mờ dần.
 
 ### `keepMounted`
 
@@ -472,7 +472,7 @@ const [open, setOpen] = useState(false);
 </ContextMenuContent>
 ```
 
-Các option giống [Popover](https://github.com/zealakit/overlay/blob/main/packages/react/README_VI.md#arrow-and-animation-configuration). ContextMenu không có mũi tên.
+Các option giống [Popover](https://github.com/zealakit/overlay/blob/main/docs/packages/react/overview.vi-VN.md#arrow-and-animation-configuration). ContextMenu không có mũi tên.
 
 ### `onSelect`
 

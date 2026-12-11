@@ -28,13 +28,13 @@ when adding support for another source tree; keep hard rules here.
 | Vue adapter | `packages/vue/` | `@zealakit/overlay-vue` |
 | Svelte adapter | `packages/svelte/` | `@zealakit/overlay-svelte` |
 | Integration examples | `examples/{vanilla,react,vue,svelte,nextjs}/`, `examples/astro/` (React + Vue + Svelte integrations in one project) | private |
-| Product documentation | root `README*.md` + `packages/*/README*.md` (EN, VI, CN) | — |
+| Product documentation | `README.md` (root `README.md` symlink), `docs/overview/overview.<locale>.md`, `docs/packages/<pkg>/overview.<locale>.md` (9 locales), `packages/*/README.md` (npm cards) | — |
 | User-facing integration skills | `skills/overlay-*.md` | — |
 | Dependency monitor | `monitor/` | local dashboard |
 | Release packaging helper | `scripts/pack-packages.mjs` | — |
 | README structure check | `scripts/check-readmes.mjs` | — |
 | Agent skills | `.agents/skills/{overlay,readme-system}/SKILL.md` | — |
-| README cover image | `assets/cover.svg` | — |
+| README cover image | `assets/images/overlay-cover.jpg` | — |
 
 ## Commands
 
@@ -53,7 +53,7 @@ pnpm pack:packages # pack all five package tarballs into artifacts/ (no publish)
 pnpm release:check # full checks + package tarballs (no publish)
 pnpm npm:publish:check # build + test all five, pack/inspect all five packages (no publish)
 pnpm npm:publish:all   # same preflight, then publish all five packages
-pnpm readme:check # README structure: EN/VI/CN parity, absolute links, H1 = package name
+pnpm readme:check # README structure: 9-locale parity, symlink, npm cards, no wrapped paragraphs
 
 pnpm dev:vanilla
 pnpm dev:react
@@ -98,13 +98,10 @@ pnpm monitor      # dependency dashboard at http://127.0.0.1:4177
   or other unimplemented components. Select, Combobox, DatePicker, TimePicker,
   ColorPicker, command palette, a full positioning engine, styling, Storybook, and release
   automation remain out of scope unless explicitly requested. Per-component behavior is
-  documented in `packages/react/README.md` and the other package READMEs. Arrow
+  documented in `docs/packages/react/overview.en-US.md` and the other package overviews. Arrow
   (Popover/Tooltip) and animation are opt-in and off by default; their DOM logic lives in core
   (`animation/`, `positioning/arrow.ts`), never duplicated per adapter.
-- **Documentation:** There is intentionally no `docs/` folder and no separate docs app. Product
-  documentation lives only in the root README and package READMEs, in EN, VI, and CN, following
-  the [readme-system skill](skills/readme-system/SKILL.md). Keep runnable integration
-  references in `examples/`.
+- **Documentation:** Product documentation lives in `README.md` (symlinked at root `README.md`), `docs/overview/overview.<locale>.md`, and `docs/packages/<pkg>/overview.<locale>.md` across 9 locales (`en-US`, `vi-VN`, `zh-CN`, `ru-RU`, `es-ES`, `ja-JP`, `lo-LA`, `fr-FR`, `de-DE`), with concise real `packages/<pkg>/README.md` npm cards, following the [readme-system skill](skills/readme-system/SKILL.md). Keep runnable integration references in `examples/`.
 
 ## Definition of done
 

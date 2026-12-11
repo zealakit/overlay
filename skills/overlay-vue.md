@@ -173,4 +173,4 @@ Arrow styling variables: `--overlay-arrow-background`, `--overlay-arrow-border-w
 
 ## Full API
 
-https://github.com/zealakit/overlay/blob/main/packages/vue/README.md
+https://github.com/zealakit/overlay/blob/main/docs/packages/vue/overview.en-US.md

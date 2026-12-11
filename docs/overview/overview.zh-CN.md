@@ -1,6 +1,6 @@
 # Zealakit Overlay
 
-[English](https://github.com/zealakit/overlay/blob/main/README.md) | [Tiếng Việt](https://github.com/zealakit/overlay/blob/main/README_VI.md) | [中文](https://github.com/zealakit/overlay/blob/main/README_CN.md)
+[English](https://github.com/zealakit/overlay/blob/main/docs/overview/overview.en-US.md) | [Tiếng Việt](https://github.com/zealakit/overlay/blob/main/docs/overview/overview.vi-VN.md) | [中文](https://github.com/zealakit/overlay/blob/main/docs/overview/overview.zh-CN.md) | [Русский](https://github.com/zealakit/overlay/blob/main/docs/overview/overview.ru-RU.md) | [Español](https://github.com/zealakit/overlay/blob/main/docs/overview/overview.es-ES.md) | [日本語](https://github.com/zealakit/overlay/blob/main/docs/overview/overview.ja-JP.md) | [ລາວ](https://github.com/zealakit/overlay/blob/main/docs/overview/overview.lo-LA.md) | [Français](https://github.com/zealakit/overlay/blob/main/docs/overview/overview.fr-FR.md) | [Deutsch](https://github.com/zealakit/overlay/blob/main/docs/overview/overview.de-DE.md)
 
 ![Zealakit Overlay cover](https://github.com/zealakit/overlay/blob/main/assets/images/overlay-cover.jpg?raw=true)
 
@@ -21,11 +21,11 @@ Overlay 仅处理定位、分层、关闭、焦点和无障碍属性，不提供
 
 | Package | Framework/Runtime | Documentation |
 | --- | --- | --- |
-| `@zealakit/overlay` | Headless 核心（无框架依赖） | [README](https://github.com/zealakit/overlay/blob/main/packages/core/README_CN.md) |
-| `@zealakit/overlay-vanilla` | Vanilla JS / TS | [README](https://github.com/zealakit/overlay/blob/main/packages/vanilla/README_CN.md) |
-| `@zealakit/overlay-react` | React 18 / 19 | [README](https://github.com/zealakit/overlay/blob/main/packages/react/README_CN.md) |
-| `@zealakit/overlay-vue` | Vue 3.5+ | [README](https://github.com/zealakit/overlay/blob/main/packages/vue/README_CN.md) |
-| `@zealakit/overlay-svelte` | Svelte 5.20+ | [README](https://github.com/zealakit/overlay/blob/main/packages/svelte/README_CN.md) |
+| `@zealakit/overlay` | Headless 核心（无框架依赖） | [Overview](https://github.com/zealakit/overlay/blob/main/docs/packages/core/overview.zh-CN.md) |
+| `@zealakit/overlay-vanilla` | Vanilla JS / TS | [Overview](https://github.com/zealakit/overlay/blob/main/docs/packages/vanilla/overview.zh-CN.md) |
+| `@zealakit/overlay-react` | React 18 / 19 | [Overview](https://github.com/zealakit/overlay/blob/main/docs/packages/react/overview.zh-CN.md) |
+| `@zealakit/overlay-vue` | Vue 3.5+ | [Overview](https://github.com/zealakit/overlay/blob/main/docs/packages/vue/overview.zh-CN.md) |
+| `@zealakit/overlay-svelte` | Svelte 5.20+ | [Overview](https://github.com/zealakit/overlay/blob/main/docs/packages/svelte/overview.zh-CN.md) |
 
 安装 `@zealakit/overlay`、`@zealakit/ui-engine` 与对应框架的适配器（或仅安装 `@zealakit/overlay` + `@zealakit/ui-engine` 用于 headless 场景）。应用已经提供框架运行时。适配器之间不共享运行时。
 
@@ -44,9 +44,7 @@ pnpm add @zealakit/overlay @zealakit/overlay-svelte @zealakit/ui-engine
 # or npm, yarn, ...
 ```
 
-每个包都将 `@zealakit/ui-engine`（适配器还将 `@zealakit/overlay`）声明为 **peer** 依赖：每个 app 只安装一次，所有 Zealakit
-包共享同一个 layer stack、focus stack 和 live region。overlay 本身没有运行时依赖，也不会打包
-engine。
+每个包都将 `@zealakit/ui-engine`（适配器还将 `@zealakit/overlay`）声明为 **peer** 依赖：每个 app 只安装一次，所有 Zealakit 包共享同一个 layer stack、focus stack 和 live region。overlay 本身没有运行时依赖，也不会打包 engine。
 
 ## Examples
 

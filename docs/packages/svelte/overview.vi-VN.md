@@ -1,6 +1,6 @@
 # @zealakit/overlay-svelte
 
-[English](https://github.com/zealakit/overlay/blob/main/packages/svelte/README.md) | [Tiếng Việt](https://github.com/zealakit/overlay/blob/main/packages/svelte/README_VI.md) | [中文](https://github.com/zealakit/overlay/blob/main/packages/svelte/README_CN.md)
+[English](https://github.com/zealakit/overlay/blob/main/docs/packages/svelte/overview.en-US.md) | [Tiếng Việt](https://github.com/zealakit/overlay/blob/main/docs/packages/svelte/overview.vi-VN.md) | [中文](https://github.com/zealakit/overlay/blob/main/docs/packages/svelte/overview.zh-CN.md) | [Русский](https://github.com/zealakit/overlay/blob/main/docs/packages/svelte/overview.ru-RU.md) | [Español](https://github.com/zealakit/overlay/blob/main/docs/packages/svelte/overview.es-ES.md) | [日本語](https://github.com/zealakit/overlay/blob/main/docs/packages/svelte/overview.ja-JP.md) | [ລາວ](https://github.com/zealakit/overlay/blob/main/docs/packages/svelte/overview.lo-LA.md) | [Français](https://github.com/zealakit/overlay/blob/main/docs/packages/svelte/overview.fr-FR.md) | [Deutsch](https://github.com/zealakit/overlay/blob/main/docs/packages/svelte/overview.de-DE.md)
 
 ![Zealakit Overlay cover](https://github.com/zealakit/overlay/blob/main/assets/images/overlay-cover.jpg?raw=true)
 
@@ -220,7 +220,7 @@ Hover mở sau `delay`, focus mở ngay, còn Escape hoặc nhấn bên ngoài s
 
 ### Animation configuration
 
-`Tooltip` nhận cùng option `animation` như Popover: truyền `true` hoặc một config như `{ duration: 160 }`. Xem [option của Popover](https://github.com/zealakit/overlay/blob/main/packages/svelte/README_VI.md#popover).
+`Tooltip` nhận cùng option `animation` như Popover: truyền `true` hoặc một config như `{ duration: 160 }`. Xem [option của Popover](https://github.com/zealakit/overlay/blob/main/docs/packages/svelte/overview.vi-VN.md#popover).
 
 ### `as`
 
@@ -310,7 +310,7 @@ Root không render phần tử nào. Nó giữ state và chia sẻ cho các ph�
 
 ### Animation configuration
 
-`Dialog` nhận cùng option `animation` như Popover: truyền `true` hoặc một config như `{ duration: 160 }`. Xem [option của Popover](https://github.com/zealakit/overlay/blob/main/packages/svelte/README_VI.md#popover).
+`Dialog` nhận cùng option `animation` như Popover: truyền `true` hoặc một config như `{ duration: 160 }`. Xem [option của Popover](https://github.com/zealakit/overlay/blob/main/docs/packages/svelte/overview.vi-VN.md#popover).
 
 ### `as`
 
@@ -402,7 +402,7 @@ Root không render phần tử nào. Nó giữ state và chia sẻ cho các ph�
 
 ### Animation configuration
 
-`ContextMenu` nhận cùng option `animation` như Popover: truyền `true` hoặc một config như `{ duration: 160 }`. Xem [option của Popover](https://github.com/zealakit/overlay/blob/main/packages/svelte/README_VI.md#popover).
+`ContextMenu` nhận cùng option `animation` như Popover: truyền `true` hoặc một config như `{ duration: 160 }`. Xem [option của Popover](https://github.com/zealakit/overlay/blob/main/docs/packages/svelte/overview.vi-VN.md#popover).
 
 ### `as`
 
