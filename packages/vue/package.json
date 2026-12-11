@@ -48,12 +48,12 @@
   "peerDependencies": {
     "vue": "^3.5.0",
     "@zealakit/overlay": "workspace:^",
-    "@zealakit/ui-engine": "^1.0.0-beta.2"
+    "@zealakit/ui-engine": "^1.0.0-beta.3"
   },
   "devDependencies": {
     "@vue/test-utils": "^2.6.0",
     "@zealakit/overlay": "workspace:^",
-    "@zealakit/ui-engine": "^1.0.0-beta.2",
+    "@zealakit/ui-engine": "^1.0.0-beta.3",
     "happy-dom": "^21.0.4",
     "vue": "^3.5.47"
   },

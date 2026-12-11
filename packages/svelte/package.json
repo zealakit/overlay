@@ -51,12 +51,12 @@
   "peerDependencies": {
     "svelte": "^5.20.0",
     "@zealakit/overlay": "workspace:^",
-    "@zealakit/ui-engine": "^1.0.0-beta.2"
+    "@zealakit/ui-engine": "^1.0.0-beta.3"
   },
   "devDependencies": {
     "@sveltejs/package": "^3.0.3",
     "@zealakit/overlay": "workspace:^",
-    "@zealakit/ui-engine": "^1.0.0-beta.2",
+    "@zealakit/ui-engine": "^1.0.0-beta.3",
     "happy-dom": "^21.0.4",
     "svelte": "^5.60.2",
     "svelte-check": "^4.7.9"
