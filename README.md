@@ -6,7 +6,7 @@
 
 Headless overlay primitives for building popovers, tooltips, dialogs, and context menus in Vanilla TypeScript, React, Vue, and Svelte.
 
-Status: **`1.2.1` — stable release.**
+Status: **`1.2.2` — stable release.**
 
 > **Note**
 > Overlay is a focused, headless set of primitives for Popover, Tooltip, Dialog, and ContextMenu. It ships no CSS and renders no styled markup, so you keep full control of the visuals. Select, Combobox, DatePicker, DropdownMenu, Menubar, and command palette are not implemented.

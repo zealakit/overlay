@@ -16,5 +16,6 @@ minimumReleaseAgeExclude:
   - "@astrojs/vue-renderer@0.1.2"
   - "@astrojs/vue@7.1.6"
   - astro@7.4.12
-  - oxfmt@0.79.0
-  - oxlint@1.94.0
+  - oxfmt@0.81.0
+  - oxlint@1.96.0
+  - "@zealakit/ui-engine@1.0.0-beta.3"

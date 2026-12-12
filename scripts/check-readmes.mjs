@@ -20,7 +20,8 @@ const strip = (text) => text.replace(/```[\s\S]*?```/g, (block) => block.replace
 const headings = (text) =>
   [...text.matchAll(/^(#{1,6}) (.+)$/gm)].map((match) => `${match[1]} ${match[2]}`);
 
-const codeBlocks = (text) => [...text.matchAll(/```(\w*)\n([\s\S]*?)```/g)].map((m) => m[0]);
+const codeBlocks = (text) =>
+  [...text.matchAll(/```([^\r\n]*)\r?\n([\s\S]*?)```/g)].map((m) => m[0]);
 
 const tableShapes = (text) =>
   strip(text)
@@ -47,7 +48,7 @@ const tableCells = (text) =>
       });
     });
 
-const BLOCK_START = /^(#{1,6}\s|>|\s*[-*+]\s|\s*\d+\.\s|\||---|\*\*\*|___|!\[|<)/;
+const BLOCK_START = /^(#{1,6}\s|>|\s*[-*+]\s|\s*\d+\.\s|\||---|\*\*\*|___|!\[|<|\[[^\]]+\]:\s)/;
 
 function findWrappedParagraphLines(text) {
   const lines = strip(text).split("\n");
@@ -64,18 +65,19 @@ function findWrappedParagraphLines(text) {
 
 function checkCommon(file, text, expectedH1, { requireNote = true } = {}) {
   const prose = strip(text);
+  const proseNoInlineCode = prose.replace(/`[^`]*`/g, "");
   if (!text.startsWith(`# ${expectedH1}\n`)) {
     fail(`${file}: H1 must be "# ${expectedH1}"`);
   }
-  if (/\]\((?!https?:\/\/|#|mailto:)/.test(prose)) {
+  if (/\]\((?!https?:\/\/|#|mailto:)/.test(proseNoInlineCode)) {
     fail(`${file}: relative link found`);
   }
-  if (/!\[[^\]]*\]\((?!https?:\/\/)/.test(prose)) {
+  if (/!\[[^\]]*\]\((?!https?:\/\/)/.test(proseNoInlineCode)) {
     fail(`${file}: image must use an absolute URL`);
   }
   if (
-    /\]\(https:\/\/github\.com\/zealakit\/overlay\/blob\/main[^)]*\.(png|jpe?g|gif|svg)(?!\?raw=true)/.test(
-      prose,
+    /!\[[^\]]*\]\(https:\/\/github\.com\/zealakit\/overlay\/blob\/main[^)]*\.(png|jpe?g|gif|svg)(?!\?raw=true)/i.test(
+      proseNoInlineCode,
     )
   ) {
     fail(`${file}: image URL must end with ?raw=true`);
@@ -83,7 +85,7 @@ function checkCommon(file, text, expectedH1, { requireNote = true } = {}) {
   if (requireNote && !prose.includes("> **Note**")) {
     fail(`${file}: missing > **Note**`);
   }
-  if (/\bTODO\b/.test(prose)) {
+  if (/\bTODO\b/.test(proseNoInlineCode)) {
     fail(`${file}: contains TODO`);
   }
   const wrapped = findWrappedParagraphLines(text);

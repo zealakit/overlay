@@ -7,4 +7,5 @@ export type {
   OverlayControllerOptions,
   OverlayControllerState,
   OverlayFocusTarget,
+  OverlayOptionsPatch,
 } from "./types.js";
