@@ -161,4 +161,4 @@ Arrow styling variables: `--overlay-arrow-background`, `--overlay-arrow-border-w
 
 ## Full API
 
-https://github.com/zealakit/overlay/blob/main/packages/react/README.md
+https://github.com/zealakit/overlay/blob/main/docs/packages/react/overview.en-US.md

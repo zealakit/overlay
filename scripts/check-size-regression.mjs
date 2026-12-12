@@ -31,7 +31,7 @@ function gzipSize(dir) {
       const full = path.join(current, entry);
       if (statSync(full).isDirectory()) {
         walk(full);
-      } else if (entry.endsWith(".js")) {
+      } else if (/\.(js|svelte)$/.test(entry)) {
         files.push(full);
       }
     }
@@ -53,9 +53,7 @@ for (const name of readdirSync(packagesDir)) {
     continue;
   }
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-  // Core is private but bundled into every adapter tarball at pack time; its
-  // bytes ship, so they must be watched too (X31). Other private packages stay out.
-  if (manifest.private === true && !manifest.name.endsWith("-core")) {
+  if (manifest.private === true) {
     continue;
   }
   const entry = path.join(packageDir, "dist", "index.js");
@@ -67,10 +65,9 @@ for (const name of readdirSync(packagesDir)) {
 }
 
 if (WRITE) {
-  const previous = existsSync(baselinePath)
-    ? (JSON.parse(readFileSync(baselinePath, "utf8")).packages ?? {})
-    : {};
-  const packages = { ...previous, ...measured };
+  const packages = Object.fromEntries(
+    Object.entries(measured).sort(([left], [right]) => left.localeCompare(right)),
+  );
   writeFileSync(
     baselinePath,
     `${JSON.stringify({ note: "gzip bytes of each published entry (X31). Regenerate with --write.", packages }, null, 2)}\n`,
@@ -88,13 +85,17 @@ const baseline = JSON.parse(readFileSync(baselinePath, "utf8")).packages ?? {};
 const failures = [];
 for (const [name, { gzip }] of Object.entries(measured)) {
   const reference = baseline[name]?.gzip;
-  if (typeof reference !== "number") {
+  if (typeof reference !== "number" || !Number.isFinite(reference) || reference < 0) {
+    failures.push(
+      `${name}: missing or invalid baseline in size-baseline.json (measured ${gzip} B gzip). Run with --write.`,
+    );
     continue;
   }
   const budget = sizeBudget(reference);
   if (gzip > budget) {
+    const pct = reference === 0 ? "∞" : (((gzip - reference) / reference) * 100).toFixed(1);
     failures.push(
-      `${name}: ${gzip} B gzip, baseline ${reference} B, budget ${budget} B (${(((gzip - reference) / reference) * 100).toFixed(1)} % growth)`,
+      `${name}: ${gzip} B gzip, baseline ${reference} B, budget ${budget} B (${pct} % growth)`,
     );
   }
 }

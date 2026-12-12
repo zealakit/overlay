@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
  */
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const plansRoot = path.resolve(here, "../../../_plans");
+const plansRoot = path.resolve(here, "../../_plans");
 
 const MATRICES = ["apg-matrix.json", "nesting-matrix.json", "hydration-matrix.json"];
 const STATUSES = new Set(["covered", "todo", "not-applicable"]);
@@ -31,7 +31,7 @@ for (const name of MATRICES) {
       const label = row.component ?? row.composition ?? row.adapter;
       assert.ok(label, `${name}: every row names a component or composition`);
       assert.ok(
-        (row.behaviour ?? row.rule ?? "").length > 10,
+        (row.behaviour ?? row.rule ?? "").trim().length > 10,
         `${name}: "${label}" needs a behaviour, not a placeholder`,
       );
       assert.ok(
@@ -55,7 +55,10 @@ for (const name of MATRICES) {
         const matches = readdirSync(plansRoot).some((file) => file.startsWith(`${prefix}-`));
         assert.ok(matches, `${name}: owner "${row.owner}" has no file in _plans/`);
       } else {
-        assert.ok(/^\d{2}/.test(String(row.owner)), `${name}: invalid owner "${row.owner}"`);
+        assert.ok(
+          /^\d{2}(?:-[a-z0-9-]+)?$/i.test(String(row.owner)),
+          `${name}: invalid owner "${row.owner}"`,
+        );
       }
     }
   });

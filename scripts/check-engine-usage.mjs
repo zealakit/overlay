@@ -6,7 +6,7 @@
  *  - lists the engine or another `@zealakit/*` component in `dependencies`
  *    (NS1, spec §2.2), or a package that never imports the engine declares it;
  *  - imports the engine while missing the peer, or with the wrong peer range
- *    (X23: `/internal` importers pin the exact `1.0.0-beta.2`, others use `^1.0.0-beta.2`);
+ *    (X23: `/internal` importers pin the exact `1.0.0-beta.3`, others use `^1.0.0-beta.3`);
  *  - still duplicates engine-owned behaviour: its own `getGlobalState` or
  *    `Symbol.for("@zealakit/` key, an announcement live region it creates, or a
  *    document-level dismissal listener (NQ2);
@@ -94,7 +94,7 @@ for (const name of PACKAGES) {
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   const published = manifest.private !== true;
   const srcFiles = walk(path.join(packageDir, "src")).filter((file) =>
-    /\.(ts|tsx|js|svelte|vue)$/.test(file),
+    /\.(ts|tsx|mts|js|jsx|mjs|svelte|vue)$/.test(file),
   );
   const srcText = srcFiles.map((file) => readFileSync(file, "utf8")).join("\n");
   // An adapter bundles Core, so it uses the engine through the built output even
@@ -116,7 +116,10 @@ for (const name of PACKAGES) {
     if (peer === undefined) {
       fail("NS1", `${name}: imports ${ENGINE} but has no peerDependencies entry`);
     } else {
-      const internal = srcText.includes(`${ENGINE}/internal`);
+      const internal =
+        /(?:from\s+|import\s*\(|import\s+|require\s*\()\s*["']@zealakit\/ui-engine\/internal["']/.test(
+          srcText,
+        );
       const expected = expectedEnginePeer(internal);
       if (peer !== expected) {
         fail(
@@ -148,12 +151,12 @@ for (const name of PACKAGES) {
   }
 
   for (const file of srcFiles) {
-    const relative = path.relative(rootDir, file);
+    const relative = path.relative(rootDir, file).replaceAll("\\", "/");
     const source = readFileSync(file, "utf8");
 
     // Import rules (NQ7, NS5).
     for (const match of source.matchAll(
-      /(?:from\s+|import\s*\()\s*["']([^"']*@zealakit\/ui-engine[^"']*)["']/g,
+      /(?:from\s+|import\s*\(|import\s+|require\s*\()\s*["']([^"']*@zealakit\/ui-engine[^"']*)["']/g,
     )) {
       const specifier = match[1];
       if (!PUBLIC_SUBPATHS.has(specifier)) {

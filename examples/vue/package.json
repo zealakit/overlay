@@ -1,6 +1,6 @@
 {
   "name": "@zealakit/overlay-vue-example",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "private": true,
   "description": "Minimal Vite integration smoke test for @zealakit/overlay-vue.",
   "type": "module",
@@ -13,7 +13,7 @@
   "dependencies": {
     "@zealakit/overlay": "workspace:^",
     "@zealakit/overlay-vue": "workspace:*",
-    "@zealakit/ui-engine": "^1.0.0-beta.2",
+    "@zealakit/ui-engine": "^1.0.0-beta.3",
     "vue": "^3.5.22"
   },
   "devDependencies": {

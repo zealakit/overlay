@@ -22,19 +22,19 @@ when adding support for another source tree; keep hard rules here.
 
 | Area | Path | Package |
 | --- | --- | --- |
-| Internal framework-agnostic kernel | `packages/core/` | `@zealakit/overlay` |
+| Framework-agnostic kernel | `packages/core/` | `@zealakit/overlay` (public, `private: false`) |
 | Imperative DOM adapter | `packages/vanilla/` | `@zealakit/overlay-vanilla` |
 | React adapter | `packages/react/` | `@zealakit/overlay-react` |
 | Vue adapter | `packages/vue/` | `@zealakit/overlay-vue` |
 | Svelte adapter | `packages/svelte/` | `@zealakit/overlay-svelte` |
 | Integration examples | `examples/{vanilla,react,vue,svelte,nextjs}/`, `examples/astro/` (React + Vue + Svelte integrations in one project) | private |
-| Product documentation | root `README*.md` + `packages/*/README*.md` (EN, VI, CN) | — |
+| Product documentation | `README.md` (root `README.md` symlink), `docs/overview/overview.<locale>.md`, `docs/packages/<pkg>/overview.<locale>.md` (9 locales), `packages/*/README.md` (npm cards) | — |
 | User-facing integration skills | `skills/overlay-*.md` | — |
 | Dependency monitor | `monitor/` | local dashboard |
 | Release packaging helper | `scripts/pack-packages.mjs` | — |
 | README structure check | `scripts/check-readmes.mjs` | — |
 | Agent skills | `.agents/skills/{overlay,readme-system}/SKILL.md` | — |
-| README cover image | `assets/cover.svg` | — |
+| README cover image | `assets/images/overlay-cover.jpg` | — |
 
 ## Commands
 
@@ -49,11 +49,11 @@ pnpm format       # oxfmt (format JS/TS/JSON/CSS/HTML/Vue/Svelte/Astro)
 pnpm format:check # oxfmt --check
 pnpm check        # build + typecheck + test + lint + format check
 pnpm clean        # remove package/example build output and local tarballs
-pnpm pack:packages # pack the four adapter tarballs, Core bundled in, into artifacts/ (no publish)
+pnpm pack:packages # pack all five package tarballs into artifacts/ (no publish)
 pnpm release:check # full checks + package tarballs (no publish)
-pnpm npm:publish:check # build + test all five, pack/bundle/inspect the four adapters (no publish)
-pnpm npm:publish:all   # same preflight, then publish the four adapters (Core is never published)
-pnpm readme:check # README structure: EN/VI/CN parity, absolute links, H1 = package name
+pnpm npm:publish:check # build + test all five, pack/inspect all five packages (no publish)
+pnpm npm:publish:all   # same preflight, then publish all five packages
+pnpm readme:check # README structure: 9-locale parity, symlink, npm cards, no wrapped paragraphs
 
 pnpm dev:vanilla
 pnpm dev:react
@@ -88,13 +88,7 @@ pnpm monitor      # dependency dashboard at http://127.0.0.1:4177
   lint, so remove suppressions when a rule stops firing.
 - **Package surface:** do not export speculative or unimplemented APIs. No placeholder
   components, no fake implementations.
-- **Public packaging:** only the four adapters are published to npm. Core is `"private": true`
-  and never published: `scripts/bundle-core.mjs` copies the built Core into each adapter
-  tarball (`dist/vendor/core/`), rewrites `@zealakit/overlay` imports to relative paths,
-  and replaces the Core dependency with Core's own runtime dependencies. Page-global Core state
-  must go through `getGlobalState()` (`globalThis` + versioned `Symbol.for` key), never a bare
-  module-level variable, so adapters bundling separate copies still share it. Never document
-  Core as an install or configuration entry point.
+- **Public packaging:** `@zealakit/overlay` and the four adapters are published to npm (`"private": false`). Adapters declare `@zealakit/overlay` as a peer dependency rather than bundling it. Page-global Core state must go through `getGlobalState()` (`globalThis` + versioned `Symbol.for` key), never a bare module-level variable, so multiple copies still share it.
 - **Scope:** Popover, Tooltip, Dialog, and ContextMenu are implemented as compound components
   in React (own implementation), Vue (render functions) and Svelte (`.svelte` files, exported
   from the root entry `@zealakit/overlay-svelte`), and as declarative `data-*` markup in Vanilla
@@ -104,13 +98,10 @@ pnpm monitor      # dependency dashboard at http://127.0.0.1:4177
   or other unimplemented components. Select, Combobox, DatePicker, TimePicker,
   ColorPicker, command palette, a full positioning engine, styling, Storybook, and release
   automation remain out of scope unless explicitly requested. Per-component behavior is
-  documented in `packages/react/README.md` and the other package READMEs. Arrow
+  documented in `docs/packages/react/overview.en-US.md` and the other package overviews. Arrow
   (Popover/Tooltip) and animation are opt-in and off by default; their DOM logic lives in core
   (`animation/`, `positioning/arrow.ts`), never duplicated per adapter.
-- **Documentation:** There is intentionally no `docs/` folder and no separate docs app. Product
-  documentation lives only in the root README and package READMEs, in EN, VI, and CN, following
-  the [readme-system skill](skills/readme-system/SKILL.md). Keep runnable integration
-  references in `examples/`.
+- **Documentation:** Product documentation lives in `README.md` (symlinked at root `README.md`), `docs/overview/overview.<locale>.md`, and `docs/packages/<pkg>/overview.<locale>.md` across 9 locales (`en-US`, `vi-VN`, `zh-CN`, `ru-RU`, `es-ES`, `ja-JP`, `lo-LA`, `fr-FR`, `de-DE`), with concise real `packages/<pkg>/README.md` npm cards, following the [readme-system skill](skills/readme-system/SKILL.md). Keep runnable integration references in `examples/`.
 
 ## Definition of done
 
