@@ -53,9 +53,16 @@ export const portal: Action<HTMLElement, PortalActionParams | undefined> = (node
 
   return {
     update(next) {
+      const prevTarget = current?.target;
+      const prevDisabled = Boolean(current?.disabled);
       current = next;
+      const nextTarget = next?.target;
+      const nextDisabled = Boolean(next?.disabled);
+      if (prevTarget === nextTarget && prevDisabled === nextDisabled) {
+        return;
+      }
       restore();
-      if (!current?.disabled) {
+      if (!nextDisabled) {
         move();
       }
     },

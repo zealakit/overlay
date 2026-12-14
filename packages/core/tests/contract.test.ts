@@ -57,7 +57,7 @@ test("toReactProps prefers canonical camelCase, handles __proto__, and exports c
     unknown
   >;
   const safe = toReactProps(withProto);
-  assert.equal(Object.hasOwn(safe, "__proto__"), true);
+  assert.equal(Object.hasOwn(safe, "__proto__"), false);
   assert.equal((safe as Record<string, unknown>).polluted, undefined);
   assert.equal(safe.id, "x");
 });

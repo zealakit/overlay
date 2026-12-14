@@ -125,12 +125,12 @@ export function useOverlayComponent(
     if (disposed) {
       return;
     }
+    destroyController();
     const trigger = toValue(options.trigger);
     const content = toValue(options.content);
     if (!trigger || !content) {
       return;
     }
-    destroyController();
     const initialOpen = toValue(options.open);
     const next = createOverlayController({
       ...define("disabled", toValue(options.disabled)),

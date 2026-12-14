@@ -36,6 +36,23 @@ export type UseLayerReturn = {
   handle: LayerStackHandle | null;
 };
 
+function sameBoundaries(
+  a: readonly (Element | null)[] | undefined,
+  b: readonly (Element | null)[] | undefined,
+): boolean {
+  if (a === b) {
+    return true;
+  }
+  if (!a || !b || a.length !== b.length) {
+    return false;
+  }
+  for (let i = 0; i < a.length; i += 1) {
+    if (a[i] !== b[i]) {
+      return false;
+    }
+  }
+  return true;
+}
 function resolveDocument(element: Element | null, reference: Element | null): Document | null {
   const existing = element?.ownerDocument ?? reference?.ownerDocument;
   if (existing) {
@@ -69,6 +86,12 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
   useEffect(() => {
     onDismissRef.current = onDismiss;
   }, [onDismiss]);
+
+  const boundariesRef = useRef(boundaries);
+  if (!sameBoundaries(boundariesRef.current, boundaries)) {
+    boundariesRef.current = boundaries;
+  }
+  const stableBoundaries = boundariesRef.current;
 
   const [handle, setHandle] = useState<LayerStackHandle | null>(null);
   const [isTopmost, setIsTopmost] = useState(false);
@@ -104,7 +127,7 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
     const layerHandle = activeStack.register({
       element,
       reference,
-      ...(boundaries === undefined ? {} : { boundaries }),
+      ...(stableBoundaries === undefined ? {} : { boundaries: stableBoundaries }),
       ...(parent === undefined ? {} : { parent }),
       modal,
       ...(dismissOnEscape === undefined ? {} : { dismissOnEscape }),
@@ -131,7 +154,7 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
     disabled,
     element,
     reference,
-    boundaries,
+    stableBoundaries,
     parent,
     modal,
     dismissOnEscape,
