@@ -15,6 +15,9 @@ export function toReactProps<T extends Record<string, unknown>>(props: T): Recor
       continue;
     }
     const targetKey = mapped ?? key;
+    if (targetKey === "__proto__") {
+      continue;
+    }
     Object.defineProperty(out, targetKey, {
       value,
       enumerable: true,

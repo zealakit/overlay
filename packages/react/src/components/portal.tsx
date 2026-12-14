@@ -24,7 +24,11 @@ export function Portal({ children, container, disabled = false }: PortalProps) {
     setMounted(true);
   }, []);
 
-  if (disabled || !mounted) {
+  if (disabled) {
+    return children;
+  }
+
+  if (!mounted) {
     return null;
   }
 

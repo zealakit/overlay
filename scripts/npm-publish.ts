@@ -399,7 +399,7 @@ function versionExists(name: string, version: string): boolean {
   const result = runCaptured("npm", ["view", `${name}@${version}`, "version"], PROJECT_ROOT);
 
   if (result.status === 0) {
-    return true;
+    return result.stdout.trim().length > 0;
   }
 
   if (isNpmNotFound(result.stderr, result.stdout)) {

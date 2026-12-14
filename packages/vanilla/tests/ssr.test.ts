@@ -10,6 +10,9 @@ test("vanilla adapter imports and constructs controllers without browser globals
     const vanilla = await import("./dist/index.js");
     const floating = vanilla.createFloating();
     const stack = vanilla.createLayerStack();
+    const overlays = vanilla.initOverlays();
+    overlays.refresh();
+    overlays.destroy();
     const result = await floating.update();
     console.log(JSON.stringify({
       window: typeof window,

@@ -97,6 +97,7 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
   let previousActive: Element | null = null;
   let focusInside = false;
   let layerHandle: LayerStackHandle | null = null;
+  let layerUnsubscribe: Cleanup | null = null;
   let lease: LayerStackLease | null = null;
   let stack: LayerStack | null = null;
   let portalStates: PortalState[] = [];
@@ -300,9 +301,21 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
         requestClose(reason);
       },
     });
+    layerUnsubscribe = activeStack.subscribe(() => {
+      if (!containment || !layerHandle) {
+        return;
+      }
+      if (layerHandle.isTopmost) {
+        containment.resume();
+      } else {
+        containment.suspend();
+      }
+    });
   };
 
   const disposeLayer = (): void => {
+    layerUnsubscribe?.();
+    layerUnsubscribe = null;
     layerHandle?.dispose();
     layerHandle = null;
   };
@@ -386,6 +399,7 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
       return;
     }
     previousActive = getActiveElement(doc);
+    animator.settleExit();
     if (options.portal) {
       const states: PortalState[] = [];
       // A backdrop that wraps the content moves as one unit.
@@ -403,7 +417,6 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
       portalStates = states;
     }
 
-    animator.settleExit();
     setContentOpenState(true);
     if (options.dir === "rtl") {
       options.content.dir = "rtl";
@@ -621,22 +634,20 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
       syncArrowElement();
       positioner.setOptions({ arrow: arrowPositionerOption() });
     }
-    if (next.disabled !== undefined) {
+    if (next.disabled !== undefined || next.open !== undefined) {
       const wasOpen = currentOpen();
-      disabled = next.disabled;
-      if (disabled && wasOpen) {
-        closeState();
+      if (next.disabled !== undefined) {
+        disabled = next.disabled;
       }
-    }
-    if (next.open !== undefined) {
-      isControlled = true;
-      if (next.open !== currentOpen()) {
+      if (next.open !== undefined) {
+        isControlled = true;
         controlledOpen = next.open;
-        if (next.open && !disabled) {
-          openState();
-        } else {
-          closeState();
-        }
+      }
+      const nowOpen = currentOpen();
+      if (wasOpen && !nowOpen) {
+        closeState();
+      } else if (!wasOpen && nowOpen) {
+        openState();
       }
     }
     // A key that is *present* with an explicit undefined resets that option to

@@ -21,7 +21,7 @@ const FOCUSABLE_SELECTOR = [
   "[tabindex]:not([tabindex='-1'])",
 ].join(",");
 
-function isHidden(element: HTMLElement): boolean {
+function isHidden(element: HTMLElement, hiddenCache?: Map<Element, boolean>): boolean {
   if (element.closest("[hidden], [inert], [aria-hidden='true']")) {
     return true;
   }
@@ -31,8 +31,34 @@ function isHidden(element: HTMLElement): boolean {
     return false;
   }
 
-  const style = view.getComputedStyle(element);
-  return style.display === "none" || style.visibility === "hidden";
+  if (view.getComputedStyle(element).visibility === "hidden") {
+    return true;
+  }
+
+  let current: Element | null = element;
+  const visited: Element[] = [];
+  let hidden = false;
+  while (current !== null) {
+    const cached = hiddenCache?.get(current);
+    if (cached !== undefined) {
+      hidden = cached;
+      break;
+    }
+    visited.push(current);
+    const style = view.getComputedStyle(current);
+    if (style.display === "none") {
+      hidden = true;
+      break;
+    }
+    current = current.parentElement;
+  }
+
+  if (hiddenCache) {
+    for (const node of visited) {
+      hiddenCache.set(node, hidden);
+    }
+  }
+  return hidden;
 }
 
 function isDisabled(element: HTMLElement): boolean {
@@ -54,7 +80,10 @@ function isDisabled(element: HTMLElement): boolean {
  * styles. Layout metrics are deliberately not required because non-browser DOM
  * implementations (and happy-dom in tests) do not lay out elements.
  */
-export function isFocusable(element: Element | null | undefined): element is HTMLElement {
+function isFocusableWithCache(
+  element: Element | null | undefined,
+  hiddenCache?: Map<Element, boolean>,
+): element is HTMLElement {
   if (!element?.isConnected) {
     return false;
   }
@@ -66,12 +95,19 @@ export function isFocusable(element: Element | null | undefined): element is HTM
   if (!candidate.matches(FOCUSABLE_SELECTOR) || candidate.tabIndex < 0) {
     return false;
   }
-  return !isDisabled(candidate) && !isHidden(candidate);
+  return !isDisabled(candidate) && !isHidden(candidate, hiddenCache);
+}
+
+export function isFocusable(element: Element | null | undefined): element is HTMLElement {
+  return isFocusableWithCache(element);
 }
 
 /** Elements inside `container` that can receive focus, in DOM order. */
 export function getFocusableElements(container: Element): HTMLElement[] {
-  return [...container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)].filter(isFocusable);
+  const hiddenCache = new Map<Element, boolean>();
+  return [...container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)].filter((el) =>
+    isFocusableWithCache(el, hiddenCache),
+  );
 }
 
 /**
@@ -197,8 +233,10 @@ export function createFocusContainment(options: FocusContainmentOptions): FocusC
 
   let enabled = false;
   let disposed = false;
+  let scopeActive = false;
   let captured: Element | null = null;
   let removeEscape: Cleanup | null = null;
+  let removeShouldContainGuard: Cleanup | null = null;
 
   const resolveContainer = (): Element | null =>
     typeof options.container === "function" ? options.container() : options.container;
@@ -233,7 +271,13 @@ export function createFocusContainment(options: FocusContainmentOptions): FocusC
       return;
     }
     removeEscape = listen<KeyboardEvent>(documentRef, "keydown", (event) => {
-      if (!enabled || disposed || event.defaultPrevented || !isEscapeKey(event)) {
+      if (
+        !enabled ||
+        disposed ||
+        event.defaultPrevented ||
+        !isEscapeKey(event) ||
+        options.shouldContain?.(event) === false
+      ) {
         return;
       }
       options.onEscape?.(event);
@@ -243,6 +287,57 @@ export function createFocusContainment(options: FocusContainmentOptions): FocusC
   const detachEscape = (): void => {
     removeEscape?.();
     removeEscape = null;
+  };
+
+  const attachShouldContainGuard = (documentRef: Document): void => {
+    if (options.shouldContain === undefined || removeShouldContainGuard !== null) {
+      return;
+    }
+    const syncScope = (event: Event): void => {
+      if (!enabled || disposed) {
+        return;
+      }
+      const allow = options.shouldContain?.(event) ?? true;
+      if (!allow && scopeActive) {
+        scopeActive = false;
+        scope.deactivate({ returnFocus: false });
+      } else if (allow && !scopeActive) {
+        scopeActive = true;
+        scope.activate();
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === "Tab") {
+        syncScope(event);
+      }
+    };
+    documentRef.addEventListener("keydown", onKeyDown, true);
+    documentRef.addEventListener("focusin", syncScope, true);
+    removeShouldContainGuard = () => {
+      documentRef.removeEventListener("keydown", onKeyDown, true);
+      documentRef.removeEventListener("focusin", syncScope, true);
+    };
+  };
+
+  const detachShouldContainGuard = (): void => {
+    removeShouldContainGuard?.();
+    removeShouldContainGuard = null;
+  };
+
+  const activateScope = (documentRef: Document): void => {
+    attachShouldContainGuard(documentRef);
+    if (!scopeActive) {
+      scopeActive = true;
+      scope.activate();
+    }
+  };
+
+  const deactivateScope = (): void => {
+    detachShouldContainGuard();
+    if (scopeActive) {
+      scopeActive = false;
+      scope.deactivate({ returnFocus: false });
+    }
   };
 
   const setEnabled = (next: boolean): void => {
@@ -257,7 +352,7 @@ export function createFocusContainment(options: FocusContainmentOptions): FocusC
       }
       captured = options.restoreFocus ? getActiveElement(container.ownerDocument) : null;
       enabled = true;
-      scope.activate();
+      activateScope(container.ownerDocument);
       attachEscape(container.ownerDocument);
       focusInitial(container);
       return;
@@ -266,7 +361,7 @@ export function createFocusContainment(options: FocusContainmentOptions): FocusC
     enabled = false;
     detachEscape();
     // The wrapper owns capture/restore, so the engine must not move focus.
-    scope.deactivate({ returnFocus: false });
+    deactivateScope();
     restore();
   };
 
@@ -276,7 +371,7 @@ export function createFocusContainment(options: FocusContainmentOptions): FocusC
     }
     enabled = false;
     detachEscape();
-    scope.deactivate({ returnFocus: false });
+    deactivateScope();
   };
 
   const resume = (): void => {
@@ -288,7 +383,7 @@ export function createFocusContainment(options: FocusContainmentOptions): FocusC
       return;
     }
     enabled = true;
-    scope.activate();
+    activateScope(container.ownerDocument);
     attachEscape(container.ownerDocument);
   };
 

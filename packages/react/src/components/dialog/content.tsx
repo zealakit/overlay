@@ -255,7 +255,7 @@ export const DialogPopup = forwardRef<HTMLDivElement, DialogPopupProps>(function
     onExitComplete: presence.finishExit,
   });
 
-  useModalBackground(portalRoot, dialog.isOpen && dialog.modal);
+  useModalBackground(portalRoot ?? popupElement, dialog.isOpen && dialog.modal);
 
   useEffect(() => {
     if (!dialog.isOpen || !dialog.modal || !dialog.lockScroll || !popupElement) {

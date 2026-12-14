@@ -256,13 +256,14 @@ function create(host: HTMLElement): Entry | null {
  * Hosts that already own a controller are skipped, so repeated calls are
  * safe. Call `refresh()` after adding or removing markup.
  */
-export function initOverlays(root: ParentNode = document): OverlayInstances {
+export function initOverlays(root?: ParentNode): OverlayInstances {
   const owned = new Set<Element>();
 
   const refresh = (): void => {
     if (!isBrowser()) {
       return;
     }
+    const targetRoot = root ?? document;
     for (const host of owned) {
       if (!host.isConnected) {
         initialized.get(host)?.stop();
@@ -270,7 +271,7 @@ export function initOverlays(root: ParentNode = document): OverlayInstances {
         owned.delete(host);
       }
     }
-    for (const host of root.querySelectorAll<HTMLElement>("[data-overlay]")) {
+    for (const host of targetRoot.querySelectorAll<HTMLElement>("[data-overlay]")) {
       if (initialized.has(host)) {
         continue;
       }
