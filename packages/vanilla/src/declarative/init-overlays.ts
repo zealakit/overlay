@@ -74,25 +74,53 @@ function enclosingDialogContent(host: HTMLElement): HTMLElement | null {
   return null;
 }
 
+const PLACEMENTS: ReadonlySet<string> = new Set<Placement>([
+  "top",
+  "top-start",
+  "top-end",
+  "right",
+  "right-start",
+  "right-end",
+  "bottom",
+  "bottom-start",
+  "bottom-end",
+  "left",
+  "left-start",
+  "left-end",
+]);
+
+const STRATEGIES: ReadonlySet<string> = new Set<Strategy>(["absolute", "fixed"]);
+
+function ownedDescendant(content: HTMLElement, selector: string): HTMLElement | null {
+  for (const candidate of content.querySelectorAll<HTMLElement>(selector)) {
+    if (candidate.closest("[data-content]") === content) {
+      return candidate;
+    }
+  }
+  return null;
+}
+
 function portal(host: HTMLElement, kind: OverlayControllerKind): Element | null {
   const data = host.dataset;
+  const ownerDoc = host.ownerDocument;
   if (data.portal === "inline") {
     return null;
   }
   if (data.portal?.startsWith("#")) {
     const id = data.portal.slice(1);
-    const byId = id ? document.getElementById(id) : null;
+    const rootNode = host.getRootNode();
+    const byId = id
+      ? typeof ShadowRoot !== "undefined" && rootNode instanceof ShadowRoot
+        ? rootNode.getElementById(id)
+        : ownerDoc.getElementById(id)
+      : null;
     if (byId) {
       return byId;
     }
-    try {
-      return document.querySelector(data.portal) ?? document.body;
-    } catch {
-      return document.body;
-    }
+    return ownerDoc.body;
   }
   const followsDialog = kind === "popover" || kind === "tooltip" || kind === "context-menu";
-  return (followsDialog && enclosingDialogContent(host)) || document.body;
+  return (followsDialog && enclosingDialogContent(host)) || ownerDoc.body;
 }
 
 function initialFocus(value: string | undefined): "container" | "first" | null | undefined {
@@ -129,16 +157,16 @@ function create(host: HTMLElement): Entry | null {
   let standIn: HTMLButtonElement | null = null;
   if (!trigger) {
     // Programmatic use without a trigger: a hidden stand-in anchors the overlay.
-    standIn = document.createElement("button");
+    standIn = host.ownerDocument.createElement("button");
     standIn.type = "button";
     standIn.hidden = true;
     host.prepend(standIn);
     trigger = standIn;
   }
 
-  const arrowElement = content.querySelector<HTMLElement>("[data-arrow]");
-  const title = content.querySelector<HTMLElement>("[data-title]");
-  const description = content.querySelector<HTMLElement>("[data-description]");
+  const arrowElement = ownedDescendant(content, "[data-arrow]");
+  const title = ownedDescendant(content, "[data-title]");
+  const description = ownedDescendant(content, "[data-description]");
   if (title && kind !== "tooltip") {
     content.setAttribute("aria-labelledby", ensureId(title, "overlay-title"));
   }
@@ -159,8 +187,10 @@ function create(host: HTMLElement): Entry | null {
   const padding = number(data.padding);
   const delay = number(data.delay);
   const closeDelay = number(data.closeDelay);
-  const placement = data.placement as Placement | undefined;
-  const strategy = data.strategy as Strategy | undefined;
+  const placement =
+    data.placement && PLACEMENTS.has(data.placement) ? (data.placement as Placement) : undefined;
+  const strategy =
+    data.strategy && STRATEGIES.has(data.strategy) ? (data.strategy as Strategy) : undefined;
   const flip = flag(data.flip);
   const shift = flag(data.shift);
   const autoUpdate = flag(data.autoUpdate);
@@ -290,7 +320,19 @@ export function initOverlays(root?: ParentNode): OverlayInstances {
       return owned.size;
     },
     get(target) {
-      const host = typeof target === "string" ? document.getElementById(target) : target;
+      let host: Element | null;
+      if (typeof target === "string") {
+        const targetRoot = root ?? document;
+        if (typeof ShadowRoot !== "undefined" && targetRoot instanceof ShadowRoot) {
+          host = targetRoot.getElementById(target);
+        } else {
+          const doc =
+            targetRoot.nodeType === 9 ? (targetRoot as Document) : targetRoot.ownerDocument;
+          host = doc?.getElementById(target) ?? null;
+        }
+      } else {
+        host = target;
+      }
       return host && owned.has(host) ? initialized.get(host)?.controller : undefined;
     },
     refresh,

@@ -21,7 +21,7 @@ npm install @zealakit/overlay @zealakit/overlay-vanilla @zealakit/ui-engine
 # or: yarn add @zealakit/overlay @zealakit/overlay-vanilla @zealakit/ui-engine
 ```
 
-No peer dependencies. ESM only. Import every function you use from the same package entry.
+ESM only. Import every function you use from the same package entry.
 
 ## Import
 
@@ -119,7 +119,6 @@ Common hooks:
 | `data-state` | Content, trigger | `"open"` or `"closed"`. |
 | `data-side` / `data-align` / `data-placement` | Content | Resolved placement after flip/shift. |
 | `data-animating` | Content | `"enter"` or `"exit"`. |
-| `data-modal` / `data-non-modal` | Dialog content | Modal mode. |
 
 Arrow styling variables: `--overlay-arrow-background`, `--overlay-arrow-border-width`, and
 `--overlay-arrow-border-color`.

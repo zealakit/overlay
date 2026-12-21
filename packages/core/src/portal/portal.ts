@@ -11,7 +11,7 @@ export type PortalState = {
  */
 export function moveToPortal(element: HTMLElement, target: Element): PortalState | null {
   const parent = element.parentNode;
-  if (!parent) {
+  if (!parent || target === element || element.contains(target) || !target.isConnected) {
     return null;
   }
   const state = { parent, nextSibling: element.nextSibling, element };

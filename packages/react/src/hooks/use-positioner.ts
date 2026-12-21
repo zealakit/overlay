@@ -134,6 +134,10 @@ export function usePositioner(options: UsePositionerOptions = {}): UsePositioner
     positioner.setFloating(floatingElement);
   }, [floatingElement]);
 
+  const arrowElement = arrow?.element ?? null;
+  const arrowPadding = arrow?.padding;
+  const arrowIsUndefined = arrow === undefined;
+
   useEffect(() => {
     const positioner = positionerRef.current;
     if (!positioner) {
@@ -144,6 +148,15 @@ export function usePositioner(options: UsePositionerOptions = {}): UsePositioner
       skipInitialOptionsEffect.current = false;
       return;
     }
+
+    const nextArrow = arrowIsUndefined
+      ? undefined
+      : arrowElement
+        ? {
+            element: arrowElement,
+            ...(arrowPadding === undefined ? {} : { padding: arrowPadding }),
+          }
+        : null;
 
     // A patch, not a creation object: `undefined` means "reset to the default",
     // so every key is passed explicitly. Omitting one would keep the old value.
@@ -157,9 +170,22 @@ export function usePositioner(options: UsePositionerOptions = {}): UsePositioner
       boundary,
       strategy,
       autoUpdate,
-      arrow,
+      arrow: nextArrow,
     });
-  }, [placement, offset, alignOffset, flip, shift, padding, boundary, strategy, autoUpdate, arrow]);
+  }, [
+    placement,
+    offset,
+    alignOffset,
+    flip,
+    shift,
+    padding,
+    boundary,
+    strategy,
+    autoUpdate,
+    arrowIsUndefined,
+    arrowElement,
+    arrowPadding,
+  ]);
 
   const update = useCallback(() => positionerRef.current?.update() ?? Promise.resolve(null), []);
 

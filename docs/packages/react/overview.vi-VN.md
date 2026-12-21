@@ -216,7 +216,6 @@ Hover mở sau `delay`, focus mở ngay, còn Escape hoặc nhấn bên ngoài s
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `anchor` | `Element \| null` | trigger | Phần tử tham chiếu tường minh. |
 | `side` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | Cạnh vật lý của neo. |
 | `align` | `"start" \| "center" \| "end"` | `"center"` | Theo `dir` với cạnh top và bottom. |
 | `sideOffset` | `number` | `0` | Khoảng cách trục chính (px). |
@@ -521,7 +520,6 @@ Hook tạo đối tượng core trong effect, không bao giờ trong lúc render
 | `data-state` | Popup, trigger | `"open"` hoặc `"closed"`; `"closed"` quan sát được với `keepMounted` hoặc `animation`. |
 | `data-open` / `data-closed` | Popup | Cờ có/không cho CSS selector. |
 | `data-side` / `data-align` | Popup, mũi tên | Placement sau khi flip và shift. |
-| `data-animating` | Popup | `"enter"` hoặc `"exit"` khi animation đang chạy. |
 | `data-modal` / `data-non-modal` / `data-nested` / `data-nested-dialog-open` | Popup Dialog | Chế độ và trạng thái lồng nhau. |
 | `data-disabled` | Menu item | Đặt trên item bị disabled. |
 | `--popover-anchor-width` / `--popover-anchor-height` | Popup Popover | Kích thước trigger, để khớp chiều rộng. |

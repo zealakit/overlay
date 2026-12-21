@@ -146,7 +146,6 @@ Common hooks:
 | --- | --- | --- |
 | `data-state` | Popup, trigger | `"open"` or `"closed"`. |
 | `data-side` / `data-align` | Popup, arrow | Resolved placement after flip/shift. |
-| `data-animating` | Popup | `"enter"` or `"exit"`. |
 | `data-modal` / `data-non-modal` | Dialog popup | Modal mode. |
 
 Arrow styling variables: `--overlay-arrow-background`, `--overlay-arrow-border-width`, and

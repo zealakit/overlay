@@ -34,7 +34,7 @@ pnpm add @zealakit/overlay @zealakit/ui-engine
 | `createFocusContainment`, `focusElement`, `focusFirst`, `getFocusableElements`, `isFocusable`, `getActiveElement`, `restoreFocus` | Примитивы фокуса. |
 | `acquireModalBackground` | Делает соседние элементы body инертными (inert) при открытом модальном окне; стекируется по документу. |
 | `moveToPortal`, `restorePortal` | Перемещает элемент в целевой portal и возвращает его обратно. |
-| `getMenuItems`, `moveMenuFocus`, `focusFirstMenuItem`, `focusLastMenuItem`, `focusMenuTypeahead`, `createTypeaheadBuffer` | Roving focus и typeahead для меню. |
+| `getMenuItems`, `moveMenuFocus`, `focusFirstMenuItem`, `focusLastMenuItem`, `focusMenuItem` | Roving focus и typeahead для меню. |
 | `lockBodyScroll` | Блокировка прокрутки body с подсчётом ссылок. |
 | `runOverlayAnimation`, `createFadeKeyframes`, `createExpandKeyframes`, `normalizeAnimationConfig` | Исполнитель анимаций входа/выхода и вспомогательные функции. |
 | `listen`, `isEscapeKey`, `isOutsidePress`, `isPointerOutside`, `isPrimaryPointer`, `isBrowser` | Хелперы событий и окружения. |

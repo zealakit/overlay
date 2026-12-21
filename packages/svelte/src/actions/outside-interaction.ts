@@ -59,14 +59,14 @@ export const outsideInteraction: Action<HTMLElement, OutsideInteractionActionPar
   };
 
   const attach = (): void => {
-    detach();
-
     if (!current || current.enabled === false) {
+      detach();
       return;
     }
 
     const target = current.target ?? (typeof document !== "undefined" ? document : null);
     if (!target) {
+      detach();
       return;
     }
 
@@ -76,6 +76,8 @@ export const outsideInteraction: Action<HTMLElement, OutsideInteractionActionPar
     if (attachedTarget === target && attachedTypes === typesKey && attachedCapture === capture) {
       return;
     }
+
+    detach();
     attachedTarget = target;
     attachedTypes = typesKey;
     attachedCapture = capture;

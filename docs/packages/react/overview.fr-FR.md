@@ -216,7 +216,6 @@ Le survol ouvre après `delay`, le focus ouvre immédiatement, et Escape ou un a
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `anchor` | `Element \| null` | trigger | Élément de référence explicite. |
 | `side` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | Côté physique de l'ancre. |
 | `align` | `"start" \| "center" \| "end"` | `"center"` | Suit `dir` pour les côtés top et bottom. |
 | `sideOffset` | `number` | `0` | Écart sur l'axe principal en pixels. |
@@ -521,7 +520,6 @@ Les hooks créent les objets du core dans des effets, jamais pendant le rendu, e
 | `data-state` | Popup, trigger | `"open"` ou `"closed"` ; `"closed"` est observable avec `keepMounted` ou `animation`. |
 | `data-open` / `data-closed` | Popup | Indicateurs de présence pour les sélecteurs CSS. |
 | `data-side` / `data-align` | Popup, arrow | Placement résolu après flip et shift. |
-| `data-animating` | Popup | `"enter"` ou `"exit"` pendant l'exécution d'une animation. |
 | `data-modal` / `data-non-modal` / `data-nested` / `data-nested-dialog-open` | Dialog popup | Mode et état d'imbrication. |
 | `data-disabled` | Menu items | Défini sur les items désactivés. |
 | `--popover-anchor-width` / `--popover-anchor-height` | Popover popup | Taille du déclencheur, pour aligner les largeurs. |

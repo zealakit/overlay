@@ -216,7 +216,6 @@ El hover abre tras `delay`, el foco abre inmediatamente y Escape o una pulsació
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `anchor` | `Element \| null` | trigger | Elemento de referencia explícito. |
 | `side` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | Lado físico del ancla. |
 | `align` | `"start" \| "center" \| "end"` | `"center"` | Sigue a `dir` para los lados top y bottom. |
 | `sideOffset` | `number` | `0` | Separación en el eje principal en píxeles. |
@@ -521,7 +520,6 @@ Los hooks crean objetos del core en efectos, nunca durante el renderizado, y son
 | `data-state` | Popup, trigger | `"open"` o `"closed"`; `"closed"` es observable con `keepMounted` o `animation`. |
 | `data-open` / `data-closed` | Popup | Indicadores de presencia para selectores CSS. |
 | `data-side` / `data-align` | Popup, arrow | Ubicación resuelta tras flip y shift. |
-| `data-animating` | Popup | `"enter"` o `"exit"` mientras se ejecuta una animación. |
 | `data-modal` / `data-non-modal` / `data-nested` / `data-nested-dialog-open` | Dialog popup | Modo y estado de anidamiento. |
 | `data-disabled` | Menu items | Se establece en elementos deshabilitados. |
 | `--popover-anchor-width` / `--popover-anchor-height` | Popover popup | Tamaño del disparador, para igualar anchos. |

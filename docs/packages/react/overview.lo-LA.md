@@ -216,7 +216,6 @@ export function SaveButton() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `anchor` | `Element \| null` | trigger | ອົງປະກອບອ້າງອີງທີ່ລະບຸຊັດເຈນ. |
 | `side` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | ດ້ານທາງກາຍະພາບຂອງຈຸດຍຶດ. |
 | `align` | `"start" \| "center" \| "end"` | `"center"` | ປະຕິບັດຕາມ `dir` ສຳລັບດ້ານ top ແລະ bottom. |
 | `sideOffset` | `number` | `0` | ໄລຍະຫ່າງແກນຫຼັກເປັນພິກເຊວ. |
@@ -521,7 +520,6 @@ Hook ຈະສ້າງ core object ໃນ effect, ບໍ່ແມ່ນໃນ�
 | `data-state` | Popup, trigger | `"open"` ຫຼື `"closed"`; `"closed"` ສັງເກດໄດ້ດ້ວຍ `keepMounted` ຫຼື `animation`. |
 | `data-open` / `data-closed` | Popup | flag ການມີຢູ່ສຳລັບ CSS selector. |
 | `data-side` / `data-align` | Popup, arrow | ຕຳແໜ່ງທີ່ແກ້ໄຂແລ້ວຫຼັງຈາກ flip ແລະ shift. |
-| `data-animating` | Popup | `"enter"` ຫຼື `"exit"` ຂະນະທີ່ animation ກຳລັງແລ່ນ. |
 | `data-modal` / `data-non-modal` / `data-nested` / `data-nested-dialog-open` | Dialog popup | ໂໝດ ແລະ ສະຖານະການຊ້ອນ. |
 | `data-disabled` | Menu items | ຕັ້ງຢູ່ໃນລາຍການທີ່ຖືກປິດໃຊ້ງານ. |
 | `--popover-anchor-width` / `--popover-anchor-height` | Popover popup | ຂະໜາດຂອງ trigger, ເພື່ອໃຫ້ຄວາມກວ້າງກົງກັນ. |

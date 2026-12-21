@@ -216,7 +216,6 @@ export function SaveButton() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `anchor` | `Element \| null` | trigger | 明示的な参照要素です。 |
 | `side` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | アンカーの物理的な辺です。 |
 | `align` | `"start" \| "center" \| "end"` | `"center"` | top と bottom の辺では `dir` に従います。 |
 | `sideOffset` | `number` | `0` | 主軸方向の間隔（ピクセル）。 |
@@ -521,7 +520,6 @@ const { referenceRef, floatingRef, result } = usePositioner({
 | `data-state` | Popup, trigger | `"open"` または `"closed"`。`"closed"` は `keepMounted` または `animation` 使用時に観測できます。 |
 | `data-open` / `data-closed` | Popup | CSS セレクター用の存在フラグです。 |
 | `data-side` / `data-align` | Popup, arrow | flip と shift 後の解決済み配置です。 |
-| `data-animating` | Popup | アニメーション実行中の `"enter"` または `"exit"` です。 |
 | `data-modal` / `data-non-modal` / `data-nested` / `data-nested-dialog-open` | Dialog popup | モードとネスト状態です。 |
 | `data-disabled` | Menu items | 無効化された項目に設定されます。 |
 | `--popover-anchor-width` / `--popover-anchor-height` | Popover popup | 幅を合わせるためのトリガーサイズです。 |

@@ -110,15 +110,15 @@ const open = ref(false);
 - Modal by default: focus containment, inert background, and scroll lock.
 - Always provide `DialogTitle` or `aria-label`.
 - `DialogBackdrop` keeps the backdrop, viewport, and content together as one portal unit.
-- Set `modal={false}` only when the dialog must not trap focus or lock scroll.
+- Set `:modal="false"` only when the dialog must not trap focus or lock scroll.
 
 ## Tooltip
 
 ```vue
 <template>
-  <Tooltip :delay="500">
+  <Tooltip :delay="500" placement="top">
     <TooltipTrigger>Save</TooltipTrigger>
-    <TooltipContent side="top">Save changes</TooltipContent>
+    <TooltipContent>Save changes</TooltipContent>
   </Tooltip>
 </template>
 ```
@@ -158,7 +158,6 @@ Common hooks:
 | `data-state` | Content, trigger | `"open"` or `"closed"`. |
 | `data-side` / `data-align` | Content | Resolved placement after flip/shift. |
 | `data-animating` | Content | `"enter"` or `"exit"`. |
-| `data-modal` / `data-non-modal` | Dialog content | Modal mode. |
 
 Arrow styling variables: `--overlay-arrow-background`, `--overlay-arrow-border-width`, and
 `--overlay-arrow-border-color`.

@@ -90,3 +90,44 @@ test("supports configurable event type and target", () => {
 
   action.destroy?.();
 });
+
+test("[PERF-SV-1] outsideInteraction does not churn listeners when target/eventType/capture are unchanged", () => {
+  const node = document.createElement("div");
+  const target = document.createElement("div");
+  target.append(node);
+  document.body.append(target);
+
+  let addCalls = 0;
+  let removeCalls = 0;
+  const origAdd = target.addEventListener.bind(target);
+  const origRemove = target.removeEventListener.bind(target);
+  target.addEventListener = (...args: Parameters<typeof target.addEventListener>) => {
+    addCalls += 1;
+    return origAdd(...args);
+  };
+  target.removeEventListener = (...args: Parameters<typeof target.removeEventListener>) => {
+    removeCalls += 1;
+    return origRemove(...args);
+  };
+
+  const action = outsideInteraction(node, {
+    handler: () => {},
+    target,
+    eventType: "pointerdown",
+  }) as ActionResult;
+
+  assert.equal(addCalls, 1);
+  assert.equal(removeCalls, 0);
+
+  action.update?.({
+    handler: () => {},
+    target,
+    eventType: "pointerdown",
+  });
+
+  assert.equal(addCalls, 1);
+  assert.equal(removeCalls, 0);
+
+  action.destroy?.();
+  assert.equal(removeCalls, 1);
+});

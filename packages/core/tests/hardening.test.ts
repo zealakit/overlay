@@ -5,6 +5,10 @@ import {
   createOverlayController,
   createLayerStack,
   getFocusableElements,
+  moveToPortal,
+  normalizeAnimationConfig,
+  runOverlayAnimation,
+  toReactProps,
 } from "../dist/index.js";
 
 test("hardening P0.1: nested Dialog + Popover isolates Escape and focus containment to top layer", () => {
@@ -195,4 +199,88 @@ test("audit: direct createFocusContainment enforces shouldContain for focusin, T
     container.remove();
     outside.remove();
   }
+});
+
+test("[SEC-PORTAL-2] moveToPortal guards against self, descendant, and disconnected targets", () => {
+  const host = document.createElement("div");
+  const child = document.createElement("div");
+  const disconnected = document.createElement("div");
+  host.append(child);
+  document.body.append(host);
+
+  assert.equal(moveToPortal(host, host), null);
+  assert.equal(moveToPortal(host, child), null);
+  assert.equal(moveToPortal(host, disconnected), null);
+  assert.equal(host.parentElement, document.body);
+  host.remove();
+});
+
+test("[SEC-ANIM-2] runOverlayAnimation handles multi-class strings and invalid WAAPI easing without throwing", async () => {
+  const el = document.createElement("div");
+  document.body.append(el);
+
+  const customCfg = normalizeAnimationConfig({
+    custom: { enter: "fade-in duration-150", exit: "fade-out duration-150" },
+  });
+  const enterHandle = runOverlayAnimation(el, { phase: "enter", config: customCfg });
+  await enterHandle.finished;
+  assert.equal(el.classList.contains("fade-in"), false);
+  assert.equal(el.classList.contains("duration-150"), false);
+
+  const exitHandle = runOverlayAnimation(el, { phase: "exit", config: customCfg });
+  await exitHandle.finished;
+  assert.equal(el.classList.contains("fade-out"), false);
+
+  // Mock element.animate throwing TypeError for invalid easing
+  el.animate = (() => {
+    throw new TypeError("Invalid easing");
+  }) as unknown as typeof el.animate;
+  const badCfg = normalizeAnimationConfig({ duration: 150, easing: "not-a-valid-easing(" });
+  const fallback = runOverlayAnimation(el, { phase: "enter", config: badCfg });
+  await fallback.finished;
+
+  el.remove();
+});
+
+test("[SEC-PROTO-1] toReactProps resists __proto__ pollution and preserves explicit tabIndex", () => {
+  const input = JSON.parse('{"__proto__":{"polluted":true},"tabindex":0}') as Record<
+    string,
+    unknown
+  >;
+  const out = toReactProps(input);
+  assert.equal(({} as { polluted?: unknown }).polluted, undefined);
+  assert.equal(Object.hasOwn(out, "__proto__"), false);
+  assert.equal(out["tabIndex"], 0);
+});
+
+test("[CTRL-DESTROY-1] createOverlayController.destroy() restores snapshotted attributes and dir reset works", () => {
+  const trigger = document.createElement("button");
+  trigger.setAttribute("aria-expanded", "false");
+  const content = document.createElement("div");
+  content.setAttribute("role", "group");
+  content.setAttribute("dir", "ltr");
+  document.body.append(trigger, content);
+
+  const controller = createOverlayController({
+    kind: "dialog",
+    trigger,
+    content,
+    autoUpdate: false,
+    dir: "rtl",
+  });
+
+  controller.setOptions({ dir: "rtl" });
+  assert.equal(content.dir, "rtl");
+  controller.setOptions({ dir: undefined });
+  assert.equal(content.getAttribute("dir"), "ltr");
+
+  controller.destroy();
+  assert.equal(content.getAttribute("role"), "group");
+  assert.equal(content.getAttribute("dir"), "ltr");
+  assert.equal(content.hasAttribute("data-state"), false);
+  assert.equal(trigger.getAttribute("aria-expanded"), "false");
+  assert.equal(trigger.hasAttribute("aria-haspopup"), false);
+
+  trigger.remove();
+  content.remove();
 });

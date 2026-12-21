@@ -85,6 +85,8 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
   let controlledOpen = initial.open ?? internalOpen;
   let isControlled = initial.open !== undefined;
   let disabled = initial.disabled ?? false;
+  const originalContentId = initial.content.getAttribute("id");
+  const originalContentDir = initial.content.getAttribute("dir");
   // X11: ids come from the engine so two bundled copies never collide.
   const contentId = initial.content.id || `${createId("overlay")}-content`;
   const doc = initial.content.ownerDocument;
@@ -142,6 +144,9 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
     contentHidden: initial.content.hidden,
     contentRole: initial.content.getAttribute("role"),
     contentTabIndex: initial.content.getAttribute("tabindex"),
+    contentDir: originalContentDir,
+    contentId: originalContentId,
+    triggerId: initial.trigger.getAttribute("id"),
     triggerExpanded: initial.trigger.getAttribute("aria-expanded"),
     triggerControls: initial.trigger.getAttribute("aria-controls"),
     triggerHasPopup: initial.trigger.getAttribute("aria-haspopup"),
@@ -153,6 +158,14 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
       top: initial.content.style.top,
       visibility: initial.content.style.visibility,
     },
+  };
+
+  const restoreAttr = (el: Element, name: string, value: string | null): void => {
+    if (value === null) {
+      el.removeAttribute(name);
+    } else {
+      el.setAttribute(name, value);
+    }
   };
 
   const currentOpen = (): boolean =>
@@ -468,7 +481,6 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
           container: options.content,
           enabled: true,
           restoreFocus: false,
-          shouldContain: () => layerHandle?.isTopmost ?? true,
         });
       }
     } else if (options.kind === "context-menu") {
@@ -500,7 +512,6 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
           container: options.content,
           enabled: true,
           restoreFocus: false,
-          shouldContain: () => layerHandle?.isTopmost ?? true,
         });
       }
     }
@@ -630,7 +641,7 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
     if (next.animation !== undefined) {
       animator.setConfig(next.animation);
     }
-    if (next.arrow !== undefined) {
+    if ("arrow" in next) {
       syncArrowElement();
       positioner.setOptions({ arrow: arrowPositionerOption() });
     }
@@ -665,8 +676,12 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
       "dir",
     ] as const;
     if (POSITIONING_KEYS.some((key) => key in next)) {
-      if (options.dir === "rtl" && options.content.isConnected) {
-        options.content.dir = "rtl";
+      if ("dir" in next) {
+        if (options.dir === "rtl" || options.dir === "ltr") {
+          options.content.dir = options.dir;
+        } else {
+          restoreAttr(options.content, "dir", original.contentDir);
+        }
       }
       positioner.setOptions({
         placement: options.placement ?? (options.kind === "tooltip" ? "top" : "bottom-start"),
@@ -783,6 +798,35 @@ export function createOverlayController(initial: OverlayControllerOptions): Over
       contextMenu.detach();
       options.content.removeEventListener("focusin", handleContentFocusIn);
       options.content.removeEventListener("focusout", handleContentFocusOut);
+      // Restore snapshotted consumer attributes and inline styles (keeping closed
+      // content/backdrop hidden as set by closeState(true) so panels don't flash).
+      restoreAttr(options.content, "role", original.contentRole);
+      restoreAttr(options.content, "tabindex", original.contentTabIndex);
+      restoreAttr(options.content, "dir", original.contentDir);
+      restoreAttr(options.content, "id", original.contentId);
+      options.content.removeAttribute("data-state");
+      options.content.removeAttribute("data-open");
+      options.content.removeAttribute("data-closed");
+      options.content.removeAttribute("data-side");
+      options.content.removeAttribute("data-align");
+      options.content.removeAttribute("data-animating");
+      options.content.style.position = original.contentStyle.position;
+      options.content.style.left = original.contentStyle.left;
+      options.content.style.top = original.contentStyle.top;
+      options.content.style.visibility = original.contentStyle.visibility;
+      restoreAttr(options.trigger, "id", original.triggerId);
+      restoreAttr(options.trigger, "aria-expanded", original.triggerExpanded);
+      restoreAttr(options.trigger, "aria-controls", original.triggerControls);
+      restoreAttr(options.trigger, "aria-haspopup", original.triggerHasPopup);
+      restoreAttr(options.trigger, "aria-describedby", original.triggerDescribedBy);
+      options.trigger.removeAttribute("data-state");
+      options.trigger.removeAttribute("data-open");
+      options.trigger.removeAttribute("data-closed");
+      if (options.backdrop) {
+        options.backdrop.removeAttribute("data-state");
+        options.backdrop.removeAttribute("data-open");
+        options.backdrop.removeAttribute("data-closed");
+      }
       lease?.release();
       lease = null;
       stack = null;

@@ -22,6 +22,7 @@ export type OverlayPresence = {
   present: boolean;
   phase: OverlayPresentationPhase;
   animation: ResolvedAnimationConfig;
+  finishEnter(): void;
   finishExit(): void;
 };
 
@@ -72,6 +73,13 @@ export function useOverlayPresence(
     setPhase("exit");
   }, [animation.enabled, open, present]);
 
+  const finishEnter = useCallback(() => {
+    if (!openRef.current) {
+      return;
+    }
+    setPhase((current) => (current === "enter" ? "idle" : current));
+  }, []);
+
   const finishExit = useCallback(() => {
     if (openRef.current) {
       return;
@@ -80,7 +88,7 @@ export function useOverlayPresence(
     setPhase("idle");
   }, []);
 
-  return { present, phase, animation, finishExit };
+  return { present, phase, animation, finishEnter, finishExit };
 }
 
 function useReducedMotion(): boolean {
@@ -107,6 +115,7 @@ type ElementAnimationOptions = {
   phase: OverlayPresentationPhase;
   animation: ResolvedAnimationConfig;
   placement?: string;
+  onEnterComplete?: (() => void) | undefined;
   onExitComplete: () => void;
 };
 
@@ -120,9 +129,12 @@ export function useOverlayElementAnimation({
   phase,
   animation,
   placement,
+  onEnterComplete,
   onExitComplete,
 }: ElementAnimationOptions): void {
   const reducedMotion = useReducedMotion();
+  const enterFinishRef = useRef(onEnterComplete);
+  enterFinishRef.current = onEnterComplete;
   const finishRef = useRef(onExitComplete);
   finishRef.current = onExitComplete;
 
@@ -130,7 +142,21 @@ export function useOverlayElementAnimation({
   // every render and must not restart a running animation.
   // oxlint-disable react-hooks/exhaustive-deps -- see above
   useEffect(() => {
-    if (!element || phase === "idle" || !animation.enabled) {
+    if (phase === "idle") {
+      return;
+    }
+    if (!element || !animation.enabled) {
+      if (phase === "exit") {
+        let active = true;
+        queueMicrotask(() => {
+          if (active) {
+            finishRef.current();
+          }
+        });
+        return () => {
+          active = false;
+        };
+      }
       return;
     }
     const handle = runOverlayAnimation(element, {
@@ -139,7 +165,9 @@ export function useOverlayElementAnimation({
       ...(placement === undefined ? {} : { placement }),
       reducedMotion,
     });
-    if (phase === "exit") {
+    if (phase === "enter") {
+      void handle.finished.then(() => enterFinishRef.current?.());
+    } else if (phase === "exit") {
       void handle.finished.then(() => finishRef.current());
     }
     return () => handle.cancel();

@@ -34,7 +34,7 @@ pnpm add @zealakit/overlay @zealakit/ui-engine
 | `createFocusContainment`, `focusElement`, `focusFirst`, `getFocusableElements`, `isFocusable`, `getActiveElement`, `restoreFocus` | 焦点原语。 |
 | `acquireModalBackground` | 模态打开时让 body 的同级元素 inert；按 document 叠加。 |
 | `moveToPortal`, `restorePortal` | 把元素移入 portal 目标并还原。 |
-| `getMenuItems`, `moveMenuFocus`, `focusFirstMenuItem`, `focusLastMenuItem`, `focusMenuTypeahead`, `createTypeaheadBuffer` | 菜单的 roving 焦点与 typeahead。 |
+| `getMenuItems`, `moveMenuFocus`, `focusFirstMenuItem`, `focusLastMenuItem`, `focusMenuItem` | 菜单的 roving 焦点与 typeahead。 |
 | `lockBodyScroll` | 带引用计数的 body 滚动锁。 |
 | `runOverlayAnimation`, `createFadeKeyframes`, `createExpandKeyframes`, `normalizeAnimationConfig` | 进入/退出动画执行器及工具。 |
 | `listen`, `isEscapeKey`, `isOutsidePress`, `isPointerOutside`, `isPrimaryPointer`, `isBrowser` | 事件与环境工具。 |

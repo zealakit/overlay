@@ -34,7 +34,7 @@ pnpm add @zealakit/overlay @zealakit/ui-engine
 | `createFocusContainment`, `focusElement`, `focusFirst`, `getFocusableElements`, `isFocusable`, `getActiveElement`, `restoreFocus` | ຟັງຊັນພື້ນຖານສຳລັບໂຟກັສ. |
 | `acquireModalBackground` | ກຳນົດໃຫ້ອົງປະກອບຂ້າງຄຽງຂອງ body ເປັນ inert ໃນຂະນະທີ່ modal ເປີດຢູ່; ຊ້ອນກັນຕາມ document. |
 | `moveToPortal`, `restorePortal` | ຍ້າຍອົງປະກອບເຂົ້າໄປໃນ portal ປາຍທາງ ແລະ ນຳກັບຄືນບ່ອນເກົ່າ. |
-| `getMenuItems`, `moveMenuFocus`, `focusFirstMenuItem`, `focusLastMenuItem`, `focusMenuTypeahead`, `createTypeaheadBuffer` | Roving focus ແລະ typeahead ສຳລັບເມນູ. |
+| `getMenuItems`, `moveMenuFocus`, `focusFirstMenuItem`, `focusLastMenuItem`, `focusMenuItem` | Roving focus ແລະ typeahead ສຳລັບເມນູ. |
 | `lockBodyScroll` | ລັອກການເລື່ອນຂອງ body ແບບນັບການອ້າງອີງ. |
 | `runOverlayAnimation`, `createFadeKeyframes`, `createExpandKeyframes`, `normalizeAnimationConfig` | ຕົວເປີດໃຊ້ງານ animation ເຂົ້າ/ອອກ ແລະ ຕົວຊ່ວຍຕ່າງໆ. |
 | `listen`, `isEscapeKey`, `isOutsidePress`, `isPointerOutside`, `isPrimaryPointer`, `isBrowser` | ຕົວຊ່ວຍສຳລັບອີເວັ້ນ ແລະ ສະພາບແວດລ້ອມ. |

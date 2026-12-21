@@ -184,76 +184,98 @@ export function useOverlayComponent(
 
   onMounted(create);
 
-  watch(
-    [
-      () => toValue(options.trigger),
-      () => toValue(options.content),
-      () => toValue(options.backdrop),
-    ],
-    create,
-    { flush: "post" },
+  const stopWatchers: Array<() => void> = [];
+
+  stopWatchers.push(
+    watch(
+      [
+        () => toValue(options.trigger),
+        () => toValue(options.content),
+        () => toValue(options.backdrop),
+      ],
+      create,
+      { flush: "post" },
+    ),
   );
 
-  watch(
-    () => toValue(options.open),
-    (next) => {
-      if (next !== undefined) {
-        controller.value?.setOpen(next);
-      }
-    },
-    { flush: "post" },
+  stopWatchers.push(
+    watch(
+      () => toValue(options.open),
+      (next) => {
+        if (next !== undefined) {
+          controller.value?.setOpen(next);
+        }
+      },
+      { flush: "post" },
+    ),
   );
 
-  watch(
-    () => [
-      toValue(options.placement),
-      toValue(options.offset),
-      toValue(options.alignOffset),
-      toValue(options.flip),
-      toValue(options.shift),
-      toValue(options.padding),
-      toValue(options.boundary),
-      toValue(options.strategy),
-      toValue(options.autoUpdate),
-      toValue(options.dir),
-    ],
-    () => {
-      // A patch, not a creation object: `undefined` here means "reset to the
-      // default", so every key is written explicitly. Omitting it would keep the
-      // previous value (the controller merges `{ ...old, ...next }`).
-      controller.value?.setOptions({
-        placement: toValue(options.placement),
-        offset: toValue(options.offset),
-        alignOffset: toValue(options.alignOffset),
-        flip: toValue(options.flip),
-        shift: toValue(options.shift),
-        padding: toValue(options.padding),
-        boundary: toValue(options.boundary),
-        strategy: toValue(options.strategy),
-        autoUpdate: toValue(options.autoUpdate),
-        dir: toValue(options.dir),
-      });
-    },
-    { flush: "post" },
+  stopWatchers.push(
+    watch(
+      () => toValue(options.disabled),
+      (next) => {
+        controller.value?.setOptions({ disabled: next ?? false });
+      },
+      { flush: "post" },
+    ),
   );
 
-  watch(
-    () => {
-      const arrow = resolveArrow();
-      return [arrow?.element, arrow?.size, arrow?.padding];
-    },
-    () => {
-      controller.value?.setOptions({ arrow: resolveArrow() });
-    },
-    { flush: "post" },
+  stopWatchers.push(
+    watch(
+      () => [
+        toValue(options.placement),
+        toValue(options.offset),
+        toValue(options.alignOffset),
+        toValue(options.flip),
+        toValue(options.shift),
+        toValue(options.padding),
+        toValue(options.boundary),
+        toValue(options.strategy),
+        toValue(options.autoUpdate),
+        toValue(options.dir),
+      ],
+      () => {
+        // A patch, not a creation object: `undefined` here means "reset to the
+        // default", so every key is written explicitly. Omitting it would keep the
+        // previous value (the controller merges `{ ...old, ...next }`).
+        controller.value?.setOptions({
+          placement: toValue(options.placement),
+          offset: toValue(options.offset),
+          alignOffset: toValue(options.alignOffset),
+          flip: toValue(options.flip),
+          shift: toValue(options.shift),
+          padding: toValue(options.padding),
+          boundary: toValue(options.boundary),
+          strategy: toValue(options.strategy),
+          autoUpdate: toValue(options.autoUpdate),
+          dir: toValue(options.dir),
+        });
+      },
+      { flush: "post" },
+    ),
   );
 
-  watch(
-    () => toValue(options.animation),
-    (next) => {
-      controller.value?.setOptions({ animation: next ?? false });
-    },
-    { flush: "post" },
+  stopWatchers.push(
+    watch(
+      () => {
+        const arrow = resolveArrow();
+        return [arrow?.element, arrow?.size, arrow?.padding];
+      },
+      () => {
+        controller.value?.setOptions({ arrow: resolveArrow() });
+      },
+      { flush: "post" },
+    ),
+  );
+
+  stopWatchers.push(
+    watch(
+      () => toValue(options.animation),
+      (next) => {
+        controller.value?.setOptions({ animation: next ?? false });
+      },
+      { flush: "post" },
+    ),
   );
 
   const dispose = (): void => {
@@ -261,6 +283,10 @@ export function useOverlayComponent(
       return;
     }
     disposed = true;
+    for (const stop of stopWatchers) {
+      stop();
+    }
+    stopWatchers.length = 0;
     destroyController();
   };
 

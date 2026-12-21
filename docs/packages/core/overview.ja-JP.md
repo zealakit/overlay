@@ -34,7 +34,7 @@ pnpm add @zealakit/overlay @zealakit/ui-engine
 | `createFocusContainment`, `focusElement`, `focusFirst`, `getFocusableElements`, `isFocusable`, `getActiveElement`, `restoreFocus` | フォーカスプリミティブ。 |
 | `acquireModalBackground` | モーダルが開いている間、body の兄弟要素を inert にします。ドキュメントごとにスタックされます。 |
 | `moveToPortal`, `restorePortal` | 要素をポータル先へ移動し、元の位置へ戻します。 |
-| `getMenuItems`, `moveMenuFocus`, `focusFirstMenuItem`, `focusLastMenuItem`, `focusMenuTypeahead`, `createTypeaheadBuffer` | メニューの roving focus と typeahead。 |
+| `getMenuItems`, `moveMenuFocus`, `focusFirstMenuItem`, `focusLastMenuItem`, `focusMenuItem` | メニューの roving focus と typeahead。 |
 | `lockBodyScroll` | 参照カウント付きの body スクロールロック。 |
 | `runOverlayAnimation`, `createFadeKeyframes`, `createExpandKeyframes`, `normalizeAnimationConfig` | 入場・退場アニメーションランナーとヘルパー。 |
 | `listen`, `isEscapeKey`, `isOutsidePress`, `isPointerOutside`, `isPrimaryPointer`, `isBrowser` | イベントおよび環境ヘルパー。 |

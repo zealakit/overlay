@@ -19,19 +19,17 @@ vue ─────┼──> @zealakit/overlay
 svelte ──┘
 
 examples/* -> adapters
-READMEs (EN/VI/CN) -> product documentation
+docs/ (9-locale overviews + package docs) -> product documentation
 ```
 
-- **Core** (`packages/core`) owns types, positioning (incl. arrow geometry), animation
+- **Core** (`packages/core`, `@zealakit/overlay`) owns types, positioning (incl. arrow geometry), animation
   runner, layers, dismissal, focus, lifecycle, scroll lock, and the shared DOM overlay controller.
 - **Adapters** own framework lifecycle and idiomatic APIs:
   - vanilla: declarative `data-*` markup (`initOverlays`) + DOM controllers
   - react: compound components + hooks
   - vue: compound components (render functions) + composables
   - svelte: compound components (`.svelte`, root entry) + controllers + actions
-- **Docs** live only in the root and package READMEs (EN, VI, CN), structured by the
-  [readme-system skill](../readme-system/SKILL.md). There is no `docs/` folder. Keep examples as
-  integration references, not a documentation app.
+- **Docs** live in `README.md`, `docs/overview/overview.<locale>.md` (9 locales), `docs/packages/<pkg>/overview.<locale>.md` (9 locales), and concise npm cards at `packages/<pkg>/README.md`, structured by the [readme-system skill](../readme-system/SKILL.md). Keep examples as integration references, not a documentation app.
 
 ## Tree
 
@@ -47,17 +45,18 @@ overlay/
 ├── CLAUDE.md    -> .agents/AGENTS.md
 ├── .cursor      -> .agents
 ├── assets/                       # README cover image
+├── docs/                         # 9-locale overviews and package docs
 ├── examples/                     # vanilla, react, vue, svelte, nextjs, astro
 ├── packages/
 │   ├── core/src/                 # controller, positioning, layer, focus, ...
 │   ├── vanilla/src/              # DOM controllers + low-level APIs
 │   ├── react/src/                # components + hooks
-│   ├── vue/src/                  # composables
-│   └── svelte/src/               # controllers + actions
+│   ├── vue/src/                  # composables + render-function components
+│   └── svelte/src/               # components + controllers + actions
 ├── monitor/                      # local dependency dashboard
-├── scripts/                      # packaging + README check
+├── scripts/                      # packaging + README + guard checks
 ├── CHANGELOG.md
-├── README.md, README_VI.md, README_CN.md
+├── README.md
 ├── package.json
 ├── pnpm-workspace.yaml
 ├── tsconfig.base.json
@@ -71,12 +70,12 @@ out of agent guidance.
 
 ## Boundaries
 
-- Dependency direction: adapters → Core. Never Core → adapter/framework.
+- Dependency direction: adapters → Core → `@zealakit/ui-engine` (peer). Never Core → adapter/framework.
 - No adapter imports another adapter.
-- Only Core imports `@floating-ui/dom`; engine types stay out of public APIs.
+- Zero runtime dependencies (`"dependencies": {}`) across all 5 published packages; positioning, layers, focus, and scroll lock delegate to `@zealakit/ui-engine` (`^1.0.0` peer).
 - No default CSS or styling system.
 - Do not add speculative APIs, placeholders, or unimplemented components.
-- Keep `workspace:^` for Core in adapter manifests.
+- Keep `workspace:^` for `@zealakit/overlay` in adapter manifests.
 
 ## Change workflow
 
@@ -121,41 +120,21 @@ pnpm check
 
 ## Positioning engine decision
 
-`@floating-ui/dom` sits behind the Core-owned `createPositioner()`. Native-only positioning
+`@zealakit/ui-engine/position` sits behind the Core-owned `createPositioner()`. Native-only positioning
 (CSS anchor, native popover) was rejected because browser support is uneven and it cannot cover
-virtual anchors; a custom flip/shift engine was rejected because correct overflow detection
-(clipping ancestors, scroll containers, transforms, RTL, shadow DOM) is a large maintenance
-surface. Core is the only package that imports Floating UI, engine types never appear in public
-types, and `autoUpdate` drives re-measurement. Upgrading Floating UI is a normal dependency
-bump gated by the Core positioner tests.
+virtual anchors; sharing positioning math, layers, focus scopes, and scroll locking through
+`@zealakit/ui-engine` keeps all Zealakit primitives zero-dependency and synchronized across one
+page-wide runtime.
 
 ## Release
 
-- All five packages share one version. Vanilla, React, Vue, and Svelte are the only packages on
-  npm. Core is private: adapters keep `workspace:^` in the repository, and
-  `scripts/bundle-core.mjs` (used by `pnpm pack:packages` and the publish script) vendors the
-  built Core into each tarball under `dist/vendor/core/`, rewrites the imports, and swaps the
-  Core dependency for Core's runtime dependencies (`@floating-ui/dom`).
-- Shared page state in Core (layer registry, scroll lock, modal background, id counter) lives on
-  `globalThis` via `getGlobalState()`. Add any new page-global state the same way, and bump its
-  version when a stored shape changes; `tests/bundled-copies.test.ts` guards this.
-- Peer ranges: React `^18.0.0 || ^19.0.0`, Vue `^3.5.0`, Svelte `^5.20.0`.
+- All five packages (`@zealakit/overlay`, `-vanilla`, `-react`, `-vue`, `-svelte`) share one version and are published to npm (`"private": false`). Adapters declare `@zealakit/overlay` (`workspace:^`) and `@zealakit/ui-engine` (`^1.0.0`) as peer dependencies and never bundle them.
+- Shared page state (layer stack, focus scopes, scroll lock, modal background, id counter) lives in `@zealakit/ui-engine` via `Symbol.for` protocol v1 keys; `tests/bundled-copies.test.ts` guards multi-copy behavior.
+- Peer ranges: React `^18.0.0 || ^19.0.0`, Vue `^3.5.0`, Svelte `^5.20.0`, `@zealakit/ui-engine` `^1.0.0`.
 - Preflight: `pnpm install --frozen-lockfile`, `pnpm clean`, `pnpm check`, `pnpm readme:check`,
   build every example, then `pnpm pack:packages` (tarballs in `artifacts/`, no publish).
-- Inspect each adapter tarball: only `package.json`, `README*.md`, `LICENSE`, and `dist/**`
-  (including `dist/vendor/core/**`); no `workspace:` and no `@zealakit/overlay` in the
-  manifest or `dist` outside the vendor folder; `main`/`module`/`types`/`exports` point into
-  `dist`; no sources, tests, source maps, absolute paths, or credentials; metadata has repository, homepage, bugs,
-  license, engines, and framework peers.
-- Validate the adapter tarballs in temporary projects outside the repository (no Core tarball;
-  framework peer from the registry, a TypeScript build, and a Node SSR import). Never
-  validate with `workspace:*` aliases or `packages/*` imports.
-- Publishing is manual and needs explicit authorization: run `pnpm npm:publish:check`, then
-  `pnpm npm:publish:all` (or one adapter command, `pnpm npm:publish:<adapter>`). The script
-  builds and tests Core plus the target adapters, packs and bundles Core into each adapter
-  tarball, inspects it, then publishes only adapters. Core is never published and never
-  documented as an install entry point. No CI or automated publishing. Storybook and Changesets stay
-  out of scope. Tag `vX.Y.Z` only after preflight.
+- Inspect each tarball: only `package.json`, `README.md`, `LICENSE`, and `dist/**`; no `workspace:` in published manifests; `main`/`module`/`types`/`exports` point into `dist`; no sources, tests, source maps, absolute paths, or credentials; metadata has repository, homepage, bugs, license, engines, and framework/engine peers.
+- Publishing is manual and needs explicit authorization: run `pnpm npm:publish:check`, then `pnpm npm:publish:all` (or `pnpm npm:publish:<pkg>`). No CI or automated publishing. Tag `vX.Y.Z` only after preflight.
 
 ## Documentation
 

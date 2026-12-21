@@ -1,6 +1,6 @@
 {
   "name": "@zealakit/overlay-vanilla-example",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "private": true,
   "description": "Minimal Vite integration smoke test for @zealakit/overlay-vanilla.",
   "type": "module",

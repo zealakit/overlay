@@ -164,6 +164,7 @@ export function createContextMenuBehavior(host: ControllerHost): ContextMenuBeha
     detachContextMenu = null;
     content.removeEventListener("keydown", onMenuKeyDown);
     content.removeEventListener("click", onMenuClick);
+    typeahead.destroy();
   };
 
   return behavior;

@@ -153,6 +153,7 @@ export const MenuSurface = forwardRef<HTMLDivElement, MenuSurfaceProps>(function
       custom: null,
     },
     placement: positioner.result?.placement ?? placement,
+    onEnterComplete: presence?.finishEnter,
     onExitComplete: presence?.finishExit ?? (() => {}),
   });
 

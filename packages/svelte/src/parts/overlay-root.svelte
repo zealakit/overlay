@@ -134,6 +134,7 @@
 
   $effect(() => {
     const patch = {
+      disabled,
       placement,
       offset,
       alignOffset,

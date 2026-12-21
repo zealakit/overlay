@@ -5,14 +5,12 @@ alwaysApply: true
 
 # Zealakit Overlay conventions
 
-- `@zealakit/overlay-core` is framework-independent. Never import React / Vue / Svelte from it.
-- Adapters (`vanilla`, `react`, `vue`, `svelte`) depend on core with `workspace:^`; core depends
-  on no adapter. Keep the dependency graph acyclic.
+- `@zealakit/overlay` is framework-independent with zero runtime dependencies. Never import React / Vue / Svelte from it.
+- Adapters (`vanilla`, `react`, `vue`, `svelte`) peer-depend on `@zealakit/overlay` (`workspace:^`) and `@zealakit/ui-engine` (`^1.0.0`); core depends on no adapter. Keep the dependency graph acyclic.
 - SSR safety: no `window` / `document` access at module init or during render. Use
   `isBrowser()` for guards and framework lifecycle hooks for DOM effects.
 - Do not ship default CSS or a styling system. Styling is the consumer's job (`data-*` hooks OK).
-- Only `@zealakit/overlay-core` may import the positioning engine (`@floating-ui/dom`). Adapters
-  consume `createPositioner()`; keep engine types out of public adapter APIs.
+- Core delegates positioning, layer stack, focus scopes, and scroll locking to `@zealakit/ui-engine`. Adapters consume `createPositioner()` and core controllers; keep engine internals out of public adapter APIs.
 - New core primitives ship with focused tests (`pnpm test`). Do not add a second test framework.
 - Do not export unimplemented APIs, placeholder components, or a positioning engine that is not
   actually implemented.

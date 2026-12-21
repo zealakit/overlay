@@ -249,3 +249,19 @@ test("[TEST-OV-05] data-portal handles HTML5 #123 and #r:1 IDs and invalid selec
   assert.equal(byId("c3").parentElement === document.body, true);
   overlays.destroy();
 });
+
+test("[SEC-PORTAL-1] data-portal='#missing, #victim' does not fall back to arbitrary querySelector", async () => {
+  append('<div id="victim"></div>');
+  append(`
+    <div data-overlay="popover" data-portal="#missing, #victim">
+      <button id="t-sec" data-trigger>Open</button>
+      <div id="c-sec" data-content hidden>Body</div>
+    </div>
+  `);
+  const overlays = initOverlays();
+  click(byId("t-sec"));
+  await settle();
+  assert.equal(byId("victim").contains(byId("c-sec")), false);
+  assert.equal(byId("c-sec").parentElement, document.body);
+  overlays.destroy();
+});

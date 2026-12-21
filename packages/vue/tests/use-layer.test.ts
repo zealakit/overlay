@@ -22,6 +22,7 @@ afterEach(() => {
 
 type LayerViewOptions = {
   stack?: MaybeRefOrGetter<LayerStack | null | undefined>;
+  boundaries?: MaybeRefOrGetter<readonly (Element | null)[] | null | undefined>;
   dismissOnEscape?: MaybeRefOrGetter<boolean | undefined>;
   dismissOnOutsidePress?: MaybeRefOrGetter<boolean | undefined>;
   onDismiss?: (reason: DismissReason) => void;
@@ -37,6 +38,7 @@ function createLayerView(options: LayerViewOptions) {
       const layer = useLayer({
         element,
         reference,
+        boundaries: options.boundaries,
         stack: options.stack,
         parent: options.parent,
         dismissOnEscape: options.dismissOnEscape,
@@ -241,4 +243,36 @@ test("layers without a stack share document listeners", async (t) => {
   assert.equal(tracker.counts.keydownRemoves, 1);
   assert.equal(tracker.counts.pointerdownRemoves, 1);
   await nextTick();
+});
+
+test("[VUE-LAYER-1] useLayer forwards boundaries so presses inside boundaries do not dismiss", async () => {
+  const stack = createLayerStack({ document });
+  const calls: DismissReason[] = [];
+  const boundaryEl = document.createElement("div");
+  const outsideEl = document.createElement("div");
+  document.body.append(boundaryEl, outsideEl);
+
+  const wrapper = mount(
+    createLayerView({
+      stack,
+      boundaries: [boundaryEl],
+      onDismiss: (reason) => calls.push(reason),
+    }),
+    { attachTo: document.body },
+  );
+
+  await waitFor(() => {
+    assert.equal(stack.size, 1);
+  });
+
+  dispatchPointer(boundaryEl);
+  assert.equal(calls.length, 0);
+
+  dispatchPointer(outsideEl);
+  assert.deepEqual(calls, ["outside-press"]);
+
+  wrapper.unmount();
+  stack.dispose();
+  boundaryEl.remove();
+  outsideEl.remove();
 });

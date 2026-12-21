@@ -297,10 +297,14 @@ export function createPositioner(initial: CreatePositionerOptions = {}): Positio
       if (disposed) {
         return;
       }
+      const prevAutoUpdate = options.autoUpdate;
       // `resolveOptions` falls back with `?? DEFAULT` for every key, so an
       // explicit undefined in the patch resets it and an omitted key keeps it.
       options = resolveOptions({ ...options, ...patch });
-      refresh();
+      if (options.autoUpdate !== prevAutoUpdate) {
+        startWatching();
+      }
+      void update();
     },
     update,
     subscribe(listener) {

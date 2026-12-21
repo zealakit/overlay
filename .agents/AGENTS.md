@@ -47,7 +47,7 @@ pnpm lint         # oxlint (lint for packages, examples, scripts, monitor)
 pnpm lint:fix     # oxlint --fix
 pnpm format       # oxfmt (format JS/TS/JSON/CSS/HTML/Vue/Svelte/Astro)
 pnpm format:check # oxfmt --check
-pnpm check        # build + typecheck + test + lint + format check
+pnpm check        # build + typecheck + test + test:step-1b + lint + format:check + readme:check + check:engine-usage + check:engine + check:dom-private + check:html-sinks + check:internal-leak + check:file-names + check:size-regression + check:isolation + test:scripts
 pnpm clean        # remove package/example build output and local tarballs
 pnpm pack:packages # pack all five package tarballs into artifacts/ (no publish)
 pnpm release:check # full checks + package tarballs (no publish)
@@ -69,8 +69,7 @@ pnpm monitor      # dependency dashboard at http://127.0.0.1:4177
 
 - **Dependency direction:** adapters → core. Core never imports React, Vue, Svelte, or any
   adapter. No adapter imports another adapter. No circular dependencies.
-- **Core stays DOM-framework-free:** no framework runtime, no styling. Core owns the
-  positioning engine integration; adapters must never import `@floating-ui/*` directly.
+- **Core stays DOM-framework-free:** no framework runtime, no styling, zero runtime dependencies (`"dependencies": {}`). Core delegates positioning/layers/focus/scroll-lock primitives to the `@zealakit/ui-engine` (`^1.0.0`) peer dependency; adapters must never import positioning internals directly.
 - **Positioning:** use `createPositioner()` from core. Collision handling (flip/shift) and
   auto-update are isolated behind it. The engine rationale is recorded in the
   [overlay skill](skills/overlay/SKILL.md).
@@ -88,7 +87,7 @@ pnpm monitor      # dependency dashboard at http://127.0.0.1:4177
   lint, so remove suppressions when a rule stops firing.
 - **Package surface:** do not export speculative or unimplemented APIs. No placeholder
   components, no fake implementations.
-- **Public packaging:** `@zealakit/overlay` and the four adapters are published to npm (`"private": false`). Adapters declare `@zealakit/overlay` as a peer dependency rather than bundling it. Page-global Core state must go through `getGlobalState()` (`globalThis` + versioned `Symbol.for` key), never a bare module-level variable, so multiple copies still share it.
+- **Public packaging:** `@zealakit/overlay` and the four adapters are published to npm (`"private": false`). Adapters declare `@zealakit/overlay` and `@zealakit/ui-engine` (`^1.0.0`) as peer dependencies rather than bundling them. Shared page-global state (layer stack, focus scope stack, scroll lock, id counter) lives in `@zealakit/ui-engine` via `Symbol.for` protocol v1 keys so multiple copies stay synchronized.
 - **Scope:** Popover, Tooltip, Dialog, and ContextMenu are implemented as compound components
   in React (own implementation), Vue (render functions) and Svelte (`.svelte` files, exported
   from the root entry `@zealakit/overlay-svelte`), and as declarative `data-*` markup in Vanilla

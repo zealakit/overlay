@@ -78,6 +78,7 @@ const TooltipPopup = forwardRef<HTMLDivElement, TooltipPopupProps>(function Tool
       custom: null,
     },
     placement: positioner.result?.placement ?? positioner.placement,
+    onEnterComplete: presence?.finishEnter,
     onExitComplete: presence?.finishExit ?? (() => {}),
   });
 

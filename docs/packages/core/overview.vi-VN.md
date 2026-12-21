@@ -34,7 +34,7 @@ pnpm add @zealakit/overlay @zealakit/ui-engine
 | `createFocusContainment`, `focusElement`, `focusFirst`, `getFocusableElements`, `isFocusable`, `getActiveElement`, `restoreFocus` | Primitive focus. |
 | `acquireModalBackground` | Đánh dấu phần tử anh em của body là inert khi modal mở; xếp chồng theo document. |
 | `moveToPortal`, `restorePortal` | Chuyển phần tử vào portal và đặt lại chỗ cũ. |
-| `getMenuItems`, `moveMenuFocus`, `focusFirstMenuItem`, `focusLastMenuItem`, `focusMenuTypeahead`, `createTypeaheadBuffer` | Roving focus và typeahead cho menu. |
+| `getMenuItems`, `moveMenuFocus`, `focusFirstMenuItem`, `focusLastMenuItem`, `focusMenuItem` | Roving focus và typeahead cho menu. |
 | `lockBodyScroll` | Khóa scroll body có đếm tham chiếu. |
 | `runOverlayAnimation`, `createFadeKeyframes`, `createExpandKeyframes`, `normalizeAnimationConfig` | Bộ chạy animation vào/ra cùng helper. |
 | `listen`, `isEscapeKey`, `isOutsidePress`, `isPointerOutside`, `isPrimaryPointer`, `isBrowser` | Helper cho sự kiện và môi trường. |

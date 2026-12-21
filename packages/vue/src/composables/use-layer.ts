@@ -160,6 +160,7 @@ export function useLayer(options: UseLayerOptions = {}): UseLayerReturn {
       layerHandle = activeStack.register({
         element: elementValue,
         reference: referenceValue,
+        ...(boundariesValue === null ? {} : { boundaries: boundariesValue }),
         parent: parentValue,
         dismissOnEscape: escapeValue,
         dismissOnOutsidePress: outsideValue,

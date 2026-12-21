@@ -252,6 +252,7 @@ export const DialogPopup = forwardRef<HTMLDivElement, DialogPopupProps>(function
     element: popupElement,
     phase: presence.phase,
     animation: presence.animation,
+    onEnterComplete: presence.finishEnter,
     onExitComplete: presence.finishExit,
   });
 

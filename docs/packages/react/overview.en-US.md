@@ -203,7 +203,7 @@ export function SaveButton() {
 | `dir` | `"ltr" \| "rtl"` | `"ltr"` | Direction for start/end alignment. |
 | `children` | `ReactNode` | — | `Tooltip` renders no element, so no other props are forwarded. |
 
-Hover opens after `delay`, focus opens immediately, and Escape or an outside press closes. Touch hover is ignored. A Tooltip registers no layer, so it never blocks a parent Popover or Dialog.
+Hover opens after `delay`, focus opens immediately, and Escape or an outside press closes. Touch hover is ignored. A Tooltip registers a non-modal layer on the shared stack, so Escape closes it without blocking a parent Popover or Dialog.
 
 ### `TooltipTrigger` props
 
@@ -216,7 +216,6 @@ Hover opens after `delay`, focus opens immediately, and Escape or an outside pre
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `anchor` | `Element \| null` | trigger | Explicit reference element. |
 | `side` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | Physical side of the anchor. |
 | `align` | `"start" \| "center" \| "end"` | `"center"` | Follows `dir` for top and bottom sides. |
 | `sideOffset` | `number` | `0` | Main-axis gap in pixels. |
@@ -521,7 +520,6 @@ Hooks create core objects in effects, never during render, and are safe under St
 | `data-state` | Popup, trigger | `"open"` or `"closed"`; `"closed"` is observable with `keepMounted` or `animation`. |
 | `data-open` / `data-closed` | Popup | Presence flags for CSS selectors. |
 | `data-side` / `data-align` | Popup, arrow | Resolved placement after flip and shift. |
-| `data-animating` | Popup | `"enter"` or `"exit"` while an animation runs. |
 | `data-modal` / `data-non-modal` / `data-nested` / `data-nested-dialog-open` | Dialog popup | Mode and nesting state. |
 | `data-disabled` | Menu items | Set on disabled items. |
 | `--popover-anchor-width` / `--popover-anchor-height` | Popover popup | Trigger size, for matching widths. |

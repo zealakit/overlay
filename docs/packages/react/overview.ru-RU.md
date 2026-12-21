@@ -216,7 +216,6 @@ export function SaveButton() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `anchor` | `Element \| null` | trigger | Явный опорный элемент. |
 | `side` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | Физическая сторона якоря. |
 | `align` | `"start" \| "center" \| "end"` | `"center"` | Следует `dir` для сторон top и bottom. |
 | `sideOffset` | `number` | `0` | Зазор по основной оси в пикселях. |
@@ -521,7 +520,6 @@ const { referenceRef, floatingRef, result } = usePositioner({
 | `data-state` | Popup, trigger | `"open"` или `"closed"`; `"closed"` наблюдаемо при `keepMounted` или `animation`. |
 | `data-open` / `data-closed` | Popup | Флаги присутствия для CSS-селекторов. |
 | `data-side` / `data-align` | Popup, arrow | Вычисленное размещение после flip и shift. |
-| `data-animating` | Popup | `"enter"` или `"exit"` во время выполнения анимации. |
 | `data-modal` / `data-non-modal` / `data-nested` / `data-nested-dialog-open` | Dialog popup | Режим и состояние вложенности. |
 | `data-disabled` | Menu items | Устанавливается на отключённых пунктах. |
 | `--popover-anchor-width` / `--popover-anchor-height` | Popover popup | Размер триггера для согласования ширины. |

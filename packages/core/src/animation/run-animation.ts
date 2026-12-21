@@ -85,7 +85,7 @@ export function runOverlayAnimation(
   let frame: number | null = null;
   let exitTimer: ReturnType<typeof setTimeout> | null = null;
   let webAnimation: Animation | null = null;
-  let customClass: string | null = null;
+  let customClasses: string[] = [];
   let originSet = false;
   let previousOrigin = "";
 
@@ -99,6 +99,18 @@ export function runOverlayAnimation(
     originSet = true;
   };
 
+  const restoreOrigin = (): void => {
+    if (!originSet) {
+      return;
+    }
+    if (previousOrigin) {
+      element.style.setProperty(ORIGIN_VARIABLE, previousOrigin);
+    } else {
+      element.style.removeProperty(ORIGIN_VARIABLE);
+    }
+    originSet = false;
+  };
+
   const cleanup = (): void => {
     if (frame !== null && typeof cancelAnimationFrame === "function") {
       cancelAnimationFrame(frame);
@@ -110,18 +122,11 @@ export function runOverlayAnimation(
     }
     webAnimation?.cancel();
     webAnimation = null;
-    if (customClass) {
-      element.classList.remove(customClass);
-      customClass = null;
+    if (customClasses.length > 0) {
+      element.classList.remove(...customClasses);
+      customClasses = [];
     }
-    if (originSet) {
-      if (previousOrigin) {
-        element.style.setProperty(ORIGIN_VARIABLE, previousOrigin);
-      } else {
-        element.style.removeProperty(ORIGIN_VARIABLE);
-      }
-      originSet = false;
-    }
+    restoreOrigin();
   };
 
   const handle = (finished: Promise<void>): OverlayAnimationHandle => ({
@@ -135,12 +140,18 @@ export function runOverlayAnimation(
   const custom = config.type === "custom" ? config.custom : null;
 
   if (custom && isCustomClasses(custom)) {
-    const className = phase === "enter" ? custom.enter : custom.exit;
+    const tokens = (phase === "enter" ? custom.enter : custom.exit)
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    if (tokens.length === 0) {
+      return IMMEDIATE;
+    }
     setOrigin(autoOrigin);
     return handle(
       new Promise<void>((resolve) => {
-        customClass = className;
-        element.classList.add(className);
+        customClasses = tokens;
+        element.classList.add(...tokens);
         const settle = (): void => {
           if (exitTimer !== null) {
             clearTimeout(exitTimer);
@@ -149,11 +160,12 @@ export function runOverlayAnimation(
           if (cancelled) {
             return;
           }
-          // Remove the class after an enter animation; an exit keeps nothing
-          // visible because the caller hides the element right afterwards.
+          if (customClasses.length > 0) {
+            element.classList.remove(...customClasses);
+            customClasses = [];
+          }
           if (phase === "enter") {
-            element.classList.remove(className);
-            customClass = null;
+            restoreOrigin();
           }
           resolve();
         };
@@ -225,28 +237,32 @@ export function runOverlayAnimation(
     );
   }
 
-  const animation = element.animate(keyframes, {
-    duration: config.duration,
-    delay: config.delay,
-    easing: config.easing,
-    fill: "both",
-  });
+  let animation: Animation;
+  try {
+    animation = element.animate(keyframes, {
+      duration: config.duration,
+      delay: config.delay,
+      easing: config.easing,
+      fill: phase === "enter" ? "backwards" : "forwards",
+    });
+  } catch {
+    cleanup();
+    return IMMEDIATE;
+  }
   webAnimation = animation;
   return handle(
     new Promise<void>((resolve) => {
-      animation.finished
-        .then(() => {
-          if (!cancelled) {
-            resolve();
-          }
-        })
-        .catch(() => {
-          // Resolve on AbortError (e.g. display: none or detached DOM) unless
-          // handle.cancel() was called for a newer phase.
-          if (!cancelled) {
-            resolve();
-          }
-        });
+      const finish = (): void => {
+        if (cancelled) {
+          return;
+        }
+        if (phase === "enter") {
+          webAnimation = null;
+          restoreOrigin();
+        }
+        resolve();
+      };
+      animation.finished.then(finish).catch(finish);
     }),
   );
 }

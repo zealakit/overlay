@@ -216,7 +216,6 @@ export function SaveButton() {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `anchor` | `Element \| null` | trigger | 显式的参考元素。 |
 | `side` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | 锚点的物理边。 |
 | `align` | `"start" \| "center" \| "end"` | `"center"` | 对 top 和 bottom 边遵循 `dir`。 |
 | `sideOffset` | `number` | `0` | 主轴间距（像素）。 |
@@ -521,7 +520,6 @@ Hook 在 effect 中创建 core 对象，绝不在渲染期间创建，并且在 
 | `data-state` | 弹层、trigger | `"open"` 或 `"closed"`；`"closed"` 仅在使用 `keepMounted` 或 `animation` 时可见。 |
 | `data-open` / `data-closed` | 弹层 | 供 CSS 选择器使用的标记。 |
 | `data-side` / `data-align` | 弹层、箭头 | flip 和 shift 之后的最终 placement。 |
-| `data-animating` | 弹层 | 动画运行期间为 `"enter"` 或 `"exit"`。 |
 | `data-modal` / `data-non-modal` / `data-nested` / `data-nested-dialog-open` | Dialog 弹层 | 模式与嵌套状态。 |
 | `data-disabled` | 菜单项 | 设置在禁用的菜单项上。 |
 | `--popover-anchor-width` / `--popover-anchor-height` | Popover 弹层 | trigger 的尺寸，用于匹配宽度。 |

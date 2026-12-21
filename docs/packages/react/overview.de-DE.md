@@ -216,7 +216,6 @@ Hover öffnet nach `delay`, Fokus öffnet sofort, und Escape oder ein Klick auß
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `anchor` | `Element \| null` | trigger | Explizites Referenzelement. |
 | `side` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | Physische Seite des Ankers. |
 | `align` | `"start" \| "center" \| "end"` | `"center"` | Folgt `dir` für die Seiten top und bottom. |
 | `sideOffset` | `number` | `0` | Abstand auf der Hauptachse in Pixeln. |
@@ -521,7 +520,6 @@ Hooks erstellen Core-Objekte in Effekten, niemals während des Renderns, und sin
 | `data-state` | Popup, trigger | `"open"` oder `"closed"`; `"closed"` ist mit `keepMounted` oder `animation` beobachtbar. |
 | `data-open` / `data-closed` | Popup | Präsenz-Flags für CSS-Selektoren. |
 | `data-side` / `data-align` | Popup, arrow | Aufgelöste Platzierung nach Flip und Shift. |
-| `data-animating` | Popup | `"enter"` oder `"exit"`, solange eine Animation läuft. |
 | `data-modal` / `data-non-modal` / `data-nested` / `data-nested-dialog-open` | Dialog popup | Modus und Verschachtelungszustand. |
 | `data-disabled` | Menu items | Wird auf deaktivierten Einträgen gesetzt. |
 | `--popover-anchor-width` / `--popover-anchor-height` | Popover popup | Trigger-Größe zum Abgleichen der Breite. |

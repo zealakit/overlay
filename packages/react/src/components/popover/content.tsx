@@ -327,6 +327,7 @@ export const PopoverPopup = forwardRef<HTMLDivElement, PopoverPopupProps>(functi
     phase: presence.phase,
     animation: presence.animation,
     placement: positioner.result?.placement ?? positioner.placement,
+    onEnterComplete: presence.finishEnter,
     onExitComplete: presence.finishExit,
   });
 
@@ -362,13 +363,11 @@ export const PopoverPopup = forwardRef<HTMLDivElement, PopoverPopupProps>(functi
   }, [popover.isOpen, popupElement]);
 
   useEffect(() => {
-    if (
-      !popover.isOpen ||
-      !initialFocus ||
-      !popupElement ||
-      !positioner.result ||
-      initialFocusAppliedRef.current
-    ) {
+    if (!popover.isOpen) {
+      initialFocusAppliedRef.current = false;
+      return;
+    }
+    if (!initialFocus || !popupElement || !positioner.result || initialFocusAppliedRef.current) {
       return;
     }
     initialFocusAppliedRef.current = true;

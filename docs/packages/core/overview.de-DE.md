@@ -34,7 +34,7 @@ pnpm add @zealakit/overlay @zealakit/ui-engine
 | `createFocusContainment`, `focusElement`, `focusFirst`, `getFocusableElements`, `isFocusable`, `getActiveElement`, `restoreFocus` | Fokus-Primitive. |
 | `acquireModalBackground` | Markiert Geschwisterelemente von body als inert, solange ein Modal geöffnet ist; stapelt pro Dokument. |
 | `moveToPortal`, `restorePortal` | Verschiebt ein Element in ein Portal-Ziel und stellt es wieder zurück. |
-| `getMenuItems`, `moveMenuFocus`, `focusFirstMenuItem`, `focusLastMenuItem`, `focusMenuTypeahead`, `createTypeaheadBuffer` | Roving-Fokus und Typeahead für Menüs. |
+| `getMenuItems`, `moveMenuFocus`, `focusFirstMenuItem`, `focusLastMenuItem`, `focusMenuItem` | Roving-Fokus und Typeahead für Menüs. |
 | `lockBodyScroll` | Referenzzählende Body-Scroll-Sperre. |
 | `runOverlayAnimation`, `createFadeKeyframes`, `createExpandKeyframes`, `normalizeAnimationConfig` | Enter-/Exit-Animations-Runner und Helfer. |
 | `listen`, `isEscapeKey`, `isOutsidePress`, `isPointerOutside`, `isPrimaryPointer`, `isBrowser` | Event- und Umgebungs-Helfer. |
